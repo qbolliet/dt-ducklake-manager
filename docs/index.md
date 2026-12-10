@@ -12,8 +12,7 @@ This package provides a complete lifecycle for a DuckLake database:
 - **Audit & validate** database integrity at configurable levels
 - **Maintain** physical storage (file compaction, snapshot expiry)
 
-The schema is structured around exactly three tables per result set, with **no
-dimension table anywhere**:
+The schema is structured around exactly three tables per result set:
 
 - the `fact_table` holds the observations; categorical columns store their **original labels** directly (Parquet dictionary-encoding absorbs the storage cost), so there is no synthetic code ;
 - the `metadata` table describes each column of the fact table — one row per column — and is the contract between the database and the interface (label, SQL type, primary-key and categorical flags, column hierarchy via `parent_name`, the code → label link via `label_for`, and the UI fields `unit`, `display_format`, `family`, `description`, `default_aggregation`) ;

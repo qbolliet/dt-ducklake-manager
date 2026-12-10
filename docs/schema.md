@@ -13,7 +13,7 @@ its pieces are meant to be read.
 ### `fact_table`
 
 The observations, one column per variable, at their natural SQL width (see
-[Types](#types) below). There is **no dimension table and no synthetic code**
+[Types](#types) below). There is no dimension table and no synthetic code
 anywhere in the schema: a categorical column stores its label directly
 (`"Île-de-France"`, not an integer id). Parquet dictionary-encoding already
 absorbs the storage cost of the repeated labels, so nothing is gained by
@@ -62,7 +62,7 @@ column itself** (a header, "NC8 code"); `label_for` names the column whose
 reproducteurs de race pure"), linking a code column to its label column — see
 [Codes and value labels](#codes-and-value-labels).
 
-There is no `python_type` column — it would be redundant with `sql_type`. Type
+Type
 conflicts arising from a later batch (e.g. an update carrying `Int32` where
 `BIGINT` is stored) are resolved on the SQL type ranking `BOOLEAN < TINYINT <
 SMALLINT < INTEGER < BIGINT < FLOAT < DOUBLE < VARCHAR`, keeping the greater
@@ -70,7 +70,7 @@ width: a stored `BIGINT` is never narrowed by a batch of `Int32`
 (`resolve_sql_type_conflict`). When a column is widened, `sql_type` is rewritten
 with the type read back from the table after the `ALTER`, like everywhere else
 (see [Types](#types)). Types outside this ranking (`DECIMAL`, temporal types,
-`BLOB`) are never widened: the stored type is kept.
+`BLOB`) are never widened, the stored type is kept.
 
 ### `dataset_metadata` — one row per schema
 
@@ -83,12 +83,12 @@ with the type read back from the table after the `ALTER`, like everywhere else
 | `schema_version` | INTEGER | Currently always `1`, reserved for a future migration |
 | `cluster_by` | VARCHAR | JSON list of the physical sort columns (see below) |
 
-`updated_at` and `schema_version` are always populated; the remaining fields
+`updated_at` and `schema_version` are always populated. The remaining fields
 come from optional builder arguments (`dataset_label`, `dataset_description`,
 `dataset_source`).
 
 `updated_at` is **in UTC**. The column is a `TIMESTAMP` (no time zone), so the
-value is stored as a naive UTC datetime, with no `tzinfo`: a consumer that
+value is stored as a naive UTC datetime, with no `tzinfo`. A consumer that
 serializes it must mark it as UTC (suffix `Z`), and must not treat it as local
 time.
 
@@ -99,7 +99,7 @@ column, a search field otherwise. The interface reads the modalities of a
 categorical column with a plain `SELECT DISTINCT` on the fact table (a cheap
 query on a dictionary-encoded column), with search and a limit. `label =
 value`, **except** for a code column that has a label column of its own (see
-[Codes and value labels](#codes-and-value-labels)): there, `value` is the
+[Codes and value labels](#codes-and-value-labels)). There, `value` is the
 code and `label` is its label.
 
 The flag is **inferred exactly once**, when the column is created:
@@ -129,17 +129,16 @@ not already categorical.
 
 The UI fields (`label`, `parent_name`, `unit`, `display_format`, `family`,
 `description`, `default_aggregation`) and `is_categorical` belong to the
-metadata producer: a data update never overwrites them. They are corrected on
+metadata producer. A data update never overwrites them. They are corrected on
 an existing column with `update_column_metadata(column, **fields)`.
 
 ## Column hierarchies and the `NULL` convention
 
 A hierarchy (a group-options menu, a selection tree) is **a chain of `fact_table`
-columns**, declared through `metadata.parent_name`: the parent of `commune` is
+columns**, declared through `metadata.parent_name`: for example the parent of `commune` is
 `departement`, the parent of `departement` is `region`. There is no depth
 limit. The hierarchy of *values* is already in the fact table: `SELECT
-DISTINCT region, departement, commune` gives the full tree, no auxiliary table
-required.
+DISTINCT region, departement, commune` gives the full tree.
 
 Declare a hierarchy at build time:
 
@@ -167,8 +166,7 @@ Three invariants are validated at write time:
 **Convention for irregular trees** (leaves at different depths): the missing
 levels are `NULL`. The tree builder stops at the first `NULL` level, and the
 API ignores `NULL` in the `DISTINCT`. The value of the level above is never
-repeated to fill a hole — that would fabricate a node that does not exist in
-the data.
+repeated to fill a hole.
 
 `get_column_hierarchies(conn, schema)` is the reference implementation for API
 layers that need the reconstructed root-to-leaf chains (one list per leaf
@@ -236,15 +234,15 @@ Invariants 1–3 are structural (`validate_value_labels`) and are checked
 whenever a `label_for` link is declared or changed: at `build_schema`, and on
 `update_column_metadata(column, label_for=...)` against an existing schema.
 Invariant 4 (`check_value_label_dependency`) is a data check and runs: at
-build time, on the deduplicated DataFrame; on every `update_database`, after
-the upsert, **inside the transaction**, restricted to the codes present in
+build time, on the deduplicated DataFrame; on every `update_database` after
+the upsert, **inside the transaction** restricted to the codes present in
 the batch; on every `add_columns` call that writes a code or a label column;
 when a link is declared on an existing base
-(`update_column_metadata(col, label_for=...)`, checked against the whole
+(`update_column_metadata(col, label_for=...)` checked against the whole
 table); and after `update_value_labels`. The error message lists at most ten
 faulty codes with their competing labels.
 
-The two queries behind invariant 4:
+Here are the two queries behind invariant 4:
 
 ```sql
 SELECT code FROM fact_table WHERE code IS NOT NULL GROUP BY code
@@ -261,7 +259,7 @@ the interface, which hides label columns from variable lists.
 ### Changing a label
 
 A nomenclature revision that renames a code violates the dependency if it
-arrives through an upsert: the rows already written under the old label keep
+arrives through an upsert. The rows already written under the old label keep
 it, so some rows of that code would carry the old label and the new batch's
 rows the new one — exactly what invariant 4 refuses. `update_database`
 raises and points to
@@ -288,7 +286,7 @@ API layers, symmetric to `get_column_hierarchies`.
 
 ### Storage
 
-Cost is low: the label is dictionary-encoded and perfectly correlated with
+Cost of storage is low. The label is indeed dictionary-encoded and perfectly correlated with
 the code.
 
 ## Types
@@ -314,7 +312,7 @@ values destined for charts.
 
 The table above is the type **inferred** from the DataFrame, used to declare
 the columns. What `metadata.sql_type` records is the **physical** type, read
-back from the table itself (`DESCRIBE`) once the column exists: after
+back from the table itself (`DESCRIBE`) once the column exists, after
 `build_schema`, after `add_columns` or an `update_database` that adds a column,
 and after a type widening. The two differ as soon as a type carries parameters:
 a `Decimal(10, 2)` column is recorded as `DECIMAL(10,2)`, not `DECIMAL`. A
@@ -383,12 +381,12 @@ DuckLake has no index: pruning relies entirely on per-file column statistics
 (`min`/`max`, exposed by `ducklake_file_column_stats`) and Parquet row-group
 statistics, both of which only help when the data is physically grouped.
 `cluster_by` (`dataset_metadata.cluster_by`, a JSON list) names the columns
-the fact table is sorted by — default: the primary keys, in their declared
+the fact table is sorted by. By default the primary keys are sorted in their declared
 order (most selective first). It is declared to DuckLake as the table's sort
 key (`CREATE TABLE … SORTED BY`, then `ALTER TABLE … SET SORTED BY` through
 `update_cluster_by`), and DuckLake applies it itself to the build, to every
-later `INSERT`, and to every merge of the post-write compaction: the package
-writes no `ORDER BY`. `update_cluster_by` changes both in one transaction;
+later `INSERT`, and to every merge of the post-write compaction.
+`update_cluster_by` changes both in one transaction;
 dropping a sort column (`delete_columns`) first removes it from the key, since
 DuckLake refuses to drop a column of the sort key. On a plain DuckDB
 connection (in-memory tests), which has no `SORTED BY`, `cluster_by` is only
@@ -425,51 +423,5 @@ DatabaseRecoveryManager(conn).list_ducklake_snapshots()
 
 On a connection with no real DuckLake catalog attached (in-memory test
 connections), `run_id`/`commit_message` are silently skipped with a DEBUG log
-line — the operation still runs and still returns a full
+line. The operation still runs and still returns a full
 [`OperationReport`](api/reporting/OperationReport.md).
-
-## Design choices not retained
-
-**Value hierarchy in a single column** (adjacency list + materialized path,
-`dim_<col>(value, label, parent_value, path, depth)`). This would only beat
-flattening into columns if (a) the depth is irregular and unknown to the
-producer, or (b) the taxonomy evolves independently of the facts and is
-maintained as an external reference. In a model-results pipeline the
-producer controls the DataFrame and knows its levels: case (a) is handled by
-the `NULL` convention above, and case (b) does not arise. The cost — a second
-table to keep consistent with the fact table (orphaned values, atomic
-replacement, cycle validation) — is exactly the complexity that dropping
-`dim_*` tables removes. If a project ever needs it, the extension is local: a
-table declared explicitly at build time (`value_hierarchies={col: df}`),
-replaced wholesale on every update, with no impact on the fact table or on
-`metadata`.
-
-**Label table `dim_<col>(value, label)` for a business code ≠ its label, or
-a reference catalog shared across projects.** Preferable only if the
-reference data is maintained independently of the models **and** its labels
-must change without touching the facts. The cost is what dropping `dim_*`
-tables removes: a join on every query (and, for a separate catalog,
-multi-catalog reads, see [Architecture & trade-offs](architecture.md#multi-catalog-reads)),
-versioning by vintage (a tariff nomenclature changes every year), orphaned
-codes, consistency between two tables. A shared reference table, if one
-exists, is used **upstream**: the producer joins it onto its DataFrame before
-writing.
-
-**Naming convention (`<col>_label`) with no metadata.** An implicit contract
-the interface would have to guess; `label_for` makes it explicit for the
-price of one nullable column.
-
-**Pointer on the code column (`label_column`).** Would limit each code to a
-single label.
-
-**Broadcasting a column over a partial-key subset.** A DataFrame carrying
-`(region, product, score)` against a fact table keyed `(date, region,
-product)` is **a different result set** (a different key): it belongs in its
-own schema, which the API joins or displays separately. Duplicating `score`
-onto every `date` denormalizes the value (rows inserted later don't inherit
-it, so it drifts from its source), hides a full rewrite of the fact table
-behind what looks like a column add, and makes a cartesian product implicit.
-A user who genuinely wants the broadcast does it explicitly in their own
-DataFrame — joining it onto the existing key combinations, obtained through
-`updater.get_key_combinations(columns)` — then calls `add_columns`. See
-[`add_columns`](api/operations/DatabaseUpdater.md) for that recipe.
