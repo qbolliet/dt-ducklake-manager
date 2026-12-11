@@ -83,6 +83,7 @@ nav:
 - Package description: index.md
 - Schema and data model: schema.md
 - Storage lifecycle and maintenance: maintenance.md
+- Table helpers for pipelines: tables.md
 - Architecture & trade-offs: architecture.md
 - API Documentation:
   - connection:
@@ -109,6 +110,15 @@ nav:
   - schema:
     - SchemaBuilder: api/schema/SchemaBuilder.md
     - DuckLakeTablesBuilder: api/schema/DuckLakeTablesBuilder.md
+  - tables:
+    - write_dataframe: api/tables/write_dataframe.md
+    - write_dataframe_with_report: api/tables/write_dataframe_with_report.md
+    - WriteResult: api/tables/WriteResult.md
+    - fact_table_exists: api/tables/fact_table_exists.md
+    - current_snapshot: api/tables/current_snapshot.md
+    - changes_since: api/tables/changes_since.md
+    - TableChanges: api/tables/TableChanges.md
+    - FACT_TABLE: api/tables/FACT_TABLE.md
   - utils:
     - remove_dataframe_duplicates: api/utils/remove_dataframe_duplicates.md
     - map_python_to_sql_type: api/utils/map_python_to_sql_type.md

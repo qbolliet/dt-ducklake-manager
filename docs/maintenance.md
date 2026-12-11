@@ -9,11 +9,7 @@ to read what an operation actually did.
 
 ## Copy-on-write and delete files
 
-*(measured on DuckDB 1.5.2 / `ducklake` extension, see the specification's
-annex for the exact commands; the internal row-id column is named
-`_ducklake_row_id` since DuckLake 1.1.)*
-
-An `UPDATE` of 5 000 rows on a 20 000-row file produces: a new 5 000-row data
+An `UPDATE` of 5 000 rows on a 20 000-row file produces a new 5 000-row data
 file (carrying the internal row id), a `…-delete.parquet` tombstone
 file naming 5 000 positions in the *old* file, and the old file itself left
 intact — still referenced by the snapshot that preceded the update. A raw
@@ -39,9 +35,11 @@ Parquet by
 [`DuckLakeMaintenance.flush_inlined_data`][dt_ducklake_manager.maintenance.procedures.DuckLakeProcedures.flush_inlined_data],
 which reports `(schema, table, rows_flushed)` per table.
 
-Suggested policy: `0` for the initial build (so every row lands in Parquet
-immediately); a few thousand rows during incremental updates; flush as part of
-planned maintenance before any process reads the data files directly.
+Suggested policy:
+
+- `0` for the initial build (so every row lands in Parquet immediately);
+- a few thousand rows during incremental updates;
+- flush as part of planned maintenance before any process reads the data files directly.
 
 ## Operations: effect, when, risk
 

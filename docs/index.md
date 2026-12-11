@@ -11,9 +11,9 @@ This package provides a complete lifecycle for a DuckLake database:
 - **Delete** rows based on filter conditions
 - **Audit & validate** database integrity at configurable levels
 - **Maintain** physical storage (file compaction, snapshot expiry)
+- **Feed pipelines** with idempotent writes (create, then upsert) and change feeds (what changed since a snapshot)
 
-The schema is structured around exactly three tables per result set, with **no
-dimension table anywhere**:
+The schema is structured around exactly three tables per result set:
 
 - the `fact_table` holds the observations; categorical columns store their **original labels** directly (Parquet dictionary-encoding absorbs the storage cost), so there is no synthetic code ;
 - the `metadata` table describes each column of the fact table — one row per column — and is the contract between the database and the interface (label, SQL type, primary-key and categorical flags, column hierarchy via `parent_name`, the code → label link via `label_for`, and the UI fields `unit`, `display_format`, `family`, `description`, `default_aggregation`) ;
@@ -123,6 +123,12 @@ maintenance.maintain(MaintenancePolicy(retention_days=30))
 A code column can also carry its own label column(s) (e.g. a nomenclature code
 labelled in French and English) via the builder's `value_labels` argument —
 see [Codes and value labels](schema.md#codes-and-value-labels).
+
+Pipeline steps can rely on the table helpers of `dt_ducklake_manager.tables`:
+`write_dataframe` builds a result set on its first write and upserts it by
+primary key afterwards, and `changes_since` / `current_snapshot` tell a
+downstream step what changed since the snapshot it last processed — see
+[Table helpers for pipelines](tables.md).
 
 More detailed examples and parametrization walkthroughs are available in the `notebooks/` folder.
 

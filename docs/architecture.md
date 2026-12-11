@@ -3,7 +3,7 @@
 This page documents the structural decisions behind the storage model. It is intended as
 an architectural documentation of the current implementation.
 
-The design space is organized around **two independent axes**, often conflated:
+The design space is organized around **two independent axes**:
 
 - **Logical axis — result-set granularity**: what determines whether new data
   becomes new columns, new rows, or a new schema altogether?
@@ -30,20 +30,20 @@ model](schema.md) for the full description):
 ## 1. Result-set granularity
 
 A *result set* is defined by its **key** — the combination of columns that
-identifies one observation (e.g. `(date, region, product)`). The question this
+identifies one observation (e.g. `(date, region, product)`) which usually corresponds to the primary keys of the fact table. The question this
 section answers is: given a new DataFrame, when does it become new rows of an
 existing `fact_table`, new columns of it, or an altogether different schema?
 
 **A DataFrame sharing the fact table's exact key is the same result set.**
 New observations for existing (or new) key combinations are an
-`update_database` (upsert); new value columns keyed by the same primary keys
+`update_database` (upsert). New value columns keyed by the same primary keys
 are an `add_columns` (outer merge on the keys — see [Schema and data
 model](schema.md#design-choices-not-retained) for why a value carried by a
 *partial* key is never silently broadcast over a fuller one).
 
 **A DataFrame carrying a different key is a different result set**, and goes
 into its **own schema** — never into extra columns of an unrelated fact table.
-Predictions keyed by `(date, region, product)` and Shapley values keyed by
+For example predictions keyed by `(date, region, product)` and Shapley values keyed by
 `(date, region, product, feature)` are two schemas, `predictions` and
 `shapley`, even though they come from the same model run and share several
 column *names*. Forcing them into one fact table would mean padding every
@@ -55,18 +55,13 @@ query correlating `predictions` and `shapley` joins directly on their shared
 columns (`region`, `product`, …) — on the **code** when the column has one
 (a code is more stable than a label, which a nomenclature revision can
 rename via [`update_value_labels`](schema.md#changing-a-label)), on the
-label otherwise. This is simpler than the dimension-table alternative
-that was considered and dropped (see [Schema and data
-model](schema.md#design-choices-not-retained)): there is no id↔label
-resolution step, and no risk of two databases assigning different ids to the
-same label, because no id is ever assigned.
+label otherwise.
 
 ### Multi-catalog reads
 
 A single connection can `ATTACH` several DuckLake catalogs and join across
 them freely for reads (measured). Writes are more constrained: **a single
-DuckDB transaction can only write to one attached database** (measured:
-`a single transaction can only write to a single attached database`).
+DuckDB transaction can only write to one attached database**.
 Consequently:
 
 - cross-catalog access is for **reads only**;
@@ -96,10 +91,8 @@ there is no dimension table in either layout to share or duplicate.
 
 ### Option A — One schema per catalog (`main`)
 
-**Status: ✅ Default layout.**
-
 Each catalog contains exactly one schema, holding one fact table and its
-companion tables.
+companion tables. This is the default layout.
 
 **Advantages**
 
@@ -121,8 +114,6 @@ companion tables.
 
 ### Option B — Multiple schemas within a single catalog
 
-**Status: ✅ Supported (opt-in via the `schema` argument).**
-
 Result sets are stored as separate schemas in one catalog (e.g.
 `predictions.fact_table`, `shapley.fact_table`), sharing one catalog backend. A
 single shared connection drives all schemas: each builder/manager qualifies its
@@ -131,8 +122,8 @@ tables by its `schema`, and `DuckLakeConnector` creates the schema on first use.
 **Advantages**
 
 - **Single catalog** to attach and administer; cross-schema joins are
-  first-class on a single connection, and — since fact tables carry labels
-  directly — need no id-resolution step.
+  first-class on a single connection, and need no id-resolution step, since fact tables carry labels
+  directly.
 - **Coherent transactions** across schemas.
 - Pairs naturally with a server-based catalog backend (PostgreSQL), which
   supports concurrent readers and writers.
@@ -151,7 +142,7 @@ tables by its `schema`, and `DuckLakeConnector` creates the schema on first use.
 Since DuckLake 1.1, a schema can live inside another (`CREATE SCHEMA
 db.sales.europe`). A nested schema is passed to the `schema` argument as its
 levels joined with a dot — `schema="sales.europe"`, the convention shared with the
-GraphQL API — and its tables are qualified level by level
+GraphQL API we developped to plug on these datasets — and its tables are qualified level by level
 (`"db"."sales"."europe"."fact_table"`). Consequences:
 
 - the dot is reserved as the level separator: a flat schema whose own name
@@ -166,9 +157,7 @@ GraphQL API — and its tables are qualified level by level
 - `information_schema`, `duckdb_schemas()` and the internal `ducklake_schema`
   table report only the **last** level of a nested schema (`europe` for both
   `sales.europe` and `hr.europe`), so schemas are resolved by walking their
-  parents (`parent_schema_oid` / `parent_schema_id`), never by leaf name;
-- a catalog still on the DuckLake 1.0 specification holds flat schemas only; it
-  must be migrated (`ATTACH ... (AUTOMATIC_MIGRATION true)`) before nesting.
+  parents (`parent_schema_oid` / `parent_schema_id`), never by leaf name.
 
 ### Summary
 
@@ -206,8 +195,7 @@ the level run by the writes, or disables it.
 or null primary key, unknown column, duplicated key in a batch, violated
 code/label dependency, malformed filter — raises `ValueError` before or after an
 automatic rollback. An execution failure (database error) is rolled back too;
-`update_database` then returns `False` (its historical contract), the other
-operations re-raise the original exception.
+`update_database` then returns `False`.
 
 **Post-write maintenance runs after the commit, never inside it.**
 `merge_adjacent_files` and `rewrite_data_files` are called once the transaction
@@ -236,23 +224,3 @@ data or history without the caller deciding it, which time travel never does.
 Snapshot expiry (`expire_snapshots`) is planned maintenance with an explicit
 retention — never a side effect of a write, because it is what destroys the
 ability to recover.
-
----
-
-## Retained decisions
-
-On **result-set granularity** (section 1), a result set's boundary is its key:
-a DataFrame sharing the fact table's key is the same result set (new rows via
-`update_database`, new columns via `add_columns`); a DataFrame carrying a
-different key is a different result set and goes into its own schema, never
-into extra columns of an unrelated fact table.
-Multiple catalogs may be attached and read together, but a write is never
-allowed to span two of them.
-
-On **schema organization** (section 2), both layouts are now available. `main` per
-catalog remains the **default**, preserving per-result-set snapshots and
-file-backend locking. Consolidating several result sets as separate schemas of a
-single catalog (Option B) is opt-in through the `schema` argument and pairs
-naturally with the PostgreSQL backend, which supports concurrent readers and
-writers; the trade-off is that DuckLake snapshots become catalog-wide rather than
-per result set.

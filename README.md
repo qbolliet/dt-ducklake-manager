@@ -13,6 +13,7 @@ This package provides a complete lifecycle for a DuckLake database:
 - **Delete** rows based on filter conditions
 - **Audit & validate** database integrity at configurable levels
 - **Maintain** physical storage (file compaction, snapshot expiry)
+- **Feed pipelines** with idempotent writes (create, then upsert) and change feeds (what changed since a snapshot)
 
 The schema is built around exactly three tables per result set, with **no
 dimension table anywhere**: a **fact table** holding the observations, a **metadata table** describing every column — one row per column, the
@@ -123,6 +124,12 @@ maintenance.maintain(MaintenancePolicy(retention_days=30))
 A code column can also carry its own label column(s) (e.g. an NC8 tariff code
 labelled in French and English) via the builder's `value_labels` argument —
 see [Codes and value labels](https://qbolliet.github.io/dt-ducklake-manager/schema/#codes-and-value-labels).
+
+Pipeline steps can rely on the table helpers of `dt_ducklake_manager.tables`:
+`write_dataframe` builds a result set on its first write and upserts it by
+primary key afterwards, and `changes_since` / `current_snapshot` tell a
+downstream step what changed since the snapshot it last processed — see
+[Table helpers for pipelines](https://qbolliet.github.io/dt-ducklake-manager/tables/).
 
 More detailed examples and parametrization walkthroughs are available in the `notebooks/` folder.
 
