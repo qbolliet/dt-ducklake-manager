@@ -1,0 +1,3029 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://qbolliet.github.io/dt-ducklake-manager/api/tables/changes_since/">
+      
+      
+        <link rel="prev" href="../current_snapshot/">
+      
+      
+        <link rel="next" href="../TableChanges/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>changes_since - Ducklake Manager</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#dt_ducklake_manager.tables.changes_since" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Ducklake Manager" class="md-header__button md-logo" aria-label="Ducklake Manager" data-md-component="logo">
+      
+  <img src="../../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Ducklake Manager
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              changes_since
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/qbolliet/dt-ducklake-manager" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Ducklake Manager" class="md-nav__button md-logo" aria-label="Ducklake Manager" data-md-component="logo">
+      
+  <img src="../../../assets/logo.svg" alt="logo">
+
+    </a>
+    Ducklake Manager
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/qbolliet/dt-ducklake-manager" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Package description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../schema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schema and data model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../maintenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storage lifecycle and maintenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Table helpers for pipelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture & trade-offs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Documentation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Documentation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_1" id="__nav_6_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    connection
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    connection
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connection/DuckLakeConnector/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DuckLakeConnector
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../connection/CatalogType/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CatalogType
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    maintenance
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    maintenance
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/ValidationLevel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ValidationLevel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/IssueType/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IssueType
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/IssueSeverity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IssueSeverity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/ValidationIssue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ValidationIssue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/ValidationReport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ValidationReport
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/DatabaseAuditor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DatabaseAuditor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/DuckLakeProcedures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DuckLakeProcedures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/DuckLakeMaintenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DuckLakeMaintenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/MaintenancePolicy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaintenancePolicy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/StorageReport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    StorageReport
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/DatabaseRecoveryManager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DatabaseRecoveryManager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/DatabaseDeleter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DatabaseDeleter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/DatabaseUpdater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DatabaseUpdater
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/BaseSchemaManager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BaseSchemaManager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    reporting
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    reporting
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reporting/OperationReport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OperationReport
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_5" id="__nav_6_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    schema
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    schema
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../schema/SchemaBuilder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SchemaBuilder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../schema/DuckLakeTablesBuilder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DuckLakeTablesBuilder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6_6" id="__nav_6_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tables
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    tables
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../write_dataframe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    write_dataframe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../write_dataframe_with_report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    write_dataframe_with_report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../WriteResult/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WriteResult
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fact_table_exists/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    fact_table_exists
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../current_snapshot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    current_snapshot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    changes_since
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    changes_since
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#dt_ducklake_manager.tables.changes_since(conn)" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;conn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dt_ducklake_manager.tables.changes_since(catalog_alias)" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;catalog_alias
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dt_ducklake_manager.tables.changes_since(schema)" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;schema
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dt_ducklake_manager.tables.changes_since(since_snapshot)" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;since_snapshot
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dt_ducklake_manager.tables.changes_since(table)" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dt_ducklake_manager.tables.changes_since(time_column)" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;time_column
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dt_ducklake_manager.tables.changes_since(key_columns)" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;key_columns
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dt_ducklake_manager.tables.changes_since(until_snapshot)" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;until_snapshot
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TableChanges/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TableChanges
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../FACT_TABLE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FACT_TABLE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    utils
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    utils
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../utils/remove_dataframe_duplicates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    remove_dataframe_duplicates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../utils/map_python_to_sql_type/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    map_python_to_sql_type
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../utils/quote_ident/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    quote_ident
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../utils/quote_literal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    quote_literal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../utils/qualify_table/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    qualify_table
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../utils/SchemaScoped/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SchemaScoped
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../utils/METADATA_COLUMNS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    METADATA_COLUMNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../utils/get_column_hierarchies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    get_column_hierarchies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../utils/get_value_label_columns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    get_value_label_columns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../utils/validate_value_labels/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    validate_value_labels
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../utils/check_value_label_dependency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    check_value_label_dependency
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#dt_ducklake_manager.tables.changes_since(conn)" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;conn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dt_ducklake_manager.tables.changes_since(catalog_alias)" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;catalog_alias
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dt_ducklake_manager.tables.changes_since(schema)" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;schema
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dt_ducklake_manager.tables.changes_since(since_snapshot)" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;since_snapshot
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dt_ducklake_manager.tables.changes_since(table)" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dt_ducklake_manager.tables.changes_since(time_column)" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;time_column
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dt_ducklake_manager.tables.changes_since(key_columns)" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;key_columns
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dt_ducklake_manager.tables.changes_since(until_snapshot)" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-parameter"></code>&nbsp;until_snapshot
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Package description
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../../connection/DuckLakeConnector/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    API Documentation
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../write_dataframe/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    tables
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<div class="doc doc-object doc-function">
+
+
+<h1 id="dt_ducklake_manager.tables.changes_since" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">changes_since</span>
+
+
+</h1>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">changes_since</span><span class="p">(</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n"><a class="autorefs autorefs-internal" title="conn (dt_ducklake_manager.tables.changes_since(conn))" href="#dt_ducklake_manager.tables.changes_since(conn)">conn</a></span><span class="p">:</span> <span class="n"><span title="duckdb.DuckDBPyConnection">DuckDBPyConnection</span></span><span class="p">,</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n"><a class="autorefs autorefs-internal" title="catalog_alias (dt_ducklake_manager.tables.changes_since(catalog_alias))" href="#dt_ducklake_manager.tables.changes_since(catalog_alias)">catalog_alias</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">,</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n"><a class="autorefs autorefs-internal" title="schema (dt_ducklake_manager.tables.changes_since(schema))" href="#dt_ducklake_manager.tables.changes_since(schema)">schema</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n"><a class="autorefs autorefs-internal" title="since_snapshot (dt_ducklake_manager.tables.changes_since(since_snapshot))" href="#dt_ducklake_manager.tables.changes_since(since_snapshot)">since_snapshot</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n"><a class="autorefs autorefs-internal" title="table (dt_ducklake_manager.tables.changes_since(table))" href="#dt_ducklake_manager.tables.changes_since(table)">table</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-internal" title="FACT_TABLE
+
+
+  
+      module-attribute
+   (dt_ducklake_manager.tables.FACT_TABLE)" href="../FACT_TABLE/#dt_ducklake_manager.tables.FACT_TABLE">FACT_TABLE</a></span><span class="p">,</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n"><a class="autorefs autorefs-internal" title="time_column (dt_ducklake_manager.tables.changes_since(time_column))" href="#dt_ducklake_manager.tables.changes_since(time_column)">time_column</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n"><a class="autorefs autorefs-internal" title="key_columns (dt_ducklake_manager.tables.changes_since(key_columns))" href="#dt_ducklake_manager.tables.changes_since(key_columns)">key_columns</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="collections.abc.Sequence" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence">Sequence</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="n"><a class="autorefs autorefs-internal" title="until_snapshot (dt_ducklake_manager.tables.changes_since(until_snapshot))" href="#dt_ducklake_manager.tables.changes_since(until_snapshot)">until_snapshot</a></span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="TableChanges
+
+
+  
+      dataclass
+   (dt_ducklake_manager.tables.TableChanges)" href="../TableChanges/#dt_ducklake_manager.tables.TableChanges">TableChanges</a></span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Summarise the row changes of a DuckLake table since a snapshot.</p>
+<p>Meant for the downstream steps of a pipeline: each step keeps its own
+watermark (the <code>current_snapshot</code> returned by its previous successful
+call), skips its computation when nothing changed, and otherwise
+recomputes from <code>min_time_period</code> only — or, with <code>key_columns</code>, only
+the slices listed in <code>changed_keys</code>. Since the watermark belongs to the
+consumer, a skipped or failed run loses nothing: the next call covers every
+snapshot since.</p>
+<p>Changes are read from <code>ducklake_table_changes</code>, so a snapshot that only
+stamped metadata (an upsert whose rows were all unchanged) counts as no
+change.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+<h2 id="dt_ducklake_manager.tables.changes_since(conn)" class="doc doc-heading doc-heading-parameter">                  <code>conn</code>
+</h2>            </td>
+            <td>
+                  <code><span title="duckdb.DuckDBPyConnection">DuckDBPyConnection</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Open DuckDB connection.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+<h2 id="dt_ducklake_manager.tables.changes_since(catalog_alias)" class="doc doc-heading doc-heading-parameter">                  <code>catalog_alias</code>
+</h2>            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Alias under which the DuckLake catalog is attached.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+<h2 id="dt_ducklake_manager.tables.changes_since(schema)" class="doc doc-heading doc-heading-parameter">                  <code>schema</code>
+</h2>            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Schema path of the table.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+<h2 id="dt_ducklake_manager.tables.changes_since(since_snapshot)" class="doc doc-heading doc-heading-parameter">                  <code>since_snapshot</code>
+</h2>            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Watermark: changes committed <em>after</em> this snapshot are
+counted. <code>None</code> counts every row of the table (as of the upper
+bound) as inserted (first run).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+<h2 id="dt_ducklake_manager.tables.changes_since(table)" class="doc doc-heading doc-heading-parameter">                  <code>table</code>
+</h2>            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Table to inspect. Defaults to the fact table.</p>
+              </div>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="FACT_TABLE
+
+
+  
+      module-attribute
+   (dt_ducklake_manager.tables.FACT_TABLE)" href="../FACT_TABLE/#dt_ducklake_manager.tables.FACT_TABLE">FACT_TABLE</a></code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+<h2 id="dt_ducklake_manager.tables.changes_since(time_column)" class="doc doc-heading doc-heading-parameter">                  <code>time_column</code>
+</h2>            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Column whose minimum over the changed rows is reported in
+<code>min_time_period</code>, matched case-insensitively (e.g. a period or
+a date column). <code>None</code> (default) skips it; a column absent from
+the table yields <code>None</code> as well.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+<h2 id="dt_ducklake_manager.tables.changes_since(key_columns)" class="doc doc-heading doc-heading-parameter">                  <code>key_columns</code>
+</h2>            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" title="collections.abc.Sequence" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence">Sequence</a>[<a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a>] | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Columns whose distinct value tuples among the changed
+rows are returned in <code>changed_keys</code>, matched case-insensitively.
+<code>None</code> (default) skips that query. With <code>since_snapshot=None</code>
+every distinct tuple of the table is returned: choose coarse
+columns (a vintage, a period), not the primary key of a large
+table.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+<h2 id="dt_ducklake_manager.tables.changes_since(until_snapshot)" class="doc doc-heading doc-heading-parameter">                  <code>until_snapshot</code>
+</h2>            </td>
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a> | None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Upper bound of the changes (inclusive), typically the
+snapshot the step pinned its reads at (:func:<code>current_snapshot</code>).
+<code>None</code> uses the latest snapshot of the catalog.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>A</code></td>            <td>
+                  <code><a class="autorefs autorefs-internal" title="TableChanges
+
+
+  
+      dataclass
+   (dt_ducklake_manager.tables.TableChanges)" href="../TableChanges/#dt_ducklake_manager.tables.TableChanges">TableChanges</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>class:<code>TableChanges</code>. A missing table yields no change (and an</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+<td></td>            <td>
+                  <code><a class="autorefs autorefs-internal" title="TableChanges
+
+
+  
+      dataclass
+   (dt_ducklake_manager.tables.TableChanges)" href="../TableChanges/#dt_ducklake_manager.tables.TableChanges">TableChanges</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>empty <code>changed_keys</code> when key columns were requested).</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError">ValueError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If <code>since_snapshot</code> is ahead of the upper bound, if
+<code>until_snapshot</code> is ahead of the catalog, if a key column is
+missing, if the schema path is malformed, or if the snapshots
+following <code>since_snapshot</code> have been expired
+(<code>ducklake_expire_snapshots</code>): the changes can no longer be known
+and the caller must recompute everything (then restart from
+<code>changes_since(..., None)</code>).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="duckdb.Error">Error</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If no DuckLake catalog is attached under
+<code>catalog_alias</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="language-pycon highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">changes</span> <span class="o">=</span> <span class="n">changes_since</span><span class="p">(</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">... </span>    <span class="n">conn</span><span class="p">,</span> <span class="s2">&quot;db&quot;</span><span class="p">,</span> <span class="s2">&quot;predictions&quot;</span><span class="p">,</span> <span class="n">watermark</span><span class="p">,</span> <span class="n">time_column</span><span class="o">=</span><span class="s2">&quot;date&quot;</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gp">... </span><span class="p">)</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="gp">&gt;&gt;&gt; </span><span class="k">if</span> <span class="n">changes</span><span class="o">.</span><span class="n">modified</span><span class="p">:</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="gp">... </span>    <span class="n">recompute</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="n">changes</span><span class="o">.</span><span class="n">min_time_period</span><span class="p">)</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="gp">... </span>    <span class="n">save_watermark</span><span class="p">(</span><span class="n">changes</span><span class="o">.</span><span class="n">current_snapshot</span><span class="p">)</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">changes</span> <span class="o">=</span> <span class="n">changes_since</span><span class="p">(</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="gp">... </span>    <span class="n">conn</span><span class="p">,</span> <span class="s2">&quot;db&quot;</span><span class="p">,</span> <span class="s2">&quot;indicators&quot;</span><span class="p">,</span> <span class="n">watermark</span><span class="p">,</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="gp">... </span>    <span class="n">key_columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;classification&quot;</span><span class="p">,</span> <span class="s2">&quot;year&quot;</span><span class="p">],</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="gp">... </span><span class="p">)</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="gp">&gt;&gt;&gt; </span><span class="nb">sorted</span><span class="p">(</span><span class="n">changes</span><span class="o">.</span><span class="n">changed_keys</span><span class="p">)</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="go">[(&#39;HS2022&#39;, 2023), (&#39;HS2022&#39;, 2024)]</span>
+</span></code></pre></div>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>dt_ducklake_manager/tables.py</code></summary>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-512">512</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-513">513</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-514">514</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-515">515</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-516">516</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-517">517</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-518">518</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-519">519</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-520">520</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-521">521</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-522">522</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-523">523</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-524">524</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-525">525</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-526">526</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-527">527</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-528">528</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-529">529</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-530">530</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-531">531</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-532">532</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-533">533</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-534">534</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-535">535</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-536">536</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-537">537</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-538">538</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-539">539</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-540">540</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-541">541</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-542">542</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-543">543</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-544">544</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-545">545</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-546">546</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-547">547</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-548">548</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-549">549</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-550">550</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-551">551</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-552">552</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-553">553</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-554">554</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-555">555</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-556">556</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-557">557</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-558">558</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-559">559</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-560">560</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-561">561</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-562">562</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-563">563</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-564">564</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-565">565</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-566">566</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-567">567</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-568">568</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-569">569</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-570">570</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-571">571</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-572">572</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-573">573</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-574">574</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-575">575</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-576">576</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-577">577</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-578">578</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-579">579</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-580">580</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-581">581</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-582">582</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-583">583</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-584">584</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-585">585</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-586">586</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-587">587</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-588">588</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-589">589</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-590">590</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-591">591</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-592">592</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-593">593</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-594">594</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-595">595</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-596">596</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-597">597</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-598">598</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-599">599</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-600">600</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-601">601</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-602">602</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-603">603</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-604">604</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-605">605</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-606">606</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-607">607</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-608">608</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-609">609</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-610">610</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-611">611</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-612">612</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-613">613</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-614">614</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-615">615</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-616">616</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-617">617</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-618">618</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-619">619</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-620">620</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-621">621</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-622">622</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-623">623</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-624">624</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-625">625</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-626">626</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-627">627</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-628">628</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-629">629</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-630">630</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-631">631</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-632">632</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-633">633</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-634">634</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-635">635</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-636">636</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-637">637</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-638">638</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-639">639</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-640">640</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-641">641</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-642">642</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-643">643</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-644">644</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-645">645</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-646">646</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-647">647</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-648">648</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-649">649</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-650">650</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-651">651</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-652">652</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-653">653</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-654">654</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-655">655</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-656">656</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-657">657</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-658">658</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-659">659</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-660">660</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-661">661</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-662">662</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-663">663</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-664">664</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-665">665</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-666">666</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-667">667</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-668">668</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-669">669</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-670">670</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-671">671</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-672">672</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-673">673</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-674">674</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-675">675</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-676">676</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-677">677</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-678">678</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-679">679</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-680">680</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-681">681</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-682">682</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-683">683</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-684">684</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-685">685</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-686">686</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-687">687</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-688">688</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-689">689</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-690">690</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-691">691</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-692">692</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-693">693</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-694">694</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-695">695</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-696">696</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-697">697</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-698">698</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-699">699</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-700">700</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-701">701</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-702">702</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-703">703</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-704">704</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-705">705</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-706">706</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-707">707</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-708">708</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-709">709</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-710">710</a></span>
+<span class="normal"><a href="#dt_ducklake_manager.tables.changes_since--source--__codelineno-0-711">711</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-512"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-512" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-512"></a><span class="k">def</span><span class="w"> </span><span class="nf">changes_since</span><span class="p">(</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-513"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-513" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-513"></a>    <span class="n">conn</span><span class="p">:</span> <span class="n">duckdb</span><span class="o">.</span><span class="n">DuckDBPyConnection</span><span class="p">,</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-514"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-514" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-514"></a>    <span class="n">catalog_alias</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-515"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-515" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-515"></a>    <span class="n">schema</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-516"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-516" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-516"></a>    <span class="n">since_snapshot</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-517"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-517" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-517"></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-518"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-518" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-518"></a>    <span class="n">table</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">FACT_TABLE</span><span class="p">,</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-519"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-519" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-519"></a>    <span class="n">time_column</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-520"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-520" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-520"></a>    <span class="n">key_columns</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-521"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-521" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-521"></a>    <span class="n">until_snapshot</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-522"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-522" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-522"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TableChanges</span><span class="p">:</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-523"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-523" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-523"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Summarise the row changes of a DuckLake table since a snapshot.</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-524"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-524" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-524"></a>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-525"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-525" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-525"></a><span class="sd">    Meant for the downstream steps of a pipeline: each step keeps its own</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-526"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-526" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-526"></a><span class="sd">    watermark (the ``current_snapshot`` returned by its previous successful</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-527"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-527" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-527"></a><span class="sd">    call), skips its computation when nothing changed, and otherwise</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-528"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-528" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-528"></a><span class="sd">    recomputes from ``min_time_period`` only — or, with ``key_columns``, only</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-529"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-529" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-529"></a><span class="sd">    the slices listed in ``changed_keys``. Since the watermark belongs to the</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-530"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-530" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-530"></a><span class="sd">    consumer, a skipped or failed run loses nothing: the next call covers every</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-531"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-531" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-531"></a><span class="sd">    snapshot since.</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-532"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-532" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-532"></a>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-533"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-533" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-533"></a><span class="sd">    Changes are read from ``ducklake_table_changes``, so a snapshot that only</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-534"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-534" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-534"></a><span class="sd">    stamped metadata (an upsert whose rows were all unchanged) counts as no</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-535"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-535" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-535"></a><span class="sd">    change.</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-536"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-536" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-536"></a>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-537"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-537" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-537"></a><span class="sd">    Args:</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-538"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-538" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-538"></a><span class="sd">        conn: Open DuckDB connection.</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-539"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-539" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-539"></a><span class="sd">        catalog_alias: Alias under which the DuckLake catalog is attached.</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-540"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-540" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-540"></a><span class="sd">        schema: Schema path of the table.</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-541"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-541" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-541"></a><span class="sd">        since_snapshot: Watermark: changes committed *after* this snapshot are</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-542"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-542" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-542"></a><span class="sd">            counted. ``None`` counts every row of the table (as of the upper</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-543"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-543" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-543"></a><span class="sd">            bound) as inserted (first run).</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-544"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-544" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-544"></a><span class="sd">        table: Table to inspect. Defaults to the fact table.</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-545"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-545" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-545"></a><span class="sd">        time_column: Column whose minimum over the changed rows is reported in</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-546"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-546" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-546"></a><span class="sd">            ``min_time_period``, matched case-insensitively (e.g. a period or</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-547"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-547" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-547"></a><span class="sd">            a date column). ``None`` (default) skips it; a column absent from</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-548"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-548" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-548"></a><span class="sd">            the table yields ``None`` as well.</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-549"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-549" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-549"></a><span class="sd">        key_columns: Columns whose distinct value tuples among the changed</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-550"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-550" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-550"></a><span class="sd">            rows are returned in ``changed_keys``, matched case-insensitively.</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-551"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-551" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-551"></a><span class="sd">            ``None`` (default) skips that query. With ``since_snapshot=None``</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-552"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-552" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-552"></a><span class="sd">            every distinct tuple of the table is returned: choose coarse</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-553"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-553" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-553"></a><span class="sd">            columns (a vintage, a period), not the primary key of a large</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-554"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-554" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-554"></a><span class="sd">            table.</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-555"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-555" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-555"></a><span class="sd">        until_snapshot: Upper bound of the changes (inclusive), typically the</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-556"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-556" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-556"></a><span class="sd">            snapshot the step pinned its reads at (:func:`current_snapshot`).</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-557"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-557" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-557"></a><span class="sd">            ``None`` uses the latest snapshot of the catalog.</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-558"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-558" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-558"></a>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-559"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-559" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-559"></a><span class="sd">    Returns:</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-560"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-560" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-560"></a><span class="sd">        A :class:`TableChanges`. A missing table yields no change (and an</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-561"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-561" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-561"></a><span class="sd">        empty ``changed_keys`` when key columns were requested).</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-562"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-562" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-562"></a>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-563"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-563" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-563"></a><span class="sd">    Raises:</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-564"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-564" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-564"></a><span class="sd">        ValueError: If ``since_snapshot`` is ahead of the upper bound, if</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-565"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-565" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-565"></a><span class="sd">            ``until_snapshot`` is ahead of the catalog, if a key column is</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-566"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-566" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-566"></a><span class="sd">            missing, if the schema path is malformed, or if the snapshots</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-567"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-567" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-567"></a><span class="sd">            following ``since_snapshot`` have been expired</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-568"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-568" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-568"></a><span class="sd">            (``ducklake_expire_snapshots``): the changes can no longer be known</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-569"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-569" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-569"></a><span class="sd">            and the caller must recompute everything (then restart from</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-570"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-570" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-570"></a><span class="sd">            ``changes_since(..., None)``).</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-571"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-571" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-571"></a><span class="sd">        duckdb.Error: If no DuckLake catalog is attached under</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-572"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-572" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-572"></a><span class="sd">            ``catalog_alias``.</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-573"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-573" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-573"></a>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-574"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-574" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-574"></a><span class="sd">    Examples:</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-575"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-575" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-575"></a><span class="sd">        &gt;&gt;&gt; changes = changes_since(</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-576"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-576" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-576"></a><span class="sd">        ...     conn, &quot;db&quot;, &quot;predictions&quot;, watermark, time_column=&quot;date&quot;</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-577"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-577" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-577"></a><span class="sd">        ... )  # doctest: +SKIP</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-578"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-578" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-578"></a><span class="sd">        &gt;&gt;&gt; if changes.modified:  # doctest: +SKIP</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-579"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-579" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-579"></a><span class="sd">        ...     recompute(start=changes.min_time_period)</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-580"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-580" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-580"></a><span class="sd">        ...     save_watermark(changes.current_snapshot)</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-581"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-581" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-581"></a><span class="sd">        &gt;&gt;&gt; changes = changes_since(</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-582"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-582" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-582"></a><span class="sd">        ...     conn, &quot;db&quot;, &quot;indicators&quot;, watermark,</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-583"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-583" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-583"></a><span class="sd">        ...     key_columns=[&quot;classification&quot;, &quot;year&quot;],</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-584"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-584" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-584"></a><span class="sd">        ... )  # doctest: +SKIP</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-585"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-585" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-585"></a><span class="sd">        &gt;&gt;&gt; sorted(changes.changed_keys)  # doctest: +SKIP</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-586"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-586" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-586"></a><span class="sd">        [(&#39;HS2022&#39;, 2023), (&#39;HS2022&#39;, 2024)]</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-587"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-587" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-587"></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-588"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-588" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-588"></a>    <span class="c1"># Borne supérieure : snapshot épinglé par l&#39;appelant, sinon snapshot courant</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-589"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-589" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-589"></a>    <span class="n">latest</span> <span class="o">=</span> <span class="n">current_snapshot</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span> <span class="n">catalog_alias</span><span class="p">)</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-590"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-590" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-590"></a>    <span class="k">if</span> <span class="n">until_snapshot</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span><span class="n">latest</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">until_snapshot</span> <span class="o">&gt;</span> <span class="n">latest</span><span class="p">):</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-591"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-591" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-591"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-592"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-592" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-592"></a>            <span class="sa">f</span><span class="s2">&quot;until_snapshot </span><span class="si">{</span><span class="n">until_snapshot</span><span class="si">}</span><span class="s2"> is ahead of the current snapshot &quot;</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-593"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-593" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-593"></a>            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">latest</span><span class="si">}</span><span class="s2"> of catalog &#39;</span><span class="si">{</span><span class="n">catalog_alias</span><span class="si">}</span><span class="s2">&#39;&quot;</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-594"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-594" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-594"></a>        <span class="p">)</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-595"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-595" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-595"></a>    <span class="n">current</span> <span class="o">=</span> <span class="n">until_snapshot</span> <span class="k">if</span> <span class="n">until_snapshot</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">latest</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-596"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-596" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-596"></a>    <span class="n">requested_keys</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">key_columns</span><span class="p">)</span> <span class="k">if</span> <span class="n">key_columns</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-597"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-597" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-597"></a>    <span class="c1"># Ensemble vide de clés si des clés sont demandées, None sinon</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-598"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-598" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-598"></a>    <span class="n">no_keys</span><span class="p">:</span> <span class="nb">frozenset</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-599"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-599" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-599"></a>        <span class="nb">frozenset</span><span class="p">()</span> <span class="k">if</span> <span class="n">requested_keys</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-600"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-600" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-600"></a>    <span class="p">)</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-601"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-601" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-601"></a>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-602"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-602" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-602"></a>    <span class="c1"># Table absente : aucun changement observable</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-603"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-603" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-603"></a>    <span class="n">schema_oid</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-604"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-604" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-604"></a>        <span class="n">_table_schema_oid</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span> <span class="n">catalog_alias</span><span class="p">,</span> <span class="n">schema</span><span class="p">,</span> <span class="n">table</span><span class="p">)</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-605"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-605" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-605"></a>        <span class="k">if</span> <span class="n">current</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-606"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-606" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-606"></a>        <span class="k">else</span> <span class="kc">None</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-607"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-607" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-607"></a>    <span class="p">)</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-608"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-608" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-608"></a>    <span class="k">if</span> <span class="n">current</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">schema_oid</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-609"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-609" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-609"></a>        <span class="k">return</span> <span class="n">TableChanges</span><span class="p">(</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-610"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-610" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-610"></a>            <span class="n">since_snapshot</span><span class="o">=</span><span class="n">since_snapshot</span><span class="p">,</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-611"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-611" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-611"></a>            <span class="n">current_snapshot</span><span class="o">=</span><span class="n">current</span><span class="p">,</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-612"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-612" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-612"></a>            <span class="n">key_columns</span><span class="o">=</span><span class="n">requested_keys</span> <span class="ow">or</span> <span class="p">(),</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-613"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-613" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-613"></a>            <span class="n">changed_keys</span><span class="o">=</span><span class="n">no_keys</span><span class="p">,</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-614"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-614" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-614"></a>        <span class="p">)</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-615"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-615" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-615"></a>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-616"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-616" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-616"></a>    <span class="c1"># Résolution insensible à la casse de la colonne temporelle et des clés</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-617"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-617" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-617"></a>    <span class="n">qualified</span> <span class="o">=</span> <span class="n">qualify_table</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">schema</span><span class="p">,</span> <span class="n">catalog_alias</span><span class="p">)</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-618"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-618" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-618"></a>    <span class="n">columns</span> <span class="o">=</span> <span class="p">[</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-619"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-619" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-619"></a>        <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-620"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-620" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-620"></a>        <span class="k">for</span> <span class="p">(</span><span class="n">name</span><span class="p">,)</span> <span class="ow">in</span> <span class="n">conn</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-621"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-621" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-621"></a>            <span class="s2">&quot;SELECT column_name FROM duckdb_columns() &quot;</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-622"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-622" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-622"></a>            <span class="s2">&quot;WHERE database_name = ? AND schema_oid = ? AND table_name = ?&quot;</span><span class="p">,</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-623"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-623" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-623"></a>            <span class="p">[</span><span class="n">catalog_alias</span><span class="p">,</span> <span class="n">schema_oid</span><span class="p">,</span> <span class="n">table</span><span class="p">],</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-624"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-624" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-624"></a>        <span class="p">)</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-625"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-625" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-625"></a>    <span class="p">]</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-626"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-626" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-626"></a>    <span class="n">time_actual</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-627"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-627" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-627"></a>        <span class="nb">next</span><span class="p">((</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">columns</span> <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="n">time_column</span><span class="o">.</span><span class="n">lower</span><span class="p">()),</span> <span class="kc">None</span><span class="p">)</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-628"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-628" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-628"></a>        <span class="k">if</span> <span class="n">time_column</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-629"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-629" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-629"></a>        <span class="k">else</span> <span class="kc">None</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-630"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-630" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-630"></a>    <span class="p">)</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-631"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-631" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-631"></a>    <span class="n">min_expr</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;min(</span><span class="si">{</span><span class="n">quote_ident</span><span class="p">(</span><span class="n">time_actual</span><span class="p">)</span><span class="si">}</span><span class="s2">)&quot;</span> <span class="k">if</span> <span class="n">time_actual</span> <span class="k">else</span> <span class="s2">&quot;NULL&quot;</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-632"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-632" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-632"></a>    <span class="n">keys</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-633"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-633" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-633"></a>        <span class="n">_resolve_columns</span><span class="p">(</span><span class="n">columns</span><span class="p">,</span> <span class="n">requested_keys</span><span class="p">,</span> <span class="n">qualified</span><span class="p">)</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-634"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-634" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-634"></a>        <span class="k">if</span> <span class="n">requested_keys</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-635"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-635" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-635"></a>        <span class="k">else</span> <span class="p">()</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-636"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-636" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-636"></a>    <span class="p">)</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-637"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-637" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-637"></a>    <span class="n">keys_sql</span> <span class="o">=</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">quote_ident</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">keys</span><span class="p">)</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-638"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-638" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-638"></a>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-639"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-639" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-639"></a>    <span class="c1"># Premier passage : toutes les lignes présentes à la borne comptent comme insérées</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-640"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-640" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-640"></a>    <span class="k">if</span> <span class="n">since_snapshot</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-641"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-641" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-641"></a>        <span class="n">source</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">qualified</span><span class="si">}</span><span class="s2"> AT (VERSION =&gt; </span><span class="si">{</span><span class="n">current</span><span class="si">}</span><span class="s2">)&quot;</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-642"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-642" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-642"></a>        <span class="c1"># Lecture intégrale pour libérer le résultat (cf. _table_schema_oid)</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-643"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-643" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-643"></a>        <span class="n">rows</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;SELECT count(*), </span><span class="si">{</span><span class="n">min_expr</span><span class="si">}</span><span class="s2"> FROM </span><span class="si">{</span><span class="n">source</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-644"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-644" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-644"></a>        <span class="n">count</span><span class="p">,</span> <span class="n">minimum</span> <span class="o">=</span> <span class="n">rows</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">rows</span> <span class="k">else</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-645"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-645" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-645"></a>        <span class="n">changed_keys</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-646"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-646" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-646"></a>            <span class="nb">frozenset</span><span class="p">(</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-647"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-647" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-647"></a>                <span class="n">conn</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;SELECT DISTINCT </span><span class="si">{</span><span class="n">keys_sql</span><span class="si">}</span><span class="s2"> FROM </span><span class="si">{</span><span class="n">source</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-648"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-648" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-648"></a>            <span class="p">)</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-649"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-649" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-649"></a>            <span class="k">if</span> <span class="n">keys</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-650"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-650" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-650"></a>            <span class="k">else</span> <span class="n">no_keys</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-651"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-651" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-651"></a>        <span class="p">)</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-652"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-652" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-652"></a>        <span class="k">return</span> <span class="n">TableChanges</span><span class="p">(</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-653"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-653" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-653"></a>            <span class="n">since_snapshot</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-654"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-654" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-654"></a>            <span class="n">current_snapshot</span><span class="o">=</span><span class="n">current</span><span class="p">,</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-655"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-655" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-655"></a>            <span class="n">rows_inserted</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">count</span><span class="p">),</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-656"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-656" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-656"></a>            <span class="n">min_time_period</span><span class="o">=</span><span class="n">minimum</span> <span class="k">if</span> <span class="n">count</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-657"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-657" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-657"></a>            <span class="n">key_columns</span><span class="o">=</span><span class="n">keys</span><span class="p">,</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-658"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-658" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-658"></a>            <span class="n">changed_keys</span><span class="o">=</span><span class="n">changed_keys</span><span class="p">,</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-659"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-659" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-659"></a>        <span class="p">)</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-660"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-660" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-660"></a>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-661"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-661" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-661"></a>    <span class="c1"># Point de reprise à jour (ou en avance, signe d&#39;une incohérence)</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-662"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-662" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-662"></a>    <span class="k">if</span> <span class="n">since_snapshot</span> <span class="o">&gt;</span> <span class="n">current</span><span class="p">:</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-663"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-663" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-663"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-664"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-664" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-664"></a>            <span class="sa">f</span><span class="s2">&quot;since_snapshot </span><span class="si">{</span><span class="n">since_snapshot</span><span class="si">}</span><span class="s2"> is ahead of the current snapshot &quot;</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-665"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-665" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-665"></a>            <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">current</span><span class="si">}</span><span class="s2"> of catalog &#39;</span><span class="si">{</span><span class="n">catalog_alias</span><span class="si">}</span><span class="s2">&#39;&quot;</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-666"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-666" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-666"></a>        <span class="p">)</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-667"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-667" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-667"></a>    <span class="k">if</span> <span class="n">since_snapshot</span> <span class="o">==</span> <span class="n">current</span><span class="p">:</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-668"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-668" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-668"></a>        <span class="k">return</span> <span class="n">TableChanges</span><span class="p">(</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-669"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-669" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-669"></a>            <span class="n">since_snapshot</span><span class="o">=</span><span class="n">since_snapshot</span><span class="p">,</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-670"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-670" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-670"></a>            <span class="n">current_snapshot</span><span class="o">=</span><span class="n">current</span><span class="p">,</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-671"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-671" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-671"></a>            <span class="n">key_columns</span><span class="o">=</span><span class="n">keys</span><span class="p">,</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-672"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-672" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-672"></a>            <span class="n">changed_keys</span><span class="o">=</span><span class="n">no_keys</span><span class="p">,</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-673"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-673" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-673"></a>        <span class="p">)</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-674"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-674" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-674"></a>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-675"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-675" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-675"></a>    <span class="c1"># Lecture du flux de changements : comptages par type et clés distinctes</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-676"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-676" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-676"></a>    <span class="n">feed</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-677"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-677" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-677"></a>        <span class="sa">f</span><span class="s2">&quot;ducklake_table_changes(</span><span class="si">{</span><span class="n">quote_literal</span><span class="p">(</span><span class="n">catalog_alias</span><span class="p">)</span><span class="si">}</span><span class="s2">, &quot;</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-678"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-678" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-678"></a>        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">quote_literal</span><span class="p">(</span><span class="n">schema</span><span class="p">)</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">quote_literal</span><span class="p">(</span><span class="n">table</span><span class="p">)</span><span class="si">}</span><span class="s2">, &quot;</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-679"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-679" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-679"></a>        <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">since_snapshot</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">current</span><span class="si">}</span><span class="s2">)&quot;</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-680"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-680" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-680"></a>    <span class="p">)</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-681"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-681" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-681"></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-682"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-682" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-682"></a>        <span class="n">rows</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-683"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-683" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-683"></a>            <span class="sa">f</span><span class="s2">&quot;SELECT change_type, count(*), </span><span class="si">{</span><span class="n">min_expr</span><span class="si">}</span><span class="s2"> FROM </span><span class="si">{</span><span class="n">feed</span><span class="si">}</span><span class="s2"> GROUP BY change_type&quot;</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-684"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-684" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-684"></a>        <span class="p">)</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-685"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-685" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-685"></a>        <span class="n">changed_keys</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-686"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-686" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-686"></a>            <span class="nb">frozenset</span><span class="p">(</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-687"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-687" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-687"></a>                <span class="n">conn</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;SELECT DISTINCT </span><span class="si">{</span><span class="n">keys_sql</span><span class="si">}</span><span class="s2"> FROM </span><span class="si">{</span><span class="n">feed</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-688"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-688" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-688"></a>            <span class="p">)</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-689"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-689" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-689"></a>            <span class="k">if</span> <span class="n">keys</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-690"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-690" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-690"></a>            <span class="k">else</span> <span class="n">no_keys</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-691"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-691" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-691"></a>        <span class="p">)</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-692"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-692" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-692"></a>    <span class="k">except</span> <span class="n">duckdb</span><span class="o">.</span><span class="n">Error</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-693"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-693" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-693"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-694"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-694" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-694"></a>            <span class="sa">f</span><span class="s2">&quot;Changes of &#39;</span><span class="si">{</span><span class="n">schema</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">table</span><span class="si">}</span><span class="s2">&#39; since snapshot </span><span class="si">{</span><span class="n">since_snapshot</span><span class="si">}</span><span class="s2"> are &quot;</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-695"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-695" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-695"></a>            <span class="sa">f</span><span class="s2">&quot;no longer available (expired snapshots?): recompute everything &quot;</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-696"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-696" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-696"></a>            <span class="sa">f</span><span class="s2">&quot;and restart from changes_since(..., None). Cause: </span><span class="si">{</span><span class="n">exc</span><span class="si">}</span><span class="s2">&quot;</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-697"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-697" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-697"></a>        <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-698"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-698" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-698"></a>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-699"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-699" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-699"></a>    <span class="c1"># Comptages par type et minimum de la période sur toutes les lignes touchées</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-700"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-700" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-700"></a>    <span class="n">counts</span> <span class="o">=</span> <span class="p">{</span><span class="n">change_type</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">count</span><span class="p">)</span> <span class="k">for</span> <span class="n">change_type</span><span class="p">,</span> <span class="n">count</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">}</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-701"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-701" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-701"></a>    <span class="n">minima</span> <span class="o">=</span> <span class="p">[</span><span class="n">minimum</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">minimum</span> <span class="ow">in</span> <span class="n">rows</span> <span class="k">if</span> <span class="n">minimum</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">]</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-702"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-702" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-702"></a>    <span class="k">return</span> <span class="n">TableChanges</span><span class="p">(</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-703"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-703" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-703"></a>        <span class="n">since_snapshot</span><span class="o">=</span><span class="n">since_snapshot</span><span class="p">,</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-704"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-704" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-704"></a>        <span class="n">current_snapshot</span><span class="o">=</span><span class="n">current</span><span class="p">,</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-705"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-705" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-705"></a>        <span class="n">rows_inserted</span><span class="o">=</span><span class="n">counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;insert&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-706"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-706" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-706"></a>        <span class="n">rows_updated</span><span class="o">=</span><span class="n">counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;update_postimage&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-707"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-707" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-707"></a>        <span class="n">rows_deleted</span><span class="o">=</span><span class="n">counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;delete&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-708"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-708" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-708"></a>        <span class="n">min_time_period</span><span class="o">=</span><span class="nb">min</span><span class="p">(</span><span class="n">minima</span><span class="p">)</span> <span class="k">if</span> <span class="n">minima</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-709"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-709" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-709"></a>        <span class="n">key_columns</span><span class="o">=</span><span class="n">keys</span><span class="p">,</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-710"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-710" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-710"></a>        <span class="n">changed_keys</span><span class="o">=</span><span class="n">changed_keys</span><span class="p">,</span>
+</span><span id="dt_ducklake_manager.tables.changes_since--source--__span-0-711"><a id="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-711" name="dt_ducklake_manager.tables.changes_since--source--__codelineno-0-711"></a>    <span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["content.tabs.link", "content.code.annotate", "content.code.copy", "navigation.sections", "navigation.path"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      
+    
+  </body>
+</html>
