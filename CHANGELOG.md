@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.0](https://github.com/qbolliet/dt-ducklake-manager/compare/v0.6.1...v0.7.0) (2026-12-11)
+
+
+### Features
+
+* **tables:** add DuckLake table helpers for idempotent writes and change feeds ([dda6941](https://github.com/qbolliet/dt-ducklake-manager/commit/dda69417b1490c2f09215eddfc77a140a5d30006))
+
+
+### Documentation
+
+* fix documentation ([aadc109](https://github.com/qbolliet/dt-ducklake-manager/commit/aadc1095bcf0ccd850967c771a3a274b14210d05))
+* **tables:** document the table helpers ([1285aff](https://github.com/qbolliet/dt-ducklake-manager/commit/1285affaddbef59dbfc0ec138d4ddf37158692f6))
+
 ## [0.6.1](https://github.com/qbolliet/dt-ducklake-manager/compare/v0.6.0...v0.6.1) (2026-10-26)
 
 
