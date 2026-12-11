@@ -1,31 +1,45 @@
 # dt-ducklake-manager
 
-Utilities to build and manage a DuckLake database from a tabular dataset, designed for dashboard and ML prediction pipelines.
+`dt-ducklake-manager` builds and manages a DuckLake database from a tabular
+dataset. It is designed for dashboards and machine learning prediction
+pipelines.
 
 ## Objectives
 
-This package provides a complete lifecycle for a DuckLake database:
+The package covers the whole lifecycle of a DuckLake database. It lets you:
 
-- **Build** a structured schema from any tabular dataset
-- **Update** the database with new or modified observations (upsert)
-- **Delete** rows based on filter conditions
-- **Audit & validate** database integrity at configurable levels
-- **Maintain** physical storage (file compaction, snapshot expiry)
-- **Feed pipelines** with idempotent writes (create, then upsert) and change feeds (what changed since a snapshot)
+- **build** a structured schema from any tabular dataset
+- **update** the database with new or modified observations (upsert)
+- **delete** rows based on filter conditions
+- **audit and validate** database integrity at several levels of control
+- **maintain** physical storage (file compaction, snapshot expiry)
+- **feed pipelines** with idempotent writes (create, then upsert) and change
+  feeds (what changed since a snapshot)
 
-The schema is structured around exactly three tables per result set:
+Each result set relies on exactly three tables:
 
-- the `fact_table` holds the observations; categorical columns store their **original labels** directly (Parquet dictionary-encoding absorbs the storage cost), so there is no synthetic code ;
-- the `metadata` table describes each column of the fact table — one row per column — and is the contract between the database and the interface (label, SQL type, primary-key and categorical flags, column hierarchy via `parent_name`, the code → label link via `label_for`, and the UI fields `unit`, `display_format`, `family`, `description`, `default_aggregation`) ;
-- the `dataset_metadata` table describes the result set itself (title, description, source, last update, schema version, and `cluster_by`, the physical sort key).
+- The `fact_table` holds the observations. Categorical columns store their
+  **original labels** directly. Parquet dictionary-encoding absorbs the storage
+  cost, so no synthetic code is needed.
+- The `metadata` table describes each column of the fact table, with one row per
+  column. It forms the contract between the database and the interface. It
+  carries the label, the SQL type, the primary-key and categorical flags, the
+  column hierarchy (`parent_name`), the link between a code and its label
+  (`label_for`) and the UI fields `unit`, `display_format`, `family`,
+  `description` and `default_aggregation`.
+- The `dataset_metadata` table describes the result set itself. It carries its
+  title, description, source, last update, schema version and `cluster_by`, the
+  physical sort key.
 
-See [Schema and data model](schema.md) for the full description, and [Storage
-lifecycle and maintenance](maintenance.md) for how the physical storage is
-kept efficient over time.
+The [Schema and data model](schema.md) page describes this model in detail. The
+[Storage lifecycle and maintenance](maintenance.md) page explains how the
+physical storage stays efficient over time.
 
 ![Scheme for table storage](assets/schema_bdd.png)
 
-Input dataframes are handled via [narwhals](https://narwhals-dev.github.io/narwhals/), making the package compatible with pandas, polars, and any other narwhals-supported backend.
+The package reads input dataframes through
+[narwhals](https://narwhals-dev.github.io/narwhals/). It therefore accepts
+pandas, polars and any other backend narwhals supports.
 
 ## Installation
 
@@ -85,8 +99,8 @@ builder.build_schema(
     run_id="build-2026-01-01",
 )
 
-# 2. Update the database with new observations (upsert), adding a new
-# column on the fly
+# 2. Update the database with new observations (upsert) and add a new column
+# on the fly
 df_new = pd.DataFrame(
     {
         "date": ["2026-01-02"],
@@ -104,33 +118,34 @@ updater.update_database(
     run_id="update-2026-01-02",
 )
 
-# 3. Delete rows matching a condition
+# 3. Delete the rows matching a condition
 deleter = DatabaseDeleter(connection=connection)
 deleter.delete_rows(filters=[("score", "<", 0.6)])
 
-# 4. Audit database integrity on demand (every write already runs the cheap
-# BASIC audit; COMPREHENSIVE also scans the fact table)
+# 4. Audit database integrity on demand. Every write already runs the cheap
+# BASIC audit. COMPREHENSIVE also scans the fact table.
 auditor = DatabaseAuditor(connection=connection)
 report = auditor.validate_database(ValidationLevel.COMPREHENSIVE)
 print(report.recommendations)
 
-# 5. Run maintenance driven by measured storage indicators (never
-# destructive unless explicitly opted into)
+# 5. Run maintenance driven by measured storage indicators. It is never
+# destructive unless explicitly opted into.
 maintenance = DuckLakeMaintenance(connection)
 maintenance.maintain(MaintenancePolicy(retention_days=30))
 ```
 
-A code column can also carry its own label column(s) (e.g. a nomenclature code
-labelled in French and English) via the builder's `value_labels` argument —
-see [Codes and value labels](schema.md#codes-and-value-labels).
+A code column can also carry its own label columns, for instance a nomenclature
+code labelled in French and English. The builder's `value_labels` argument
+declares this link (see [Codes and value labels](schema.md#codes-and-value-labels)).
 
-Pipeline steps can rely on the table helpers of `dt_ducklake_manager.tables`:
-`write_dataframe` builds a result set on its first write and upserts it by
-primary key afterwards, and `changes_since` / `current_snapshot` tell a
-downstream step what changed since the snapshot it last processed — see
-[Table helpers for pipelines](tables.md).
+Pipeline steps can rely on the functions of `dt_ducklake_manager.tables`.
+`write_dataframe` builds a result set on its first write, then upserts it by
+primary key. `changes_since` and `current_snapshot` tell a downstream step what
+changed since the last snapshot it processed (see
+[Table helpers for pipelines](tables.md)).
 
-More detailed examples and parametrization walkthroughs are available in the `notebooks/` folder.
+The `notebooks/` folder holds more detailed examples and walkthroughs of the
+parameters.
 
 ## License
 
