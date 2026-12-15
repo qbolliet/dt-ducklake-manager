@@ -18,6 +18,10 @@
       
       
         
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../fr/architecture/" hreflang="fr">
+        
       
       
       <link rel="icon" href="../assets/logo.svg">
@@ -149,6 +153,32 @@
     
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../fr/architecture/" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
     
     
       
@@ -469,7 +499,7 @@
   <a href="#option-a-one-schema-per-catalog-main" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Option A — One schema per catalog (main)
+        Option A: one schema per catalog (main)
       
     </span>
   </a>
@@ -477,15 +507,15 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#option-b-multiple-schemas-within-a-single-catalog" class="md-nav__link">
+  <a href="#option-b-several-schemas-within-a-single-catalog" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Option B — Multiple schemas within a single catalog
+        Option B: several schemas within a single catalog
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Option B — Multiple schemas within a single catalog">
+    <nav class="md-nav" aria-label="Option B: several schemas within a single catalog">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2131,7 +2161,7 @@
   <a href="#option-a-one-schema-per-catalog-main" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Option A — One schema per catalog (main)
+        Option A: one schema per catalog (main)
       
     </span>
   </a>
@@ -2139,15 +2169,15 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#option-b-multiple-schemas-within-a-single-catalog" class="md-nav__link">
+  <a href="#option-b-several-schemas-within-a-single-catalog" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Option B — Multiple schemas within a single catalog
+        Option B: several schemas within a single catalog
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Option B — Multiple schemas within a single catalog">
+    <nav class="md-nav" aria-label="Option B: several schemas within a single catalog">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2222,146 +2252,150 @@
 
 
 <h1 id="architecture-design-trade-offs">Architecture &amp; design trade-offs</h1>
-<p>This page documents the structural decisions behind the storage model. It is intended as
-an architectural documentation of the current implementation.</p>
-<p>The design space is organized around <strong>two independent axes</strong>:</p>
+<p>This page presents the decisions underlying the data storage model. It
+describes the architecture of the current implementation.</p>
+<p>The design choices are organized around <strong>two independent axes</strong>:</p>
 <ul>
-<li><strong>Logical axis — result-set granularity</strong>: what determines whether new data
-  becomes new columns, new rows, or a new schema altogether?</li>
-<li><strong>Physical axis — catalog layout</strong>: how many DuckLake catalogs and schemas
-  hold the result sets?</li>
+<li>The <strong>logical axis</strong> concerns result-set granularity. It determines whether
+  new data becomes new columns or new rows of an existing schema, or a new
+  schema altogether.</li>
+<li>The <strong>physical axis</strong> concerns catalog layout. It determines how many DuckLake
+  catalogs and schemas are used to store the result sets.</li>
 </ul>
-<p>These axes are independent: a project can have one catalog per result set, or
-several result sets consolidated as schemas of a single catalog, regardless of
-how each individual result set's granularity was decided. Each axis is treated
-as its own section below.</p>
-<p>For context, the storage model (see the <a href="../">package description</a>) is
-made of exactly three tables per result set (see <a href="../schema/">Schema and data
-model</a> for the full description):</p>
+<p>A project can have one catalog per result set, or consolidate several result
+sets as schemas of a single catalog. This choice does not depend on how each
+result set's granularity was defined.</p>
+<p>As a reminder, the storage model (see the <a href="../">package description</a>) is
+made of exactly three tables per result set. The
+<a href="../schema/">Schema and data model</a> page describes them in detail.</p>
 <ul>
-<li>a <code>fact_table</code> holding the observations, categorical columns carrying their
-  original labels directly ;</li>
-<li>a <code>metadata</code> table describing each column (label, type, categorical status,
-  primary key, hierarchy, UI fields) ;</li>
-<li>a <code>dataset_metadata</code> table describing the result set itself.</li>
+<li>The <code>fact_table</code> holds the observations.</li>
+<li>The <code>metadata</code> table describes each column (label, type, categorical status,
+  primary key, hierarchy, UI fields).</li>
+<li>The <code>dataset_metadata</code> table describes the result set itself.</li>
 </ul>
 <hr />
 <h2 id="1-result-set-granularity">1. Result-set granularity</h2>
-<p>A <em>result set</em> is defined by its <strong>key</strong> — the combination of columns that
-identifies one observation (e.g. <code>(date, region, product)</code>) which usually corresponds to the primary keys of the fact table. The question this
-section answers is: given a new DataFrame, when does it become new rows of an
-existing <code>fact_table</code>, new columns of it, or an altogether different schema?</p>
-<p><strong>A DataFrame sharing the fact table's exact key is the same result set.</strong>
-New observations for existing (or new) key combinations are an
-<code>update_database</code> (upsert). New value columns keyed by the same primary keys
-are an <code>add_columns</code> (outer merge on the keys — see <a href="../schema/#design-choices-not-retained">Schema and data
-model</a> for why a value carried by a
-<em>partial</em> key is never silently broadcast over a fuller one).</p>
-<p><strong>A DataFrame carrying a different key is a different result set</strong>, and goes
-into its <strong>own schema</strong> — never into extra columns of an unrelated fact table.
-For example predictions keyed by <code>(date, region, product)</code> and Shapley values keyed by
-<code>(date, region, product, feature)</code> are two schemas, <code>predictions</code> and
-<code>shapley</code>, even though they come from the same model run and share several
-column <em>names</em>. Forcing them into one fact table would mean padding every
-prediction row with <code>NULL</code> Shapley columns (or the reverse), and would make
-the primary key of the combined table ambiguous.</p>
-<p><strong>Cross-result-set analysis joins on shared columns, not on ids.</strong> A
-query correlating <code>predictions</code> and <code>shapley</code> joins directly on their shared
-columns (<code>region</code>, <code>product</code>, …) — on the <strong>code</strong> when the column has one
-(a code is more stable than a label, which a nomenclature revision can
-rename via <a href="../schema/#changing-a-label"><code>update_value_labels</code></a>), on the
-label otherwise.</p>
+<p>A <em>result set</em> is defined by its <strong>key</strong>, that is the combination of columns
+that identifies one observation (for instance <code>(date, region, product)</code>). This
+key usually corresponds to the primary keys of the fact table. This section
+explains when a new DataFrame becomes new rows of an existing <code>fact_table</code>, new
+columns of it or a different schema.</p>
+<p><strong>A DataFrame sharing the fact table's exact key belongs to the same result
+set.</strong> New observations, for existing or new key combinations, go through an
+<code>update_database</code> (upsert), which updates existing rows or adds new ones. New value columns keyed by the same primary keys go
+through an <code>add_columns</code>, which performs an outer join on the keys. A value
+carried by a <em>partial</em> key is never silently broadcast over a fuller one,
+because it would form a different, denormalized result set. The
+<a href="../maintenance/#explicit-broadcast-of-a-partial-key-column">Explicit broadcast of a partial-key column</a>
+section shows how to do it deliberately.</p>
+<p><strong>A DataFrame carrying a different key forms a different result set.</strong> It goes
+into <strong>its own schema</strong>, never into extra columns of an unrelated fact table.
+For example, predictions keyed by <code>(date, region, product)</code> and Shapley values
+keyed by <code>(date, region, product, feature)</code> form two schemas, <code>predictions</code> and
+<code>shapley</code>. They still come from the same model run and share several column
+<em>names</em>. Forcing them into one fact table would mean padding every prediction
+row with <code>NULL</code> Shapley columns (or the reverse). The primary key of the
+combined table would also become ambiguous.</p>
+<p><strong>Cross-analysis between these result sets joins on shared columns, not on ids.</strong> A query
+correlating <code>predictions</code> and <code>shapley</code> joins them directly on their shared
+columns (<code>region</code>, <code>product</code>, …). It uses the <strong>code</strong> when the column has one,
+because a code is often more stable than a label. A nomenclature revision can indeed
+rename a label through <a href="../schema/#changing-a-label"><code>update_value_labels</code></a>.
+Failing that, it uses the label.</p>
 <h3 id="multi-catalog-reads">Multi-catalog reads</h3>
-<p>A single connection can <code>ATTACH</code> several DuckLake catalogs and join across
-them freely for reads (measured). Writes are more constrained: <strong>a single
-DuckDB transaction can only write to one attached database</strong>.
-Consequently:</p>
+<p>A single connection can <code>ATTACH</code> several DuckLake catalogs and join across them
+freely for reads. Writes are more constrained,
+because <strong>a single DuckDB transaction can only write to one attached
+database</strong>. Three rules follow:</p>
 <ul>
-<li>cross-catalog access is for <strong>reads only</strong>;</li>
-<li>a secondary catalog attached purely for reading should use
-  <code>DuckLakeConnector(..., read_only=True)</code> and, when the primary catalog's
-  schema must stay active, <code>attach(activate_schema=False)</code> so attaching the
-  second catalog does not steal the connection's current schema;</li>
-<li>no operation in this package ever writes across two catalogs in the same
-  transaction, and application code combining several catalogs should keep the
-  same discipline.</li>
+<li>Cross-catalog access is for <strong>reads only</strong>.</li>
+<li>A secondary catalog attached for reading only uses
+  <code>DuckLakeConnector(..., read_only=True)</code>. When the primary catalog's schema
+  must stay active, it also uses <code>attach(activate_schema=False)</code>. Attaching the
+  second catalog then does not take over the connection's current schema.</li>
+<li>No operation in the package ever writes to two catalogs in the same
+  transaction. Code reusing <code>dt-ducklake-manager</code> that combines several catalogs
+  should keep the same discipline.</li>
 </ul>
 <hr />
 <h2 id="2-schema-organization-within-a-catalog">2. Schema organization within a catalog</h2>
-<p>A DuckLake catalog can hold several schemas. Both layouts are supported (see
-<a href="../api/connection/DuckLakeConnector/"><code>DuckLakeConnector</code></a>): every schema-aware
-class accepts a <code>schema</code> argument (default <code>main</code>) and qualifies its table
-references accordingly, so several result sets can live as separate schemas of one
-catalog. The question is whether to keep one schema per catalog or to consolidate
-several result sets as separate schemas within one catalog.</p>
-<p>This axis is <strong>orthogonal to <a href="#1-result-set-granularity">section 1</a></strong>: whether
-result sets live in separate catalogs or as separate schemas of one catalog,
-each keeps its own <code>fact_table</code> / <code>metadata</code> / <code>dataset_metadata</code> triplet —
-there is no dimension table in either layout to share or duplicate.</p>
-<h3 id="option-a-one-schema-per-catalog-main">Option A — One schema per catalog (<code>main</code>)</h3>
+<p>A DuckLake catalog can hold several schemas, and both layouts are supported (see
+<a href="../api/connection/DuckLakeConnector/"><code>DuckLakeConnector</code></a>). Every schema-aware
+class accepts a <code>schema</code> argument (<code>main</code> by default) and qualifies its table
+references accordingly. Several result sets can therefore live as separate
+schemas of one catalog. The remaining choice is between one schema per catalog
+and several result sets consolidated in a single catalog.</p>
+<p>This axis is <strong>orthogonal to <a href="#1-result-set-granularity">section 1</a></strong>. Whether
+result sets live in separate catalogs or as schemas of one catalog, each keeps
+its own <code>fact_table</code> / <code>metadata</code> / <code>dataset_metadata</code> triplet.</p>
+<h3 id="option-a-one-schema-per-catalog-main">Option A: one schema per catalog (<code>main</code>)</h3>
 <p>Each catalog contains exactly one schema, holding one fact table and its
 companion tables. This is the default layout.</p>
 <p><strong>Advantages</strong></p>
 <ul>
-<li><strong>Snapshot isolation</strong>: DuckLake snapshots are per catalog, so each result set
-  has an independent time-travel history — updating one result set does not
-  advance the snapshot version seen by readers of another.</li>
-<li><strong>Concurrency isolation</strong>: with the file-based DuckDB backend, the catalog file
-  is locked at the process level; separate catalogs let result sets be written
-  in parallel.</li>
-<li><strong>Simple routing</strong>: a connection targets a single schema (<code>USE db.main</code>), with
-  no schema-selection logic.</li>
+<li><strong>Snapshots are isolated.</strong> DuckLake snapshots are per catalog, so each result
+  set has an independent time-travel history. Updating one result set does not
+  advance the snapshot version seen by the readers of another.</li>
+<li><strong>Writes are isolated.</strong> With the file-based DuckDB backend, the catalog file
+  is locked at the process level. Separate catalogs let several result sets be
+  written in parallel.</li>
+<li><strong>Routing stays simple.</strong> A connection targets a single schema
+  (<code>USE db.main</code>), with no schema-selection logic.</li>
 </ul>
 <p><strong>Disadvantages (complexity)</strong></p>
 <ul>
-<li><strong>Catalog proliferation</strong>: each result set is a separate catalog to attach and
+<li><strong>Catalogs multiply.</strong> Each result set is a separate catalog to attach and
   administer.</li>
-<li><strong>Cross-result-set joins</strong> require attaching several catalogs within the same
+<li><strong>Cross-result-set joins</strong> require attaching several catalogs on the same
   connection.</li>
 </ul>
-<h3 id="option-b-multiple-schemas-within-a-single-catalog">Option B — Multiple schemas within a single catalog</h3>
-<p>Result sets are stored as separate schemas in one catalog (e.g.
-<code>predictions.fact_table</code>, <code>shapley.fact_table</code>), sharing one catalog backend. A
-single shared connection drives all schemas: each builder/manager qualifies its
-tables by its <code>schema</code>, and <code>DuckLakeConnector</code> creates the schema on first use.</p>
+<h3 id="option-b-several-schemas-within-a-single-catalog">Option B: several schemas within a single catalog</h3>
+<p>Result sets are stored as separate schemas of one catalog (for instance
+<code>predictions.fact_table</code> and <code>shapley.fact_table</code>) and share its backend. A
+single shared connection drives all schemas. Each builder or manager qualifies
+its tables by its <code>schema</code>, and <code>DuckLakeConnector</code> creates the schema on first
+use.</p>
 <p><strong>Advantages</strong></p>
 <ul>
-<li><strong>Single catalog</strong> to attach and administer; cross-schema joins are
-  first-class on a single connection, and need no id-resolution step, since fact tables carry labels
-  directly.</li>
-<li><strong>Coherent transactions</strong> across schemas.</li>
-<li>Pairs naturally with a server-based catalog backend (PostgreSQL), which
-  supports concurrent readers and writers.</li>
+<li><strong>A single catalog</strong> needs attaching and administering. Cross-schema joins are
+  first-class on a single connection. They need no id-resolution step, since
+  fact tables carry labels directly.</li>
+<li><strong>Transactions stay coherent</strong> across schemas.</li>
+<li><strong>A server-based catalog</strong> (PostgreSQL) pairs naturally with this layout,
+  because it supports concurrent readers and writers.</li>
 </ul>
 <p><strong>Disadvantages (complexity)</strong></p>
 <ul>
-<li><strong>Snapshot granularity is the whole catalog</strong>, not the schema: time-travel to a
-  specific result set becomes ambiguous, since updating one schema advances the
-  catalog version for all of them.</li>
-<li><strong>With the file-based backend, a single catalog file serializes writes</strong> across
-  all schemas (process-level lock).</li>
-<li><strong>Requires schema routing</strong> in the connection and management layer.</li>
+<li><strong>Snapshots cover the whole catalog</strong>, not the schema. Time travel to a
+  specific result set becomes harder, because updating one schema advances
+  the catalog version for all of them.</li>
+<li><strong>With the file-based backend, a single catalog file serializes the writes</strong>
+  of all schemas (process-level lock).</li>
+<li><strong>Schema routing</strong> becomes necessary in the connection and management layer.</li>
 </ul>
 <h4 id="nested-schemas">Nested schemas</h4>
-<p>Since DuckLake 1.1, a schema can live inside another (<code>CREATE SCHEMA
-db.sales.europe</code>). A nested schema is passed to the <code>schema</code> argument as its
-levels joined with a dot — <code>schema="sales.europe"</code>, the convention shared with the
-GraphQL API we developped to plug on these datasets — and its tables are qualified level by level
-(<code>"db"."sales"."europe"."fact_table"</code>). Consequences:</p>
+<p>Since DuckLake 1.1, a schema can live inside another
+(<code>CREATE SCHEMA db.sales.europe</code>). A nested schema is passed to the <code>schema</code>
+argument as its levels joined with a dot (<code>schema="sales.europe"</code>). The GraphQL
+API developed to serve these datasets follows the same convention. The tables of
+a nested schema are qualified level by level
+(<code>"db"."sales"."europe"."fact_table"</code>). Several consequences follow:</p>
 <ul>
-<li>the dot is reserved as the level separator: a flat schema whose own name
-  contains a dot cannot be targeted, and a path with an empty level
-  (<code>"a..b"</code>) is rejected;</li>
-<li>a nested schema needs an attached catalog: without it, the first level would be
-  read as a catalog name;</li>
-<li><code>DuckLakeConnector</code> and <code>DuckLakeTablesBuilder</code> create the missing parent levels,
-  but the connector does <strong>not</strong> <code>USE</code> a nested schema (DuckDB's <code>USE</code> only
-  accepts <code>catalog.schema</code>); the package qualifies every reference, so only
-  unqualified user queries are affected;</li>
+<li>The dot is reserved as the level separator. A flat schema whose own name
+  contains a dot cannot be targeted, and a path with an empty level (<code>"a..b"</code>)
+  is rejected.</li>
+<li>A nested schema needs an attached catalog. Without it, the first level would
+  be read as a catalog name.</li>
+<li><code>DuckLakeConnector</code> and <code>DuckLakeTablesBuilder</code> create the missing parent
+  levels. The connector does <strong>not</strong> <code>USE</code> a nested schema, because DuckDB's
+  <code>USE</code> only accepts <code>catalog.schema</code>. The package qualifies every reference, so
+  only unqualified user queries are affected.</li>
 <li><code>information_schema</code>, <code>duckdb_schemas()</code> and the internal <code>ducklake_schema</code>
   table report only the <strong>last</strong> level of a nested schema (<code>europe</code> for both
-  <code>sales.europe</code> and <code>hr.europe</code>), so schemas are resolved by walking their
-  parents (<code>parent_schema_oid</code> / <code>parent_schema_id</code>), never by leaf name.</li>
+  <code>sales.europe</code> and <code>hr.europe</code>). Schemas are therefore resolved by walking
+  their parents (<code>parent_schema_oid</code> / <code>parent_schema_id</code>), never by the name of
+  their last level.</li>
 </ul>
 <h3 id="summary">Summary</h3>
 <table>
@@ -2375,47 +2409,50 @@ GraphQL API we developped to plug on these datasets — and its tables are quali
 </thead>
 <tbody>
 <tr>
-<td>A — One schema per catalog</td>
-<td>Per-result-set snapshots and locking; simple routing</td>
-<td>Catalog proliferation; multi-catalog attach for cross joins</td>
+<td>A, one schema per catalog</td>
+<td>Per-result-set snapshots and locking, simple routing</td>
+<td>Catalog proliferation, multi-catalog attach for cross joins</td>
 <td>✅ default</td>
 </tr>
 <tr>
-<td>B — Multiple schemas per catalog</td>
-<td>Single catalog; first-class cross-schema joins; fits a server backend</td>
-<td>Catalog-level snapshots; serialized writes on the file backend; schema routing</td>
+<td>B, several schemas per catalog</td>
+<td>Single catalog, first-class cross-schema joins, fits a server backend</td>
+<td>Catalog-level snapshots, serialized writes on the file backend, schema routing</td>
 <td>✅ supported</td>
 </tr>
 </tbody>
 </table>
 <hr />
 <h2 id="3-transactions-and-recovery">3. Transactions and recovery</h2>
-<p><strong>Every public write operation is one DuckDB transaction.</strong>
-<code>update_database</code>, <code>add_columns</code>, <code>delete_rows</code> and <code>delete_columns</code> each open a
-single <code>BEGIN</code> / <code>COMMIT</code> block (<code>BaseSchemaManager._transaction</code>) and <code>ROLLBACK</code>
-on any exception, so a failure mid-operation leaves the schema exactly as it was
-— fact table, <code>metadata</code> rows and added columns alike, since DuckDB rolls DDL
-back along with DML. There is no application-level transaction machinery: no
-registered operations, no savepoints, no compensating <code>rollback_func</code>.</p>
-<p><code>use_transaction=False</code> keeps the same ordered steps but runs them in autocommit
-mode: faster, and a failure then leaves whatever was already written in place.</p>
+<p><strong>Every write operation is one DuckDB transaction.</strong> <code>update_database</code>,
+<code>add_columns</code>, <code>delete_rows</code> and <code>delete_columns</code> each open a single <code>BEGIN</code> /
+<code>COMMIT</code> block (<code>BaseSchemaManager._transaction</code>). They run a <code>ROLLBACK</code> on any
+exception. A failure mid-operation therefore leaves the schema exactly as it
+was. This holds for the fact table, the <code>metadata</code> rows and the added columns
+alike, because DuckDB rolls DDL back along with DML. The package adds no
+transaction machinery. There are no registered operations, no
+savepoints and no compensating <code>rollback_func</code>.</p>
+<p><code>use_transaction=False</code> keeps the same ordered steps but runs them in
+autocommit mode. Execution is faster, but a failure then leaves whatever was
+already written in place.</p>
 <p><strong>Every write audits its own result, cheaply.</strong> Right before its commit, each
-write runs the <code>BASIC</code> structural audit of <code>DatabaseAuditor</code> (the three tables
-exist, <code>metadata</code> describes exactly the fact table's columns with consistent
-types, the <code>parent_name</code> links form a forest, the <code>label_for</code> declarations are
-valid). It reads only the catalog and the small metadata tables, never the fact
-table, and a critical issue rolls the write back. The <code>COMPREHENSIVE</code> level adds
-the checks that scan the fact table (primary key uniqueness, code → label
-dependency, null shares) and is meant to be run on demand; <code>audit_level</code> selects
-the level run by the writes, or disables it.</p>
-<p><strong>Input errors raise, execution errors roll back.</strong> An invalid request — missing
-or null primary key, unknown column, duplicated key in a batch, violated
-code/label dependency, malformed filter — raises <code>ValueError</code> before or after an
-automatic rollback. An execution failure (database error) is rolled back too;
-<code>update_database</code> then returns <code>False</code>.</p>
+write runs the <code>BASIC</code> structural audit of <code>DatabaseAuditor</code>. This audit checks
+that the three tables exist and that <code>metadata</code> describes exactly the fact
+table's columns with consistent types. It also checks that the <code>parent_name</code>
+links form a forest and that the <code>label_for</code> declarations are valid. It reads
+only the catalog and the small metadata tables, never the fact table. A critical
+issue rolls the write back. The <code>COMPREHENSIVE</code> level adds checks that scan
+the fact table (primary key uniqueness, code → label dependency, null shares).
+It is meant to be run on demand. <code>audit_level</code> selects the level run by the
+writes, or disables the audit.</p>
+<p><strong>Input errors raise, execution errors roll back.</strong> An invalid request raises
+<code>ValueError</code>, before or after an automatic rollback. This is the case for a
+missing or null primary key, an unknown column, a duplicated key in a batch, a
+violated code/label dependency or a malformed filter. An execution failure
+(database error) is rolled back too, and <code>update_database</code> then returns <code>False</code>.</p>
 <p><strong>Post-write maintenance runs after the commit, never inside it.</strong>
-<code>merge_adjacent_files</code> and <code>rewrite_data_files</code> are called once the transaction
-has closed: they are optimizations, and a compaction failure must never undo a
+<code>merge_adjacent_files</code> and <code>rewrite_data_files</code> are called once the database write
+transaction has closed. They are optimizations, and a compaction failure must never undo a
 successful write.</p>
 <p><strong>Time travel is the recovery mechanism.</strong> No backup file is written, because
 DuckLake already persists the full snapshot history. To recover from a bad write
@@ -2424,17 +2461,19 @@ that was itself committed:</p>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">recovery</span><span class="o">.</span><span class="n">list_ducklake_snapshots</span><span class="p">())</span>  <span class="c1"># pick a snapshot_id (author = run_id)</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">recovery</span><span class="o">.</span><span class="n">restore_snapshot</span><span class="p">(</span><span class="mi">17</span><span class="p">,</span> <span class="n">run_id</span><span class="o">=</span><span class="s2">&quot;rollback-run-42&quot;</span><span class="p">)</span>
 </span></code></pre></div>
-<p><code>restore_snapshot</code> copies the result set's tables as they were at the snapshot
-(<code>SELECT * FROM &lt;table&gt; AT (VERSION =&gt; 17)</code>) into temporary tables, then empties
-and refills the live tables in a single transaction. The restoration is itself a
-new snapshot: the states in between remain readable, and the restoration can be
-undone the same way. Only rows are restored: a table whose columns changed since
-the snapshot is refused, since re-creating it would lose its DuckLake identity.
-There is no in-place "repair" strategy: an automatic fix of a corrupted base
-(deleting rows with nulls, re-creating the fact table to deduplicate it) destroys
-data or history without the caller deciding it, which time travel never does.
+<p><code>restore_snapshot</code> copies the result set's tables, as they were at the snapshot
+(<code>SELECT * FROM &lt;table&gt; AT (VERSION =&gt; 17)</code>), into temporary tables. It then
+empties and refills the live tables in a single transaction. The restoration is
+itself a new snapshot. The states in between remain readable, and the
+restoration can be undone the same way. Only rows are restored. A table whose
+columns changed since the snapshot is refused, since re-creating it would lose
+its DuckLake identity.</p>
+<p>The package offers no in-place "repair" strategy. An automatic fix of a
+corrupted base destroys data or history without the caller deciding it. This is
+the case when rows with nulls are deleted or when the fact table is re-created
+to deduplicate it. Time travel, on the other hand, never destroys anything.
 Snapshot expiry (<code>expire_snapshots</code>) is planned maintenance with an explicit
-retention — never a side effect of a write, because it is what destroys the
+retention. It is never a side effect of a write, because it is what destroys the
 ability to recover.</p>
 
 

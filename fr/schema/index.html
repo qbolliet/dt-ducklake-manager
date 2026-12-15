@@ -1,0 +1,3096 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://qbolliet.github.io/dt-ducklake-manager/fr/schema/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../maintenance/">
+      
+      
+        
+          <link rel="alternate" href="../../schema/" hreflang="en">
+        
+          <link rel="alternate" href="./" hreflang="fr">
+        
+      
+      
+      <link rel="icon" href="../../assets/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Schéma et modèle de données - Ducklake Manager</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#schema-et-modele-de-donnees" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../" title="Ducklake Manager" class="md-header__button md-logo" aria-label="Ducklake Manager" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Ducklake Manager
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Schéma et modèle de données
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Sélectionner la langue">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../schema/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/qbolliet/dt-ducklake-manager" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="Ducklake Manager" class="md-nav__button md-logo" aria-label="Ducklake Manager" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="logo">
+
+    </a>
+    Ducklake Manager
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/qbolliet/dt-ducklake-manager" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Présentation du package
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schéma et modèle de données
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schéma et modèle de données
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#les-trois-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les trois tables
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Les trois tables">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fact_table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fact_table
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        metadata
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dataset_metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dataset_metadata
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#statut-categoriel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Statut catégoriel
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hierarchies-de-colonnes-et-convention-null" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hiérarchies de colonnes et convention NULL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#codes-et-libelles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Codes et libellés
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Codes et libellés">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#invariants-et-moment-de-leur-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Invariants et moment de leur vérification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changer-un-libelle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changer un libellé
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stockage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stockage
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Types
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Types">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sql_type-est-le-type-physique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sql_type est le type physique
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#les-types-composites-sont-refuses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les types composites sont refusés
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#noms-de-colonnes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Noms de colonnes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ordre-des-modalites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ordre des modalités
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cluster_by-et-ordre-de-tri-physique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cluster_by et ordre de tri physique
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tracabilite-des-executions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Traçabilité des exécutions
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maintenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cycle de vie du stockage et maintenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fonctions de table pour les pipelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture et arbitrages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation de l'API (en anglais)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Documentation de l'API (en anglais)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_1" id="__nav_6_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    connection
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    connection
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/connection/DuckLakeConnector/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DuckLakeConnector
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/connection/CatalogType/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CatalogType
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    maintenance
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    maintenance
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/maintenance/ValidationLevel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ValidationLevel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/maintenance/IssueType/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IssueType
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/maintenance/IssueSeverity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IssueSeverity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/maintenance/ValidationIssue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ValidationIssue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/maintenance/ValidationReport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ValidationReport
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/maintenance/DatabaseAuditor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DatabaseAuditor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/maintenance/DuckLakeProcedures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DuckLakeProcedures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/maintenance/DuckLakeMaintenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DuckLakeMaintenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/maintenance/MaintenancePolicy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaintenancePolicy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/maintenance/StorageReport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    StorageReport
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/maintenance/DatabaseRecoveryManager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DatabaseRecoveryManager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/operations/DatabaseDeleter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DatabaseDeleter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/operations/DatabaseUpdater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DatabaseUpdater
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/operations/BaseSchemaManager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BaseSchemaManager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    reporting
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    reporting
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/reporting/OperationReport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OperationReport
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_5" id="__nav_6_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    schema
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    schema
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/schema/SchemaBuilder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SchemaBuilder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/schema/DuckLakeTablesBuilder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DuckLakeTablesBuilder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_6" id="__nav_6_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tables
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    tables
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/tables/write_dataframe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    write_dataframe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/tables/write_dataframe_with_report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    write_dataframe_with_report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/tables/WriteResult/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WriteResult
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/tables/fact_table_exists/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    fact_table_exists
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/tables/current_snapshot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    current_snapshot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/tables/changes_since/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    changes_since
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/tables/TableChanges/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TableChanges
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/tables/FACT_TABLE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FACT_TABLE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    utils
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    utils
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/utils/remove_dataframe_duplicates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    remove_dataframe_duplicates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/utils/map_python_to_sql_type/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    map_python_to_sql_type
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/utils/quote_ident/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    quote_ident
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/utils/quote_literal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    quote_literal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/utils/qualify_table/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    qualify_table
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/utils/SchemaScoped/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SchemaScoped
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/utils/METADATA_COLUMNS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    METADATA_COLUMNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/utils/get_column_hierarchies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    get_column_hierarchies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/utils/get_value_label_columns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    get_value_label_columns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/utils/validate_value_labels/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    validate_value_labels
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/utils/check_value_label_dependency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    check_value_label_dependency
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#les-trois-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les trois tables
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Les trois tables">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fact_table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fact_table
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        metadata
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dataset_metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dataset_metadata
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#statut-categoriel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Statut catégoriel
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hierarchies-de-colonnes-et-convention-null" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hiérarchies de colonnes et convention NULL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#codes-et-libelles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Codes et libellés
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Codes et libellés">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#invariants-et-moment-de-leur-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Invariants et moment de leur vérification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#changer-un-libelle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changer un libellé
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lecture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stockage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stockage
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Types
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Types">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sql_type-est-le-type-physique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sql_type est le type physique
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#les-types-composites-sont-refuses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les types composites sont refusés
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#noms-de-colonnes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Noms de colonnes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ordre-des-modalites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ordre des modalités
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cluster_by-et-ordre-de-tri-physique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cluster_by et ordre de tri physique
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tracabilite-des-executions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Traçabilité des exécutions
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="schema-et-modele-de-donnees">Schéma et modèle de données</h1>
+<p>Chaque jeu de données résultat occupe un <strong>schéma</strong> DuckLake
+composé d'exactement trois tables. Un catalogue peut contenir plusieurs de ces
+schémas. La page <a href="../architecture/">Architecture et arbitrages</a> explique comment
+ils s'articulent entre eux et avec le catalogue. Cette page décrit le contenu
+d'un schéma et la façon de lire chacune de ses parties.</p>
+<p><img alt="Schéma du stockage des tables" src="../assets/schema_bdd.png" /></p>
+<h2 id="les-trois-tables">Les trois tables</h2>
+<h3 id="fact_table"><code>fact_table</code></h3>
+<p>La table de faits contient les observations, avec une colonne par variable à sa
+largeur SQL naturelle (voir <a href="#types">Types</a>). Le schéma ne contient aucune table
+de dimension ni aucun code synthétique. Une colonne catégorielle stocke
+directement son libellé (<code>"Île-de-France"</code> et non un identifiant entier).
+L'encodage par dictionnaire de Parquet absorbe déjà le coût de stockage des
+libellés répétés, et passer par un identifiant n'apporterait donc rien.</p>
+<p>La table présente trois propriétés :</p>
+<ul>
+<li>Elle est dédoublonnée sur les clés primaires lors de la construction.</li>
+<li>DuckLake la <strong>trie</strong> selon <code>dataset_metadata.cluster_by</code>, déclarée comme sa
+  clé <code>SORTED BY</code> (voir
+  <a href="#cluster_by-et-ordre-de-tri-physique"><code>cluster_by</code> et ordre de tri physique</a>).</li>
+<li>Elle peut être partitionnée à la manière de Hive sur des colonnes de très
+  faible cardinalité que les requêtes filtrent systématiquement (année, pays).
+  Ce partitionnement ne doit jamais produire de fichiers de moins de 100 Mo
+  environ.</li>
+</ul>
+<h3 id="metadata"><code>metadata</code></h3>
+<p>La table <code>metadata</code> contient une ligne par colonne de la <code>fact_table</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Colonne</th>
+<th>Type</th>
+<th>Nullable</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>VARCHAR</td>
+<td>non</td>
+<td>Nom technique de la colonne</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td>VARCHAR</td>
+<td>non</td>
+<td>Libellé affiché (vaut <code>name</code> par défaut)</td>
+</tr>
+<tr>
+<td><code>sql_type</code></td>
+<td>VARCHAR</td>
+<td>non</td>
+<td>Type DuckDB <strong>physique</strong> de la colonne stockée, paramètres compris (<code>BIGINT</code>, <code>DOUBLE</code>, <code>DECIMAL(10,2)</code>, …). Il pilote le choix du graphique selon le type côté interface (voir <a href="#types">Types</a>).</td>
+</tr>
+<tr>
+<td><code>is_primary_key</code></td>
+<td>BOOLEAN</td>
+<td>non</td>
+<td>Indique si la colonne fait partie de la clé logique (dédoublonnage, upsert)</td>
+</tr>
+<tr>
+<td><code>is_categorical</code></td>
+<td>BOOLEAN</td>
+<td>non</td>
+<td><strong>Métadonnée purement d'interface.</strong> Elle indique que la colonne se filtre par un menu de sélection et peut servir de <code>groupBy</code>. Elle ne pilote jamais aucune décision de stockage.</td>
+</tr>
+<tr>
+<td><code>parent_name</code></td>
+<td>VARCHAR</td>
+<td>oui</td>
+<td>Colonne parente dans une hiérarchie de colonnes (voir plus bas)</td>
+</tr>
+<tr>
+<td><code>label_for</code></td>
+<td>VARCHAR</td>
+<td>oui</td>
+<td>Renseigné sur une <strong>colonne de libellé</strong>. Il nomme la colonne de code dont elle porte les libellés (voir <a href="#codes-et-libelles">Codes et libellés</a>).</td>
+</tr>
+<tr>
+<td><code>unit</code></td>
+<td>VARCHAR</td>
+<td>oui</td>
+<td>Suffixe des axes et des infobulles (<code>"€"</code>, <code>"%"</code>, <code>"MW"</code>)</td>
+</tr>
+<tr>
+<td><code>display_format</code></td>
+<td>VARCHAR</td>
+<td>oui</td>
+<td>Chaîne de format d3 (<code>",.2f"</code>, <code>".0%"</code>)</td>
+</tr>
+<tr>
+<td><code>family</code></td>
+<td>VARCHAR</td>
+<td>oui</td>
+<td>Regroupement thématique des variables dans les menus</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>VARCHAR</td>
+<td>oui</td>
+<td>Texte d'aide contextuelle</td>
+</tr>
+<tr>
+<td><code>default_aggregation</code></td>
+<td>VARCHAR</td>
+<td>oui</td>
+<td>Une valeur parmi <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>, <code>COUNT</code>, <code>MEDIAN</code> et <code>MODE</code>, validée à l'écriture</td>
+</tr>
+</tbody>
+</table>
+<p>Les cinq colonnes marquées « non » (<code>name</code>, <code>label</code>, <code>sql_type</code>,
+<code>is_categorical</code>, <code>is_primary_key</code>) sont déclarées <code>NOT NULL</code> dans le
+<code>CREATE TABLE</code>, et DuckLake fait respecter cette contrainte. <code>is_categorical</code> et
+<code>is_primary_key</code> valent <code>FALSE</code> par défaut. Le libellé est obligatoire, si bien
+que <code>update_column_metadata(column, label=None)</code> lève une <code>ValueError</code> s'il n'est pas renseigné. Les autres champs d'interface restent effaçables avec <code>None</code>.</p>
+<p><code>metadata</code> forme <strong>le contrat entre la base de données et l'interface</strong>. Tout ce dont
+l'interface a besoin pour requêter et représenter les données y figure (libellé, type, statut
+catégoriel, hiérarchie, unité, format, famille, agrégation par défaut). Rien de
+tout cela n'est déduit des données au moment de la requête.</p>
+<p><code>label</code> et <code>label_for</code> ne se recouvrent pas. <code>label</code> est le libellé <strong>de la
+colonne elle-même</strong>, affiché par exemple en en-tête (« Code NC8 »). <code>label_for</code>
+nomme la colonne dont cette colonne porte les libellés <strong>valeur par valeur</strong>
+(le code <code>"01012100"</code> a pour libellé « Chevaux reproducteurs de race pure »). Il
+relie ainsi une colonne de code à sa colonne de libellé (voir
+<a href="#codes-et-libelles">Codes et libellés</a>).</p>
+<p>Un lot ultérieur peut entrer en conflit de type avec la table, par exemple une
+mise à jour qui apporte un <code>Int32</code> là où un <code>BIGINT</code> est stocké. Le conflit se
+résout selon l'ordre des types SQL <code>BOOLEAN &lt; TINYINT &lt; SMALLINT &lt; INTEGER &lt;
+BIGINT &lt; FLOAT &lt; DOUBLE &lt; VARCHAR</code>, en conservant la largeur la plus grande. Un
+lot d'<code>Int32</code> ne réduit donc jamais un <code>BIGINT</code> stocké
+(<code>resolve_sql_type_conflict</code>). Quand une colonne est élargie, <code>sql_type</code> est
+réécrit avec le type relu dans la table après l'<code>ALTER</code>, comme partout ailleurs
+(voir <a href="#types">Types</a>). Les types absents de cet ordre (<code>DECIMAL</code>, types
+temporels, <code>BLOB</code>) ne sont jamais élargis et le type stocké est conservé.</p>
+<h3 id="dataset_metadata"><code>dataset_metadata</code></h3>
+<p>La table <code>dataset_metadata</code> contient une ligne par schéma.</p>
+<table>
+<thead>
+<tr>
+<th>Colonne</th>
+<th>Type</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>label</code></td>
+<td>VARCHAR</td>
+<td>Titre du jeu de données résultat</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>VARCHAR</td>
+<td>Sous-titre ou description</td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td>VARCHAR</td>
+<td>Provenance (modèle, pipeline)</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>TIMESTAMP</td>
+<td>Date de la dernière écriture réussie (construction, mise à jour, ajout ou suppression de colonne), <strong>en UTC</strong></td>
+</tr>
+<tr>
+<td><code>schema_version</code></td>
+<td>INTEGER</td>
+<td>Vaut toujours <code>1</code> pour l'instant et reste réservé à une future migration</td>
+</tr>
+<tr>
+<td><code>cluster_by</code></td>
+<td>VARCHAR</td>
+<td>Liste JSON des colonnes de tri physique (voir plus bas)</td>
+</tr>
+</tbody>
+</table>
+<p><code>updated_at</code> et <code>schema_version</code> sont toujours renseignés. Les autres champs
+proviennent d'arguments optionnels du builder (<code>dataset_label</code>,
+<code>dataset_description</code>, <code>dataset_source</code>).</p>
+<p><code>updated_at</code> est exprimé <strong>en UTC</strong>. La colonne est un <code>TIMESTAMP</code> sans fuseau
+horaire, et la valeur est donc stockée comme une date UTC naïve, sans <code>tzinfo</code>.
+Un consommateur qui la sérialise doit la marquer comme UTC (suffixe <code>Z</code>) et ne
+doit pas la traiter comme une heure locale.</p>
+<h2 id="statut-categoriel">Statut catégoriel</h2>
+<p><code>is_categorical</code> détermine le widget de filtre. Une colonne catégorielle se
+filtre par un menu de sélection, les autres par un champ de recherche.
+L'interface lit les modalités d'une colonne catégorielle avec un simple
+<code>SELECT DISTINCT</code> sur la table de faits, avec recherche et limite. Cette requête
+coûte peu sur une colonne encodée par dictionnaire. Le libellé d'une modalité
+est égal à sa valeur (<code>label = value</code>), <strong>sauf</strong> pour une colonne de code qui
+possède sa propre colonne de libellé (voir
+<a href="#codes-et-libelles">Codes et libellés</a>). Dans ce cas, <code>value</code> est le code et
+<code>label</code> son libellé.</p>
+<p>L'indicateur est <strong>inféré une seule fois</strong>, à la création de la colonne :</p>
+<ul>
+<li>Lors de <code>build_schema</code>, il dépend du nombre de valeurs distinctes non nulles
+  d'une colonne textuelle, comparé à <code>categorical_threshold</code>.
+  <code>categorical_overrides</code> permet de le forcer colonne par colonne.</li>
+<li>Pour une colonne ajoutée plus tard, avec <code>allow_new_columns=True</code> sur
+  <code>update_database</code> ou avec <code>add_columns</code>, il dépend du <code>categorical_threshold</code>
+  propre à l'updater.</li>
+</ul>
+<p>Aucune écriture ultérieure ne le <strong>recalcule</strong>. Une mise à jour ou une
+suppression qui change le nombre de modalités ne le modifie pas. Ce choix est
+délibéré. Le booléen ne fait que choisir un widget d'interface, et un statut qui
+basculerait à chaque lot rendrait l'interface instable sans aucun bénéfice. Pour
+le corriger explicitement, par exemple pour remplacer le champ de recherche
+d'une colonne par un menu de sélection, il faut utiliser :</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">manager</span><span class="o">.</span><span class="n">update_column_metadata</span><span class="p">(</span><span class="s2">&quot;region&quot;</span><span class="p">,</span> <span class="n">is_categorical</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Une colonne qui appartient à une hiérarchie est toujours catégorielle, et
+<code>is_categorical=False</code> est refusé pour elle. Déclarer un lien hiérarchique force
+<code>is_categorical=True</code> aux deux extrémités du lien, avec un avertissement, si
+l'une d'elles n'était pas encore catégorielle.</p>
+<p>Les champs d'interface (<code>label</code>, <code>parent_name</code>, <code>unit</code>, <code>display_format</code>,
+<code>family</code>, <code>description</code>, <code>default_aggregation</code>) et <code>is_categorical</code> appartiennent
+au producteur des métadonnées. Une mise à jour des données ne les écrase jamais.
+On les corrige sur une colonne existante avec
+<code>update_column_metadata(column, **fields)</code>.</p>
+<h2 id="hierarchies-de-colonnes-et-convention-null">Hiérarchies de colonnes et convention <code>NULL</code></h2>
+<p>Une hiérarchie (qui peut être utilisée dans un menu d'options groupées, un arbre de sélection etc ...) est <strong>une
+chaîne de colonnes de la <code>fact_table</code></strong>, déclarée par <code>metadata.parent_name</code>. Par
+exemple, <code>commune</code> a pour parent <code>departement</code>, qui a lui-même pour parent
+<code>region</code>. La profondeur n'est pas limitée. La hiérarchie des <em>valeurs</em> figure
+déjà dans la table de faits, et <code>SELECT DISTINCT region, departement, commune</code>
+donne l'arbre complet.</p>
+<p>Une hiérarchie se déclare à la construction :</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">builder</span> <span class="o">=</span> <span class="n">DuckLakeTablesBuilder</span><span class="p">(</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">df</span><span class="p">,</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">primary_keys</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;date&quot;</span><span class="p">,</span> <span class="s2">&quot;commune&quot;</span><span class="p">],</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">hierarchies</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;commune&quot;</span><span class="p">:</span> <span class="s2">&quot;departement&quot;</span><span class="p">,</span> <span class="s2">&quot;departement&quot;</span><span class="p">:</span> <span class="s2">&quot;region&quot;</span><span class="p">},</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">connection</span><span class="o">=</span><span class="n">connection</span><span class="p">,</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="p">)</span>
+</span></code></pre></div>
+<p>On peut aussi la déclarer colonne par colonne avec
+<code>column_metadata={"commune": {"parent_name": "departement"}}</code>. Les deux sources
+doivent concorder là où elles se recouvrent. Sur un schéma existant,
+<code>update_column_metadata("commune", parent_name="departement")</code> ajoute ou corrige
+un lien.</p>
+<p>Trois invariants sont validés à l'écriture :</p>
+<ol>
+<li>La colonne parente existe.</li>
+<li>Le graphe des pointeurs <code>parent_name</code> forme une forêt, sans cycle et avec au
+   plus un parent par colonne. <code>validate_hierarchy_forest</code> le vérifie.</li>
+<li>Toutes les colonnes d'une hiérarchie sont catégorielles.</li>
+</ol>
+<p>Dans un <strong>arbre irrégulier</strong>, dont les feuilles se situent à des profondeurs
+différentes, les niveaux manquants valent <code>NULL</code>. Le constructeur de l'arbre
+s'arrête au premier niveau <code>NULL</code>, et l'API ignore <code>NULL</code> dans le <code>DISTINCT</code>. La
+valeur du niveau supérieur n'est jamais répétée pour combler un trou.</p>
+<p><code>get_column_hierarchies(conn, schema)</code> est l'implémentation de référence pour
+les couches d'API. Elle renvoie les chaînes reconstituées de la racine à la
+feuille (une liste par colonne feuille) plutôt que les pointeurs <code>parent_name</code>
+bruts de chaque colonne.</p>
+<h2 id="codes-et-libelles">Codes et libellés</h2>
+<p>Certaines colonnes portent un <strong>code métier</strong> qu'il faut restituer tel quel (un
+code de nomenclature tarifaire, un code INSEE, un code pays ISO) et qui doit
+aussi afficher un <strong>libellé</strong> lisible. Le code et le libellé sont <strong>deux
+colonnes de la <code>fact_table</code></strong>. Le lien se déclare dans <code>metadata.label_for</code>. Il
+est porté par la colonne de libellé et pointe vers la colonne de code. L'exemple
+suivant montre une hiérarchie de nomenclature douanière <code>nc6</code> → <code>nc8</code>, où <code>nc8</code>
+est libellé en français et en anglais.</p>
+<table>
+<thead>
+<tr>
+<th><code>name</code></th>
+<th><code>parent_name</code></th>
+<th><code>label_for</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nc6</code></td>
+<td><code>NULL</code></td>
+<td><code>NULL</code></td>
+</tr>
+<tr>
+<td><code>nc8</code></td>
+<td><code>nc6</code></td>
+<td><code>NULL</code></td>
+</tr>
+<tr>
+<td><code>nc8_libelle_fr</code></td>
+<td><code>NULL</code></td>
+<td><code>nc8</code></td>
+</tr>
+<tr>
+<td><code>nc8_libelle_en</code></td>
+<td><code>NULL</code></td>
+<td><code>nc8</code></td>
+</tr>
+</tbody>
+</table>
+<p>Le pointeur se trouve sur la colonne de libellé plutôt que sur la colonne de
+code, pour deux raisons. Il a d'abord la même forme que <code>parent_name</code>, puisque
+l'enfant pointe vers sa cible, ce qui permet la même validation et la même
+cascade à la suppression. Un code peut ensuite avoir <strong>plusieurs</strong> colonnes de
+libellé (dans plusieurs langues, avec forme courte ou longue etc ...) sans aucun changement de schéma. Chaque
+niveau d'une hiérarchie de codes porte ses propres libellés, et la hiérarchie
+relie les codes entre eux.</p>
+<p>Un couple code/libellé se déclare à la construction :</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">builder</span> <span class="o">=</span> <span class="n">DuckLakeTablesBuilder</span><span class="p">(</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="n">df</span><span class="p">,</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="n">primary_keys</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;date&quot;</span><span class="p">,</span> <span class="s2">&quot;nc8&quot;</span><span class="p">],</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">hierarchies</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;nc8&quot;</span><span class="p">:</span> <span class="s2">&quot;nc6&quot;</span><span class="p">},</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">value_labels</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;nc8_libelle_fr&quot;</span><span class="p">:</span> <span class="s2">&quot;nc8&quot;</span><span class="p">,</span> <span class="s2">&quot;nc8_libelle_en&quot;</span><span class="p">:</span> <span class="s2">&quot;nc8&quot;</span><span class="p">},</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">connection</span><span class="o">=</span><span class="n">connection</span><span class="p">,</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="p">)</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">builder</span><span class="o">.</span><span class="n">build_schema</span><span class="p">(</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="n">column_metadata</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;nc8_libelle_fr&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;Libellé NC8 (FR)&quot;</span><span class="p">}},</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="p">)</span>
+</span></code></pre></div>
+<p>On peut aussi le déclarer colonne par colonne avec
+<code>column_metadata={"nc8_libelle_fr": {"label_for": "nc8"}}</code>. Comme pour
+<code>hierarchies</code>, les deux sources doivent concorder là où elles se recouvrent. Sur
+un schéma existant, <code>update_column_metadata("nc8_libelle_fr", label_for="nc8")</code>
+ajoute ou corrige un lien.</p>
+<h3 id="invariants-et-moment-de-leur-verification">Invariants et moment de leur vérification</h3>
+<p>Quatre invariants sont validés à l'écriture. Toute violation lève une
+<code>ValueError</code> et annule la transaction (<code>ROLLBACK</code>).</p>
+<ol>
+<li>La colonne de code cible existe dans la table de faits et diffère de la
+   colonne de libellé.</li>
+<li>Les liens ne s'enchaînent pas. La cible n'est pas elle-même une colonne de
+   libellé.</li>
+<li>La colonne de libellé est de type <code>VARCHAR</code>, elle ne fait pas partie de la clé
+   primaire et n'appartient à aucune hiérarchie. Elle n'a pas de <code>parent_name</code>
+   et n'est le parent d'aucune autre colonne.</li>
+<li>Le libellé dépend fonctionnellement du code (<strong>dépendance fonctionnelle
+   code → libellé</strong>). Pour chaque valeur non <code>NULL</code> du code, la colonne de
+   libellé porte une <strong>seule</strong> valeur sur toute la table, <code>NULL</code> compris. Un
+   code dont certaines lignes ont un libellé et d'autres non est donc invalide.
+   Une ligne dont le code vaut <code>NULL</code> doit avoir un libellé <code>NULL</code>.</li>
+</ol>
+<p>Les invariants 1 à 3 sont structurels (<code>validate_value_labels</code>). Ils sont
+vérifiés à chaque déclaration ou modification d'un lien <code>label_for</code>, c'est-à-dire
+lors de <code>build_schema</code> et lors de <code>update_column_metadata(column, label_for=...)</code>
+sur un schéma existant. L'invariant 4 (<code>check_value_label_dependency</code>) porte sur
+les données. Il est vérifié dans les cas suivants :</p>
+<ul>
+<li>à la construction, sur le DataFrame dédoublonné</li>
+<li>à chaque <code>update_database</code>, après l'upsert et <strong>dans la transaction</strong>, sur les
+  seuls codes présents dans le lot</li>
+<li>à chaque appel d'<code>add_columns</code> qui écrit une colonne de code ou de libellé</li>
+<li>sur toute la table, quand un lien est déclaré sur une base existante
+  (<code>update_column_metadata(col, label_for=...)</code>)</li>
+<li>après <code>update_value_labels</code></li>
+</ul>
+<p>Le message d'erreur liste au plus dix codes fautifs avec leurs libellés
+concurrents.</p>
+<p>Voici les deux requêtes qui vérifient l'invariant 4 :</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">fact_table</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">code</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">HAVING</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span><span class="w"> </span><span class="n">libelle</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="p">(</span><span class="k">COUNT</span><span class="p">(</span><span class="n">libelle</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="n">libelle</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">));</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">fact_table</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">libelle</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">;</span>
+</span></code></pre></div>
+<p>Aucune contrainte ne porte sur <code>is_categorical</code>. Un code à 10 000 modalités peut
+rester non catégoriel et se filtrer par un champ de recherche, dont
+l'autocomplétion cherche à la fois dans le code et dans le libellé. Le statut
+catégoriel de la colonne de libellé n'a aucun effet sur l'interface, qui masque
+les colonnes de libellé dans les listes de variables.</p>
+<h3 id="changer-un-libelle">Changer un libellé</h3>
+<p>Une révision de nomenclature qui renomme un code viole la contrainte de cohérence entre codes et libellés si elle
+arrive par un upsert. Dans ce cas les lignes déjà écrites gardent en effet l'ancien libellé, alors
+que celles du nouveau lot portent le nouveau. C'est exactement ce que
+l'invariant 4 refuse. <code>update_database</code> lève alors une erreur qui oriente vers
+<code>DatabaseUpdater.update_value_labels(label_column, labels)</code>, où <code>labels</code> est un
+DataFrame <code>(code, libellé)</code>. Cette opération exécute un seul <code>UPDATE … FROM</code> sur
+toutes les lignes des codes fournis, dans une seule transaction. Elle réécrit
+ces lignes en copie sur écriture, puis les compacte, et produit un
+<code>OperationReport</code> (<code>operation = 'update_value_labels'</code>). Le libellé affiché est
+donc toujours le libellé <strong>courant</strong>. Les libellés précédents restent lisibles
+grâce au time travel de DuckLake. Un code qui change de <em>sens</em> d'un millésime à
+l'autre ne relève pas d'un changement de libellé. Le producteur intègre alors le
+millésime dans le code, ou garde une colonne ordinaire sans <code>label_for</code>.</p>
+<h3 id="lecture">Lecture</h3>
+<p><code>SELECT DISTINCT code, label</code> donne la table de correspondance. Un agrégat
+groupé par code retrouve le libellé avec <code>ANY_VALUE(label)</code>, ce qui est valide
+précisément grâce à la dépendance fonctionnelle. Les filtres et les jointures
+entre jeux de résultats portent sur le code et non sur le libellé (voir
+<a href="../architecture/#1-granularite-dun-jeu-de-donnees-resultat">Architecture et arbitrages</a>).
+<a href="../api/utils/get_value_label_columns/"><code>get_value_label_columns(conn, schema)</code></a>
+renvoie, pour chaque code, la liste triée de ses colonnes de libellé. C'est
+l'implémentation de référence pour les couches d'API. Elle est le symétrique de
+<code>get_column_hierarchies</code>.</p>
+<h3 id="stockage">Stockage</h3>
+<p>Le stockage d'un libellé coûte peu. Il est en effet encodé par dictionnaire et
+parfaitement corrélé au code.</p>
+<h2 id="types">Types</h2>
+<p>Les types du DataFrame (narwhals) se traduisent en types SQL de même largeur :</p>
+<table>
+<thead>
+<tr>
+<th>DataFrame (narwhals)</th>
+<th>SQL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Boolean</code></td>
+<td><code>BOOLEAN</code></td>
+</tr>
+<tr>
+<td><code>Int8</code> / <code>Int16</code> / <code>Int32</code> / <code>Int64</code></td>
+<td><code>TINYINT</code> / <code>SMALLINT</code> / <code>INTEGER</code> / <code>BIGINT</code></td>
+</tr>
+<tr>
+<td><code>UInt8</code> / <code>UInt16</code> / <code>UInt32</code> / <code>UInt64</code></td>
+<td><code>UTINYINT</code> / <code>USMALLINT</code> / <code>UINTEGER</code> / <code>UBIGINT</code></td>
+</tr>
+<tr>
+<td><code>Float32</code> / <code>Float64</code></td>
+<td><code>FLOAT</code> / <code>DOUBLE</code></td>
+</tr>
+<tr>
+<td><code>String</code> / <code>Categorical</code> / <code>Enum</code></td>
+<td><code>VARCHAR</code></td>
+</tr>
+<tr>
+<td><code>Decimal</code></td>
+<td><code>DECIMAL(p,s)</code></td>
+</tr>
+<tr>
+<td><code>Date</code> / <code>Datetime</code></td>
+<td><code>DATE</code> / <code>TIMESTAMP</code></td>
+</tr>
+<tr>
+<td><code>List</code> / <code>Array</code> / <code>Struct</code></td>
+<td><strong>refusés</strong> (voir plus bas)</td>
+</tr>
+</tbody>
+</table>
+<p>Le package ne réduit jamais une largeur en silence. Il revient au producteur de
+fournir un <code>Float32</code> (ou un entier plus étroit) quand 32 bits suffisent pour des
+valeurs destinées à des graphiques.</p>
+<h3 id="sql_type-est-le-type-physique"><code>sql_type</code> est le type physique</h3>
+<p>Le tableau ci-dessus donne le type <strong>inféré</strong> à partir du DataFrame, qui sert à
+déclarer les colonnes. <code>metadata.sql_type</code> enregistre quant à lui le type
+<strong>physique</strong>, relu dans la table (<code>DESCRIBE</code>) une fois la colonne créée. Cette
+relecture a lieu après <code>build_schema</code>, après <code>add_columns</code> ou un
+<code>update_database</code> qui ajoute une colonne, et après un élargissement de type. Les
+deux types diffèrent dès qu'un type porte des paramètres. Une colonne
+<code>Decimal(10, 2)</code> est enregistrée comme <code>DECIMAL(10,2)</code> et non comme <code>DECIMAL</code>.
+Un consommateur peut donc s'appuyer sur <code>sql_type</code> pour filtrer, typer et
+sérialiser la colonne exactement comme la table la stocke.</p>
+<h3 id="les-types-composites-sont-refuses">Les types composites sont refusés</h3>
+<p>Les colonnes <code>List</code>, <code>Array</code> et <code>Struct</code> lèvent une <code>ValueError</code> qui nomme la
+colonne dans <code>build_schema</code>, <code>add_columns</code> et <code>update_database</code>. Le refus vaut
+pour une nouvelle colonne comme pour un lot qui cible une colonne existante.
+L'erreur survient avant toute écriture, ou avec annulation de la transaction si
+l'écriture a déjà commencé. Un type imbriqué n'a pas de type SQL plat que
+<code>sql_type</code> pourrait décrire, et un repli silencieux sur <code>VARCHAR</code> décrirait mal
+la colonne. Le producteur convertit la colonne explicitement avant de l'écrire,
+le plus souvent en chaîne JSON (<code>.struct.json_encode()</code> pour une structure,
+<code>.list.join(",")</code> pour une liste de chaînes), ou bien la supprime.</p>
+<h3 id="noms-de-colonnes">Noms de colonnes</h3>
+<p>Tout nom de colonne est accepté, car les identifiants sont toujours mis entre
+guillemets. Un nom qui ne respecte pas <code>^[a-z_][a-z0-9_]*$</code> (accents, espaces,
+majuscules, symboles, chiffre initial) déclenche toutefois un <code>WARNING</code> à sa
+création (<code>build_schema</code>, <code>add_columns</code>, <code>update_database</code> avec une nouvelle
+colonne). Ce n'est pas une erreur, mais ces noms restent peu commodes pour les
+clients SQL, qui doivent les mettre entre guillemets, et pour les URL. Il est préférable d'utiliser
+des noms ASCII en <code>snake_case</code> et de placer le texte affiché dans <code>label</code>.</p>
+<h2 id="ordre-des-modalites">Ordre des modalités</h2>
+<p>La base ne stocke <strong>aucun ordre métier</strong> pour les modalités d'une colonne.
+L'interface les liste avec un <code>SELECT DISTINCT</code>, qui les trie par ordre
+alphabétique. Pour une variable ordinale (<code>Low</code> &lt; <code>Medium</code> &lt; <code>High</code>, mois,
+tranches d'âge, quantiles), cet ordre est faux. <code>metadata</code> n'a aucun champ pour
+le corriger, car le mécanisme <a href="#codes-et-libelles"><code>label_for</code></a> le permet déjà.</p>
+<p>Il faut dans ce cas déclarer une colonne de <strong>code triable</strong>, dont l'ordre naturel (numérique, ou
+textuel complété par des zéros) correspond à l'ordre métier, déclarer une
+<strong>colonne de libellé</strong> qui porte le texte à afficher, et relier les deux par
+<code>label_for</code>.</p>
+<table>
+<thead>
+<tr>
+<th><code>severity_rank</code> (code)</th>
+<th><code>severity</code> (libellé, <code>label_for = severity_rank</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1</code></td>
+<td><code>Low</code></td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td><code>Medium</code></td>
+</tr>
+<tr>
+<td><code>3</code></td>
+<td><code>High</code></td>
+</tr>
+</tbody>
+</table>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">builder</span> <span class="o">=</span> <span class="n">DuckLakeTablesBuilder</span><span class="p">(</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="n">df</span><span class="p">,</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="n">primary_keys</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;date&quot;</span><span class="p">,</span> <span class="s2">&quot;severity_rank&quot;</span><span class="p">],</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">value_labels</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;severity&quot;</span><span class="p">:</span> <span class="s2">&quot;severity_rank&quot;</span><span class="p">},</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">connection</span><span class="o">=</span><span class="n">connection</span><span class="p">,</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="p">)</span>
+</span></code></pre></div>
+<p>L'interface trie sur la colonne de code et affiche la colonne de libellé. Le
+menu affiche donc <code>Low</code>, <code>Medium</code>, <code>High</code>. Il est préférable d'utiliser un code entier. Un code
+textuel doit être complété par des zéros (<code>"01"</code>, <code>"02"</code>, …, <code>"10"</code>), car <code>"10"</code>
+se trie avant <code>"2"</code>. La dépendance fonctionnelle code → libellé est vérifiée à
+chaque écriture. Un rang ne peut donc pas recevoir deux libellés, ni un libellé
+deux rangs. Pour renommer une modalité, il faut utiliser <code>update_value_labels</code>. L'ordre
+réside dans le code, il est ainsi préférable d'utiliser dès le départ un code espacé (<code>10</code>, <code>20</code>,
+<code>30</code>) pour pouvoir insérer une modalité plus tard.</p>
+<h2 id="cluster_by-et-ordre-de-tri-physique"><code>cluster_by</code> et ordre de tri physique</h2>
+<p>DuckLake n'a pas d'index. L'élagage des fichiers (pruning) repose entièrement
+sur les statistiques de colonnes de chaque fichier (<code>min</code>/<code>max</code>, exposées par
+<code>ducklake_file_column_stats</code>) et sur les statistiques des row groups Parquet.
+Ces deux mécanismes ne servent que si les données sont physiquement regroupées.
+<code>cluster_by</code> (<code>dataset_metadata.cluster_by</code>, une liste JSON) nomme les colonnes
+selon lesquelles la table de faits est triée. Par défaut, ce sont les clés
+primaires, dans leur ordre de déclaration (la plus sélective en premier).</p>
+<p><code>cluster_by</code> est déclaré à DuckLake comme clé de tri de la table
+(<code>CREATE TABLE … SORTED BY</code>, puis <code>ALTER TABLE … SET SORTED BY</code> via
+<code>update_cluster_by</code>). DuckLake l'applique lui-même à la construction, à chaque
+<code>INSERT</code> ultérieur et à chaque fusion de la compaction qui suit une écriture.
+<code>update_cluster_by</code> modifie à la fois <code>dataset_metadata.cluster_by</code> et la clé
+<code>SORTED BY</code>, dans une seule transaction. La suppression d'une colonne de tri
+(<code>delete_columns</code>) la retire d'abord de la clé de tri, car DuckLake refuse de supprimer
+une colonne de la clé de tri. Une connexion DuckDB simple (tests en mémoire) ne
+connaît pas <code>SORTED BY</code>, et <code>cluster_by</code> y est seulement enregistré.</p>
+<p>Les mises à jour successives dégradent cet ordre. Chaque lot est trié <em>en
+lui-même</em>, mais pas dans l'ordre global de la table. Les lignes réécrites par un
+<code>UPDATE</code> ne sont triées qu'à la fusion suivante. Les plages couvertes par les
+fichiers se chevauchent donc progressivement. <code>DuckLakeMaintenance.recluster()</code>
+rétablit l'ordre en réécrivant toute la table dans l'ordre de tri. La page
+<a href="../maintenance/">Cycle de vie du stockage et maintenance</a> explique quand et
+comment le lancer. Elle présente aussi l'indicateur <code>overlap_ratio</code>, qui signale
+quand il devient nécessaire.</p>
+<h2 id="tracabilite-des-executions">Traçabilité des exécutions</h2>
+<p>Toute opération d'écriture (<code>build_schema</code>, <code>update_database</code>, <code>add_columns</code>,
+<code>delete_rows</code>, <code>delete_columns</code>, <code>DuckLakeMaintenance.maintain</code>) accepte
+<code>run_id: str | None</code> et <code>commit_message: str | None</code>. Ces valeurs sont
+enregistrées sur le snapshot DuckLake résultant via
+<code>ducklake_set_commit_message(catalog, author := run_id, message, extra_info := &lt;JSON&gt;)</code>,
+<strong>dans</strong> la transaction de l'écriture. <code>extra_info</code> contient au moins
+<code>operation</code> et <code>schema</code>, ainsi que les champs libres passés par <code>commit_info</code>
+(par exemple <code>{"model_version": "1.3"}</code>).</p>
+<p>Aucune colonne technique n'est jamais ajoutée à la table de faits pour savoir
+quelle exécution a produit un état donné. La lecture des snapshots répond à
+cette question :</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">conn</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="s2">&quot;SELECT snapshot_id, author, commit_message, commit_extra_info FROM ducklake_snapshots(&#39;db&#39;)&quot;</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">)</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="c1"># ou bien, via le package :</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">DatabaseRecoveryManager</span><span class="p">(</span><span class="n">conn</span><span class="p">)</span><span class="o">.</span><span class="n">list_ducklake_snapshots</span><span class="p">()</span>
+</span></code></pre></div>
+<p>Sur une connexion sans véritable catalogue DuckLake (connexions de test en
+mémoire), <code>run_id</code> et <code>commit_message</code> sont ignorés sans erreur, avec une ligne
+de log DEBUG. L'opération s'exécute quand même et renvoie un
+<a href="../api/reporting/OperationReport/"><code>OperationReport</code></a> complet.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.tabs.link", "content.code.annotate", "content.code.copy", "navigation.sections", "navigation.path"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      
+    
+  </body>
+</html>

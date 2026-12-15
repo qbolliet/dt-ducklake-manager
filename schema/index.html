@@ -18,6 +18,10 @@
       
       
         
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../fr/schema/" hreflang="fr">
+        
       
       
       <link rel="icon" href="../assets/logo.svg">
@@ -149,6 +153,32 @@
     
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../fr/schema/" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
     
     
       
@@ -368,10 +398,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#metadata-one-row-per-fact_table-column" class="md-nav__link">
+  <a href="#metadata" class="md-nav__link">
     <span class="md-ellipsis">
       
-        metadata — one row per fact_table column
+        metadata
       
     </span>
   </a>
@@ -379,10 +409,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#dataset_metadata-one-row-per-schema" class="md-nav__link">
+  <a href="#dataset_metadata" class="md-nav__link">
     <span class="md-ellipsis">
       
-        dataset_metadata — one row per schema
+        dataset_metadata
       
     </span>
   </a>
@@ -2221,10 +2251,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#metadata-one-row-per-fact_table-column" class="md-nav__link">
+  <a href="#metadata" class="md-nav__link">
     <span class="md-ellipsis">
       
-        metadata — one row per fact_table column
+        metadata
       
     </span>
   </a>
@@ -2232,10 +2262,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#dataset_metadata-one-row-per-schema" class="md-nav__link">
+  <a href="#dataset_metadata" class="md-nav__link">
     <span class="md-ellipsis">
       
-        dataset_metadata — one row per schema
+        dataset_metadata
       
     </span>
   </a>
@@ -2442,29 +2472,31 @@
 
 
 <h1 id="schema-and-data-model">Schema and data model</h1>
-<p>Each result set produced by a model lives in one DuckLake <strong>schema</strong>, made of
-exactly three tables. A catalog can hold several such schemas — see
-<a href="../architecture/">Architecture &amp; trade-offs</a> for how they relate to each other
-and to the catalog. This page describes what is inside a single schema and how
-its pieces are meant to be read.</p>
+<p>Each result set lives in one DuckLake <strong>schema</strong> made of
+exactly three tables. A catalog can hold several such schemas. The
+<a href="../architecture/">Architecture &amp; trade-offs</a> page explains how they relate to
+each other and to the catalog. This page describes what a schema contains and
+how to read each of its parts.</p>
 <p><img alt="Scheme for table storage" src="../assets/schema_bdd.png" /></p>
 <h2 id="the-three-tables">The three tables</h2>
 <h3 id="fact_table"><code>fact_table</code></h3>
-<p>The observations, one column per variable, at their natural SQL width (see
-<a href="#types">Types</a> below). There is no dimension table and no synthetic code
-anywhere in the schema: a categorical column stores its label directly
+<p>The fact table holds the observations, with one column per variable at its
+natural SQL width (see <a href="#types">Types</a>). The schema contains no dimension table
+and no synthetic code. A categorical column stores its label directly
 (<code>"Île-de-France"</code>, not an integer id). Parquet dictionary-encoding already
-absorbs the storage cost of the repeated labels, so nothing is gained by
-indirecting through an id.</p>
-<p>The table is:</p>
+absorbs the storage cost of the repeated labels, so an id would bring nothing.</p>
+<p>The table has three properties:</p>
 <ul>
-<li>deduplicated on the primary keys at build time;</li>
-<li><strong>sorted</strong> by DuckLake on <code>dataset_metadata.cluster_by</code>, its <code>SORTED BY</code> key (see <a href="#cluster_by-and-physical-sort-order">cluster_by</a>);</li>
-<li>optionally Hive-partitioned on very-low-cardinality columns that are
-  systematically filtered on (year, country) — never to the point of
-  producing files under ~100 MB.</li>
+<li>It is deduplicated on the primary keys at build time.</li>
+<li>DuckLake <strong>sorts</strong> it on <code>dataset_metadata.cluster_by</code>, declared as its
+  <code>SORTED BY</code> key (see
+  <a href="#cluster_by-and-physical-sort-order"><code>cluster_by</code> and physical sort order</a>).</li>
+<li>It can be Hive-partitioned on very-low-cardinality columns that queries
+  systematically filter on (year, country). This partitioning must never
+  produce files under about 100 MB.</li>
 </ul>
-<h3 id="metadata-one-row-per-fact_table-column"><code>metadata</code> — one row per <code>fact_table</code> column</h3>
+<h3 id="metadata"><code>metadata</code></h3>
+<p>The <code>metadata</code> table holds one row per <code>fact_table</code> column.</p>
 <table>
 <thead>
 <tr>
@@ -2491,19 +2523,19 @@ indirecting through an id.</p>
 <td><code>sql_type</code></td>
 <td>VARCHAR</td>
 <td>no</td>
-<td><strong>Physical</strong> DuckDB type of the stored column, parameters included (<code>BIGINT</code>, <code>DOUBLE</code>, <code>DECIMAL(10,2)</code>, …) — see <a href="#types">Types</a>; drives the front end's type → chart mapping</td>
+<td><strong>Physical</strong> DuckDB type of the stored column, parameters included (<code>BIGINT</code>, <code>DOUBLE</code>, <code>DECIMAL(10,2)</code>, …). It drives the front end's choice of chart by type (see <a href="#types">Types</a>).</td>
 </tr>
 <tr>
 <td><code>is_primary_key</code></td>
 <td>BOOLEAN</td>
 <td>no</td>
-<td>Part of the logical key (deduplication, upsert)</td>
+<td>Tells whether the column is part of the logical key (deduplication, upsert)</td>
 </tr>
 <tr>
 <td><code>is_categorical</code></td>
 <td>BOOLEAN</td>
 <td>no</td>
-<td><strong>Pure UI metadata</strong>: the column is filtered through a select menu and can be a <code>groupBy</code>. Never drives a storage decision</td>
+<td><strong>Pure UI metadata.</strong> It tells that the column is filtered through a select menu and can be a <code>groupBy</code>. It never drives a storage decision.</td>
 </tr>
 <tr>
 <td><code>parent_name</code></td>
@@ -2515,13 +2547,13 @@ indirecting through an id.</p>
 <td><code>label_for</code></td>
 <td>VARCHAR</td>
 <td>yes</td>
-<td>Set on a <strong>label column</strong>: name of the code column whose value labels it carries (see <a href="#codes-and-value-labels">Codes and value labels</a>)</td>
+<td>Set on a <strong>label column</strong>. It names the code column whose labels it carries (see <a href="#codes-and-value-labels">Codes and value labels</a>).</td>
 </tr>
 <tr>
 <td><code>unit</code></td>
 <td>VARCHAR</td>
 <td>yes</td>
-<td>Axis / tooltip suffix (<code>"€"</code>, <code>"%"</code>, <code>"MW"</code>)</td>
+<td>Axis and tooltip suffix (<code>"€"</code>, <code>"%"</code>, <code>"MW"</code>)</td>
 </tr>
 <tr>
 <td><code>display_format</code></td>
@@ -2545,35 +2577,36 @@ indirecting through an id.</p>
 <td><code>default_aggregation</code></td>
 <td>VARCHAR</td>
 <td>yes</td>
-<td>One of <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>, <code>COUNT</code>, <code>MEDIAN</code>, <code>MODE</code>, validated on write</td>
+<td>One of <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>, <code>COUNT</code>, <code>MEDIAN</code> and <code>MODE</code>, validated on write</td>
 </tr>
 </tbody>
 </table>
 <p>The five columns marked "no" (<code>name</code>, <code>label</code>, <code>sql_type</code>, <code>is_categorical</code>,
-<code>is_primary_key</code>) are declared <code>NOT NULL</code> in the <code>CREATE TABLE</code>, which DuckLake
-enforces. <code>is_categorical</code> and <code>is_primary_key</code> still
-default to <code>FALSE</code>. Since a label is mandatory, <code>update_column_metadata(column,
-label=None)</code> raises <code>ValueError</code> instead of clearing it; the other UI fields
-remain clearable with <code>None</code>.</p>
-<p><code>metadata</code> is <strong>the contract between the database and the interface</strong>:
-everything the UI needs to drive itself (label, type, categorical status,
-hierarchy, unit, format, family, default aggregation) lives here, never
-deduced from the data at query time.</p>
-<p><code>label</code> and <code>label_for</code> do not overlap: <code>label</code> is the display label <strong>of the
-column itself</strong> (a header, "NC8 code"); <code>label_for</code> names the column whose
-<strong>per-value</strong> labels this column carries (code <code>"01012100"</code> → label "Chevaux
-reproducteurs de race pure"), linking a code column to its label column — see
-<a href="#codes-and-value-labels">Codes and value labels</a>.</p>
-<p>Type
-conflicts arising from a later batch (e.g. an update carrying <code>Int32</code> where
-<code>BIGINT</code> is stored) are resolved on the SQL type ranking <code>BOOLEAN &lt; TINYINT &lt;
-SMALLINT &lt; INTEGER &lt; BIGINT &lt; FLOAT &lt; DOUBLE &lt; VARCHAR</code>, keeping the greater
-width: a stored <code>BIGINT</code> is never narrowed by a batch of <code>Int32</code>
-(<code>resolve_sql_type_conflict</code>). When a column is widened, <code>sql_type</code> is rewritten
-with the type read back from the table after the <code>ALTER</code>, like everywhere else
-(see <a href="#types">Types</a>). Types outside this ranking (<code>DECIMAL</code>, temporal types,
-<code>BLOB</code>) are never widened, the stored type is kept.</p>
-<h3 id="dataset_metadata-one-row-per-schema"><code>dataset_metadata</code> — one row per schema</h3>
+<code>is_primary_key</code>) are declared <code>NOT NULL</code> in the <code>CREATE TABLE</code>, and DuckLake
+enforces this constraint. <code>is_categorical</code> and <code>is_primary_key</code> default to
+<code>FALSE</code>. The label is mandatory, so <code>update_column_metadata(column, label=None)</code>
+raises <code>ValueError</code> if no label is given. The other UI fields remain clearable
+with <code>None</code>.</p>
+<p><code>metadata</code> forms <strong>the contract between the database and the interface</strong>.
+Everything the interface needs to query and represent the data lives here (label, type,
+categorical status, hierarchy, unit, format, family, default aggregation). None
+of it is deduced from the data at query time.</p>
+<p><code>label</code> and <code>label_for</code> do not overlap. <code>label</code> is the label <strong>of the column
+itself</strong>, displayed for instance as a header ("NC8 code"). <code>label_for</code> names the
+column whose <strong>per-value</strong> labels this column carries (code <code>"01012100"</code> is
+labelled "Chevaux reproducteurs de race pure"). It thus links a code column to
+its label column (see <a href="#codes-and-value-labels">Codes and value labels</a>).</p>
+<p>A later batch can conflict with the table on a type, for instance an update
+carrying <code>Int32</code> where <code>BIGINT</code> is stored. The conflict is resolved on the SQL
+type ranking <code>BOOLEAN &lt; TINYINT &lt; SMALLINT &lt; INTEGER &lt; BIGINT &lt; FLOAT &lt; DOUBLE &lt;
+VARCHAR</code>, keeping the greater width. A batch of <code>Int32</code> therefore never narrows
+a stored <code>BIGINT</code> (<code>resolve_sql_type_conflict</code>). When a column is widened,
+<code>sql_type</code> is rewritten with the type read back from the table after the
+<code>ALTER</code>, like everywhere else (see <a href="#types">Types</a>). Types outside this ranking
+(<code>DECIMAL</code>, temporal types, <code>BLOB</code>) are never widened and the stored type is
+kept.</p>
+<h3 id="dataset_metadata"><code>dataset_metadata</code></h3>
+<p>The <code>dataset_metadata</code> table holds one row per schema.</p>
 <table>
 <thead>
 <tr>
@@ -2591,7 +2624,7 @@ with the type read back from the table after the <code>ALTER</code>, like everyw
 <tr>
 <td><code>description</code></td>
 <td>VARCHAR</td>
-<td>Subtitle / description</td>
+<td>Subtitle or description</td>
 </tr>
 <tr>
 <td><code>source</code></td>
@@ -2601,12 +2634,12 @@ with the type read back from the table after the <code>ALTER</code>, like everyw
 <tr>
 <td><code>updated_at</code></td>
 <td>TIMESTAMP</td>
-<td>Last successful write (build, update, column add/drop), <strong>in UTC</strong></td>
+<td>Date of the last successful write (build, update, column add or drop), <strong>in UTC</strong></td>
 </tr>
 <tr>
 <td><code>schema_version</code></td>
 <td>INTEGER</td>
-<td>Currently always <code>1</code>, reserved for a future migration</td>
+<td>Always <code>1</code> for now and reserved for a future migration</td>
 </tr>
 <tr>
 <td><code>cluster_by</code></td>
@@ -2615,52 +2648,52 @@ with the type read back from the table after the <code>ALTER</code>, like everyw
 </tr>
 </tbody>
 </table>
-<p><code>updated_at</code> and <code>schema_version</code> are always populated. The remaining fields
-come from optional builder arguments (<code>dataset_label</code>, <code>dataset_description</code>,
+<p><code>updated_at</code> and <code>schema_version</code> are always populated. The other fields come
+from optional builder arguments (<code>dataset_label</code>, <code>dataset_description</code>,
 <code>dataset_source</code>).</p>
-<p><code>updated_at</code> is <strong>in UTC</strong>. The column is a <code>TIMESTAMP</code> (no time zone), so the
-value is stored as a naive UTC datetime, with no <code>tzinfo</code>. A consumer that
-serializes it must mark it as UTC (suffix <code>Z</code>), and must not treat it as local
+<p><code>updated_at</code> is <strong>in UTC</strong>. The column is a <code>TIMESTAMP</code> with no time zone, so
+the value is stored as a naive UTC datetime, with no <code>tzinfo</code>. A consumer that
+serializes it must mark it as UTC (suffix <code>Z</code>) and must not treat it as local
 time.</p>
 <h2 id="categorical-status">Categorical status</h2>
-<p><code>is_categorical</code> picks the filter widget: a select menu for a categorical
-column, a search field otherwise. The interface reads the modalities of a
-categorical column with a plain <code>SELECT DISTINCT</code> on the fact table (a cheap
-query on a dictionary-encoded column), with search and a limit. <code>label =
-value</code>, <strong>except</strong> for a code column that has a label column of its own (see
-<a href="#codes-and-value-labels">Codes and value labels</a>). There, <code>value</code> is the
-code and <code>label</code> is its label.</p>
+<p><code>is_categorical</code> picks the filter widget. A categorical column is filtered
+through a select menu, the other columns through a search field. The interface
+reads the modalities of a categorical column with a plain <code>SELECT DISTINCT</code> on
+the fact table, with search and a limit. This query is cheap on a
+dictionary-encoded column. The label of a modality equals its value
+(<code>label = value</code>), <strong>except</strong> for a code column that has a label column of its
+own (see <a href="#codes-and-value-labels">Codes and value labels</a>). There, <code>value</code> is
+the code and <code>label</code> is its label.</p>
 <p>The flag is <strong>inferred exactly once</strong>, when the column is created:</p>
 <ul>
-<li>at <code>build_schema</code> time, from the number of non-null distinct values of a
-  textual column against <code>categorical_threshold</code> — overridable per column with
-  <code>categorical_overrides</code>;</li>
-<li>for a column added later, through <code>allow_new_columns=True</code> on
-  <code>update_database</code> or through <code>add_columns</code>, using the updater's own
+<li>At <code>build_schema</code> time, it depends on the number of non-null distinct values
+  of a textual column, compared with <code>categorical_threshold</code>.
+  <code>categorical_overrides</code> forces it column by column.</li>
+<li>For a column added later, through <code>allow_new_columns=True</code> on
+  <code>update_database</code> or through <code>add_columns</code>, it depends on the updater's own
   <code>categorical_threshold</code>.</li>
 </ul>
-<p>It is <strong>never recomputed</strong> by a later write: an update or a deletion that
-changes the number of modalities does not touch it. This is deliberate — the
-boolean only chooses a UI widget, and a status that flips with every batch
-would make the interface unstable for no benefit. To correct it explicitly
-(for instance to switch a column's filter from a search box to a select menu),
-use:</p>
+<p>No later write <strong>recomputes</strong> it. An update or a deletion that changes the
+number of modalities does not touch it. This choice is deliberate. The boolean
+only chooses a UI widget, and a status that flipped with every batch would make
+the interface unstable for no benefit. To correct it explicitly, for instance to
+replace a column's search field with a select menu, use:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">manager</span><span class="o">.</span><span class="n">update_column_metadata</span><span class="p">(</span><span class="s2">&quot;region&quot;</span><span class="p">,</span> <span class="n">is_categorical</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </span></code></pre></div>
-<p>A column that belongs to a hierarchy is always categorical:
-<code>is_categorical=False</code> is refused for it, and declaring a hierarchy link
-force-sets <code>is_categorical=True</code> on both ends, with a warning, if either was
+<p>A column that belongs to a hierarchy is always categorical, and
+<code>is_categorical=False</code> is refused for it. Declaring a hierarchy link forces
+<code>is_categorical=True</code> on both ends of the link, with a warning, if either was
 not already categorical.</p>
 <p>The UI fields (<code>label</code>, <code>parent_name</code>, <code>unit</code>, <code>display_format</code>, <code>family</code>,
 <code>description</code>, <code>default_aggregation</code>) and <code>is_categorical</code> belong to the
-metadata producer. A data update never overwrites them. They are corrected on
-an existing column with <code>update_column_metadata(column, **fields)</code>.</p>
+metadata producer. A data update never overwrites them. They are corrected on an
+existing column with <code>update_column_metadata(column, **fields)</code>.</p>
 <h2 id="column-hierarchies-and-the-null-convention">Column hierarchies and the <code>NULL</code> convention</h2>
-<p>A hierarchy (a group-options menu, a selection tree) is <strong>a chain of <code>fact_table</code>
-columns</strong>, declared through <code>metadata.parent_name</code>: for example the parent of <code>commune</code> is
-<code>departement</code>, the parent of <code>departement</code> is <code>region</code>. There is no depth
-limit. The hierarchy of <em>values</em> is already in the fact table: <code>SELECT
-DISTINCT region, departement, commune</code> gives the full tree.</p>
+<p>A hierarchy (which can be used in a group-options menu, a selection tree, etc.) is <strong>a chain of
+<code>fact_table</code> columns</strong>, declared through <code>metadata.parent_name</code>. For example,
+the parent of <code>commune</code> is <code>departement</code>, whose own parent is <code>region</code>. There is
+no depth limit. The hierarchy of <em>values</em> is already in the fact table, and
+<code>SELECT DISTINCT region, departement, commune</code> gives the full tree.</p>
 <p>Declare a hierarchy at build time:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">builder</span> <span class="o">=</span> <span class="n">DuckLakeTablesBuilder</span><span class="p">(</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">df</span><span class="p">,</span>
@@ -2669,31 +2702,33 @@ DISTINCT region, departement, commune</code> gives the full tree.</p>
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">connection</span><span class="o">=</span><span class="n">connection</span><span class="p">,</span>
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="p">)</span>
 </span></code></pre></div>
-<p>or per column through <code>column_metadata={"commune": {"parent_name":
-"departement"}}</code> — both sources must agree where they overlap. On an existing
-schema, add or correct a link with <code>update_column_metadata("commune",
-parent_name="departement")</code>.</p>
+<p>You can also declare it per column with
+<code>column_metadata={"commune": {"parent_name": "departement"}}</code>. Both sources must
+agree where they overlap. On an existing schema,
+<code>update_column_metadata("commune", parent_name="departement")</code> adds or corrects
+a link.</p>
 <p>Three invariants are validated at write time:</p>
 <ol>
-<li>the parent column exists;</li>
-<li>the graph of <code>parent_name</code> pointers is a forest (no cycle, at most one
-   parent per column, checked by <code>validate_hierarchy_forest</code>);</li>
-<li>every column of a hierarchy is categorical.</li>
+<li>The parent column exists.</li>
+<li>The graph of <code>parent_name</code> pointers is a forest, with no cycle and at most
+   one parent per column. <code>validate_hierarchy_forest</code> checks it.</li>
+<li>Every column of a hierarchy is categorical.</li>
 </ol>
-<p><strong>Convention for irregular trees</strong> (leaves at different depths): the missing
-levels are <code>NULL</code>. The tree builder stops at the first <code>NULL</code> level, and the
-API ignores <code>NULL</code> in the <code>DISTINCT</code>. The value of the level above is never
-repeated to fill a hole.</p>
+<p>In an <strong>irregular tree</strong>, whose leaves sit at different depths, the missing
+levels are <code>NULL</code>. The tree builder stops at the first <code>NULL</code> level, and the API
+ignores <code>NULL</code> in the <code>DISTINCT</code>. The value of the level above is never repeated
+to fill a hole.</p>
 <p><code>get_column_hierarchies(conn, schema)</code> is the reference implementation for API
-layers that need the reconstructed root-to-leaf chains (one list per leaf
+layers. It returns the reconstructed root-to-leaf chains (one list per leaf
 column) rather than the raw per-column <code>parent_name</code> pointers.</p>
 <h2 id="codes-and-value-labels">Codes and value labels</h2>
-<p>Some columns carry a <strong>business code</strong> that must be restituted verbatim (a
+<p>Some columns carry a <strong>business code</strong> that must be returned verbatim (a
 tariff-nomenclature code, an INSEE code, an ISO country code) and that should
 also display a human-readable <strong>label</strong>. The code and the label are <strong>two
-<code>fact_table</code> columns</strong>; the link is declared in <code>metadata.label_for</code>, carried
-by the label column, pointing at the code column. Example: an <code>nc6</code> → <code>nc8</code>
-customs-nomenclature hierarchy, with <code>nc8</code> labelled in French and English:</p>
+<code>fact_table</code> columns</strong>. The link is declared in <code>metadata.label_for</code>. The label
+column carries it and points at the code column. The following example shows an
+<code>nc6</code> → <code>nc8</code> customs-nomenclature hierarchy, with <code>nc8</code> labelled in French and
+English.</p>
 <table>
 <thead>
 <tr>
@@ -2725,12 +2760,12 @@ customs-nomenclature hierarchy, with <code>nc8</code> labelled in French and Eng
 </tr>
 </tbody>
 </table>
-<p>The pointer sits on the label column, not the code column, for two reasons:
-it is the same shape as <code>parent_name</code> (the child points at its target — same
-validation, same cascade on deletion), and one code can have <strong>several</strong>
-label columns (languages, short/long form) without any schema change. Each
-level of a code hierarchy carries its own labels; the hierarchy itself
-relates the codes.</p>
+<p>The pointer sits on the label column rather than the code column, for two
+reasons. First, it has the same shape as <code>parent_name</code>, since the child points
+at its target, which allows the same validation and the same cascade on
+deletion. Second, one code can have <strong>several</strong> label columns (in several
+languages, with a short or long form, etc.) without any schema change. Each level of a code hierarchy carries
+its own labels, and the hierarchy relates the codes to one another.</p>
 <p>Declare a code/label pair at build time:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">builder</span> <span class="o">=</span> <span class="n">DuckLakeTablesBuilder</span><span class="p">(</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="n">df</span><span class="p">,</span>
@@ -2743,74 +2778,82 @@ relates the codes.</p>
 </span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="n">column_metadata</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;nc8_libelle_fr&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;Libellé NC8 (FR)&quot;</span><span class="p">}},</span>
 </span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="p">)</span>
 </span></code></pre></div>
-<p>or per column through <code>column_metadata={"nc8_libelle_fr": {"label_for":
-"nc8"}}</code> — both sources must agree where they overlap, exactly like
-<code>hierarchies</code>. On an existing schema, add or correct a link with
-<code>update_column_metadata("nc8_libelle_fr", label_for="nc8")</code>.</p>
+<p>You can also declare it per column with
+<code>column_metadata={"nc8_libelle_fr": {"label_for": "nc8"}}</code>. As with
+<code>hierarchies</code>, both sources must agree where they overlap. On an existing
+schema, <code>update_column_metadata("nc8_libelle_fr", label_for="nc8")</code> adds or
+corrects a link.</p>
 <h3 id="invariants-and-when-they-are-checked">Invariants and when they are checked</h3>
-<p>Four invariants are validated on write, raising <code>ValueError</code> (<code>ROLLBACK</code> on
-failure):</p>
+<p>Four invariants are validated on write. Any violation raises <code>ValueError</code> and
+rolls the transaction back (<code>ROLLBACK</code>).</p>
 <ol>
-<li>the target code column exists in the fact table and differs from the
-   label column;</li>
-<li>no chaining: the target is not itself a label column;</li>
-<li>the label column is <code>VARCHAR</code>, is not a primary key, and belongs to no
-   hierarchy (neither <code>parent_name</code> set, nor parent of another column);</li>
-<li><strong>functional dependency code → label</strong>: for every non-<code>NULL</code> value of the
-   code, the label column carries a <strong>single</strong> value across the whole table,
-   <code>NULL</code> included (a code with some labelled and some unlabelled rows is
-   invalid); a row whose code is <code>NULL</code> must have a <code>NULL</code> label.</li>
+<li>The target code column exists in the fact table and differs from the label
+   column.</li>
+<li>Links do not chain. The target is not itself a label column.</li>
+<li>The label column is a <code>VARCHAR</code>, is not part of the primary key and belongs
+   to no hierarchy. It has no <code>parent_name</code> and is the parent of no other
+   column.</li>
+<li>The label depends functionally on the code (<strong>functional dependency
+   code → label</strong>). For every non-<code>NULL</code> value of the code, the label column
+   carries a <strong>single</strong> value across the whole table, <code>NULL</code> included. A code
+   with some labelled and some unlabelled rows is therefore invalid. A row whose
+   code is <code>NULL</code> must have a <code>NULL</code> label.</li>
 </ol>
-<p>Invariants 1–3 are structural (<code>validate_value_labels</code>) and are checked
-whenever a <code>label_for</code> link is declared or changed: at <code>build_schema</code>, and on
-<code>update_column_metadata(column, label_for=...)</code> against an existing schema.
-Invariant 4 (<code>check_value_label_dependency</code>) is a data check and runs: at
-build time, on the deduplicated DataFrame; on every <code>update_database</code> after
-the upsert, <strong>inside the transaction</strong> restricted to the codes present in
-the batch; on every <code>add_columns</code> call that writes a code or a label column;
-when a link is declared on an existing base
-(<code>update_column_metadata(col, label_for=...)</code> checked against the whole
-table); and after <code>update_value_labels</code>. The error message lists at most ten
-faulty codes with their competing labels.</p>
-<p>Here are the two queries behind invariant 4:</p>
+<p>Invariants 1 to 3 are structural (<code>validate_value_labels</code>). They are checked
+whenever a <code>label_for</code> link is declared or changed, that is at <code>build_schema</code>
+and on <code>update_column_metadata(column, label_for=...)</code> against an existing
+schema. Invariant 4 (<code>check_value_label_dependency</code>) is a data check. It runs in
+the following cases:</p>
+<ul>
+<li>at build time, on the deduplicated DataFrame</li>
+<li>on every <code>update_database</code>, after the upsert and <strong>inside the transaction</strong>,
+  on the codes present in the batch only</li>
+<li>on every <code>add_columns</code> call that writes a code or a label column</li>
+<li>on the whole table, when a link is declared on an existing base
+  (<code>update_column_metadata(col, label_for=...)</code>)</li>
+<li>after <code>update_value_labels</code></li>
+</ul>
+<p>The error message lists at most ten faulty codes with their competing labels.</p>
+<p>Here are the two queries that check invariant 4:</p>
 <div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">fact_table</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">code</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">HAVING</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span><span class="w"> </span><span class="n">libelle</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="p">(</span><span class="k">COUNT</span><span class="p">(</span><span class="n">libelle</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="n">libelle</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">));</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
 </span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">fact_table</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">libelle</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">;</span>
 </span></code></pre></div>
-<p>There is no constraint on <code>is_categorical</code>: a code with 10,000 modalities can
-stay non-categorical (a search field, whose autocomplete searches both the
-code and the label). The label column's own categorical status is moot for
-the interface, which hides label columns from variable lists.</p>
+<p>No constraint applies to <code>is_categorical</code>. A code with 10,000 modalities can
+stay non-categorical and be filtered through a search field, whose autocomplete
+searches both the code and the label. The label column's own categorical status
+has no effect on the interface, which hides label columns from variable lists.</p>
 <h3 id="changing-a-label">Changing a label</h3>
-<p>A nomenclature revision that renames a code violates the dependency if it
-arrives through an upsert. The rows already written under the old label keep
-it, so some rows of that code would carry the old label and the new batch's
-rows the new one — exactly what invariant 4 refuses. <code>update_database</code>
-raises and points to
-<code>DatabaseUpdater.update_value_labels(label_column, labels)</code>, where <code>labels</code>
-is a <code>(code, label)</code> DataFrame. The operation is a single <code>UPDATE … FROM</code>
-over every row of the codes given (a copy-on-write rewrite of those rows,
-followed by compaction), inside one transaction, reported as an
-<code>OperationReport</code> (<code>operation = 'update_value_labels'</code>). The displayed label
-is therefore always the <strong>current</strong> one; earlier labels stay readable through
-DuckLake time travel. A code that changes <em>meaning</em> from one vintage to the
-next is not a label change: the producer folds the vintage into the code, or
-keeps an ordinary column with no <code>label_for</code>.</p>
+<p>A nomenclature revision that renames a code violates the consistency constraint
+between codes and labels if it arrives through an upsert. In that case, the rows
+already written indeed keep the old label, while
+the rows of the new batch carry the new one. This is exactly what invariant 4
+refuses. <code>update_database</code> then raises an error that points to
+<code>DatabaseUpdater.update_value_labels(label_column, labels)</code>, where <code>labels</code> is a
+<code>(code, label)</code> DataFrame. This operation runs a single <code>UPDATE … FROM</code> over
+every row of the codes given, inside one transaction. It rewrites those rows
+copy-on-write, then compacts them, and produces an <code>OperationReport</code>
+(<code>operation = 'update_value_labels'</code>). The displayed label is therefore always
+the <strong>current</strong> one. Earlier labels stay readable through DuckLake time travel.
+A code that changes <em>meaning</em> from one vintage to the next is not a label
+change. The producer then folds the vintage into the code, or keeps an ordinary
+column with no <code>label_for</code>.</p>
 <h3 id="reading">Reading</h3>
-<p><code>SELECT DISTINCT code, label</code> gives the correspondence table; an aggregate
-grouped by code recovers the label with <code>ANY_VALUE(label)</code> (valid precisely
-because of the functional dependency); filters and joins between result sets
-are made on the code, not the label — see <a href="../architecture/#1-result-set-granularity">Architecture &amp;
-trade-offs</a>.
+<p><code>SELECT DISTINCT code, label</code> gives the correspondence table. An aggregate
+grouped by code recovers the label with <code>ANY_VALUE(label)</code>, which is valid
+precisely because of the functional dependency. Filters and joins between result
+sets are made on the code, not the label (see
+<a href="../architecture/#1-result-set-granularity">Architecture &amp; trade-offs</a>).
 <a href="../api/utils/get_value_label_columns/"><code>get_value_label_columns(conn, schema)</code></a>
-(code → sorted list of label columns) is the reference implementation for
-API layers, symmetric to <code>get_column_hierarchies</code>.</p>
+returns, for each code, the sorted list of its label columns. It is the
+reference implementation for API layers. It is the counterpart of
+<code>get_column_hierarchies</code>.</p>
 <h3 id="storage">Storage</h3>
-<p>Cost of storage is low. The label is indeed dictionary-encoded and perfectly correlated with
-the code.</p>
+<p>Storing a label costs little. It is indeed dictionary-encoded and perfectly
+correlated with the code.</p>
 <h2 id="types">Types</h2>
-<p>DataFrame (narwhals) → SQL, widths preserved:</p>
+<p>DataFrame (narwhals) types map to SQL types of the same width:</p>
 <table>
 <thead>
 <tr>
@@ -2853,44 +2896,44 @@ the code.</p>
 </tr>
 </tbody>
 </table>
-<p>The package never silently narrows a width: it is up to the producer to supply
-a <code>Float32</code> (or a narrower integer) when 32 bits are judged sufficient for
-values destined for charts.</p>
+<p>The package never silently narrows a width. It is up to the producer to supply a
+<code>Float32</code> (or a narrower integer) when 32 bits are enough for values destined
+for charts.</p>
 <h3 id="sql_type-is-the-physical-type"><code>sql_type</code> is the physical type</h3>
-<p>The table above is the type <strong>inferred</strong> from the DataFrame, used to declare
-the columns. What <code>metadata.sql_type</code> records is the <strong>physical</strong> type, read
-back from the table itself (<code>DESCRIBE</code>) once the column exists, after
+<p>The table above gives the type <strong>inferred</strong> from the DataFrame, used to declare
+the columns. <code>metadata.sql_type</code> records the <strong>physical</strong> type instead, read back
+from the table (<code>DESCRIBE</code>) once the column exists. This read-back happens after
 <code>build_schema</code>, after <code>add_columns</code> or an <code>update_database</code> that adds a column,
-and after a type widening. The two differ as soon as a type carries parameters:
-a <code>Decimal(10, 2)</code> column is recorded as <code>DECIMAL(10,2)</code>, not <code>DECIMAL</code>. A
-consumer can therefore rely on <code>sql_type</code> to filter, type and serialize the
-column exactly as the table stores it.</p>
+and after a type widening. The two types differ as soon as a type carries
+parameters. A <code>Decimal(10, 2)</code> column is recorded as <code>DECIMAL(10,2)</code>, not
+<code>DECIMAL</code>. A consumer can therefore rely on <code>sql_type</code> to filter, type and
+serialize the column exactly as the table stores it.</p>
 <h3 id="composite-types-are-refused">Composite types are refused</h3>
-<p><code>List</code>, <code>Array</code> and <code>Struct</code> columns raise a <code>ValueError</code> (naming the column)
-in <code>build_schema</code>, <code>add_columns</code> and <code>update_database</code> — for a new column as
-well as for a batch targeting an existing one — before anything is written or,
-when the write has started, with the transaction rolled back. A nested type has
-no flat SQL type for <code>sql_type</code> to describe, and a silent fallback to <code>VARCHAR</code>
-would misdescribe the column. The producer converts the column explicitly
-before writing it, typically to a JSON
-string (<code>.struct.json_encode()</code> for a struct, <code>.list.join(",")</code> for a list of
-strings), or drops it.</p>
+<p><code>List</code>, <code>Array</code> and <code>Struct</code> columns raise a <code>ValueError</code> naming the column in
+<code>build_schema</code>, <code>add_columns</code> and <code>update_database</code>. The refusal applies to a
+new column as well as to a batch targeting an existing one. The error occurs
+before anything is written, or with the transaction rolled back if the write has
+already started. A nested type has no flat SQL type for <code>sql_type</code> to describe,
+and a silent fallback to <code>VARCHAR</code> would misdescribe the column. The producer
+converts the column explicitly before writing it, typically to a JSON string
+(<code>.struct.json_encode()</code> for a struct, <code>.list.join(",")</code> for a list of strings),
+or drops it.</p>
 <h3 id="column-names">Column names</h3>
-<p>Any column name is accepted (identifiers are always quoted), but a name outside
-<code>^[a-z_][a-z0-9_]*$</code> — accents, spaces, capitals, symbols, a leading digit —
+<p>Any column name is accepted, since identifiers are always quoted. A name outside
+<code>^[a-z_][a-z0-9_]*$</code> (accents, spaces, capitals, symbols, a leading digit) still
 triggers a <code>WARNING</code> at creation (<code>build_schema</code>, <code>add_columns</code>,
-<code>update_database</code> with a new column). It is not an error: such names remain
-awkward for SQL clients (which must quote them) and for URLs. Prefer
+<code>update_database</code> with a new column). It is not an error, but such names remain
+awkward for SQL clients, which must quote them, and for URLs. Prefer
 <code>snake_case</code> ASCII names and put the display text in <code>label</code>.</p>
 <h2 id="order-of-modalities">Order of modalities</h2>
-<p>The database stores <strong>no business order</strong> for the modalities of a column: the
-interface lists them with a <code>SELECT DISTINCT</code>, which sorts alphabetically. For
-an ordinal variable (<code>Low</code> &lt; <code>Medium</code> &lt; <code>High</code>, months, age brackets,
-quantiles) that order is wrong, and <code>metadata</code> has no field to fix it — the
+<p>The database stores <strong>no business order</strong> for the modalities of a column. The
+interface lists them with a <code>SELECT DISTINCT</code>, which sorts them alphabetically.
+For an ordinal variable (<code>Low</code> &lt; <code>Medium</code> &lt; <code>High</code>, months, age brackets,
+quantiles), that order is wrong. <code>metadata</code> has no field to fix it, because the
 <a href="#codes-and-value-labels"><code>label_for</code></a> mechanism already does.</p>
-<p>Declare a <strong>sortable code</strong> column whose natural order (numeric, or
-zero-padded text) is the business order, and a <strong>label column</strong> carrying the
-text to display, linked by <code>label_for</code>:</p>
+<p>In this case, declare a <strong>sortable code</strong> column whose natural order (numeric,
+or zero-padded text) is the business order, declare a <strong>label column</strong> carrying
+the text to display, and link the two with <code>label_for</code>.</p>
 <table>
 <thead>
 <tr>
@@ -2921,44 +2964,46 @@ text to display, linked by <code>label_for</code>:</p>
 </span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="p">)</span>
 </span></code></pre></div>
 <p>The interface sorts on the code column and displays the label column, so the
-menu reads <code>Low</code>, <code>Medium</code>, <code>High</code>. Prefer an integer code; a text code must be
+menu reads <code>Low</code>, <code>Medium</code>, <code>High</code>. Prefer an integer code. A text code must be
 zero-padded (<code>"01"</code>, <code>"02"</code>, …, <code>"10"</code>), since <code>"10"</code> sorts before <code>"2"</code>. The
-functional dependency code → label is checked on every write, so an order can
-neither get two labels nor a label two ranks. To relabel a modality, use
-<code>update_value_labels</code>; the order lives in the code, so leave room for a later
-modality by using a sparse code (<code>10</code>, <code>20</code>, <code>30</code>) from the start.</p>
+functional dependency code → label is checked on every write. A rank can
+therefore neither get two labels, nor a label two ranks. To relabel a modality,
+use <code>update_value_labels</code>. The order lives in the code, so use a sparse code (<code>10</code>,
+<code>20</code>, <code>30</code>) from the start to leave room for a later modality.</p>
 <h2 id="cluster_by-and-physical-sort-order"><code>cluster_by</code> and physical sort order</h2>
-<p>DuckLake has no index: pruning relies entirely on per-file column statistics
-(<code>min</code>/<code>max</code>, exposed by <code>ducklake_file_column_stats</code>) and Parquet row-group
-statistics, both of which only help when the data is physically grouped.
-<code>cluster_by</code> (<code>dataset_metadata.cluster_by</code>, a JSON list) names the columns
-the fact table is sorted by. By default the primary keys are sorted in their declared
-order (most selective first). It is declared to DuckLake as the table's sort
-key (<code>CREATE TABLE … SORTED BY</code>, then <code>ALTER TABLE … SET SORTED BY</code> through
-<code>update_cluster_by</code>), and DuckLake applies it itself to the build, to every
-later <code>INSERT</code>, and to every merge of the post-write compaction.
-<code>update_cluster_by</code> changes both in one transaction;
-dropping a sort column (<code>delete_columns</code>) first removes it from the key, since
-DuckLake refuses to drop a column of the sort key. On a plain DuckDB
-connection (in-memory tests), which has no <code>SORTED BY</code>, <code>cluster_by</code> is only
-recorded.</p>
-<p>Successive updates degrade this ordering: each batch is sorted <em>within
-itself</em> (and the rows rewritten by an <code>UPDATE</code> only at the next merge) but not
-into the table's global order, so file ranges progressively overlap. <code>DuckLakeMaintenance.recluster()</code> restores it by
-rewriting the whole table in sort order — see
-<a href="../maintenance/">Storage lifecycle and maintenance</a> for when and how to run
-it, and for the <code>overlap_ratio</code> indicator that tells you it's needed.</p>
+<p>DuckLake has no index. File pruning relies entirely on per-file column
+statistics (<code>min</code>/<code>max</code>, exposed by <code>ducklake_file_column_stats</code>) and on Parquet
+row-group statistics. Both only help when the data is physically grouped.
+<code>cluster_by</code> (<code>dataset_metadata.cluster_by</code>, a JSON list) names the columns the
+fact table is sorted by. By default, these are the primary keys in their
+declared order (most selective first).</p>
+<p><code>cluster_by</code> is declared to DuckLake as the table's sort key
+(<code>CREATE TABLE … SORTED BY</code>, then <code>ALTER TABLE … SET SORTED BY</code> through
+<code>update_cluster_by</code>). DuckLake applies it itself to the build, to every later
+<code>INSERT</code> and to every merge of the post-write compaction. <code>update_cluster_by</code>
+changes both <code>dataset_metadata.cluster_by</code> and the <code>SORTED BY</code> key, in one
+transaction. Dropping a sort column (<code>delete_columns</code>) first removes it from the
+sort key, since DuckLake refuses to drop a column of the sort key. A plain DuckDB
+connection (in-memory tests) has no <code>SORTED BY</code>, and <code>cluster_by</code> is only
+recorded there.</p>
+<p>Successive updates degrade this ordering. Each batch is sorted <em>within itself</em>,
+but not into the table's global order. The rows rewritten by an <code>UPDATE</code> are
+only sorted at the next merge. File ranges therefore progressively overlap.
+<code>DuckLakeMaintenance.recluster()</code> restores the order by rewriting the whole
+table in sort order. The <a href="../maintenance/">Storage lifecycle and maintenance</a>
+page explains when and how to run it. It also presents the <code>overlap_ratio</code>
+indicator, which tells you when it becomes necessary.</p>
 <h2 id="traceability-of-runs">Traceability of runs</h2>
 <p>Every write operation (<code>build_schema</code>, <code>update_database</code>, <code>add_columns</code>,
 <code>delete_rows</code>, <code>delete_columns</code>, <code>DuckLakeMaintenance.maintain</code>) accepts
-<code>run_id: str | None</code> and <code>commit_message: str | None</code>, recorded on the
-resulting DuckLake snapshot via <code>ducklake_set_commit_message(catalog, author
-:= run_id, message, extra_info := &lt;JSON&gt;)</code>, <strong>inside</strong> the write's
-transaction. <code>extra_info</code> carries at least <code>operation</code> and <code>schema</code>, plus any
-free-form fields passed through <code>commit_info</code> (e.g. <code>{"model_version":
-"1.3"}</code>).</p>
-<p>No technical column is ever added to the fact table to answer "which run
-produced this state?" — the question is answered by reading the snapshots:</p>
+<code>run_id: str | None</code> and <code>commit_message: str | None</code>. These values are recorded
+on the resulting DuckLake snapshot through
+<code>ducklake_set_commit_message(catalog, author := run_id, message, extra_info := &lt;JSON&gt;)</code>,
+<strong>inside</strong> the write's transaction. <code>extra_info</code> carries at least <code>operation</code>
+and <code>schema</code>, plus any free-form fields passed through <code>commit_info</code> (for
+instance <code>{"model_version": "1.3"}</code>).</p>
+<p>No technical column is ever added to the fact table to tell which run produced
+a given state. Reading the snapshots answers that question:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">conn</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="s2">&quot;SELECT snapshot_id, author, commit_message, commit_extra_info FROM ducklake_snapshots(&#39;db&#39;)&quot;</span>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">)</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span>
@@ -2966,8 +3011,8 @@ produced this state?" — the question is answered by reading the snapshots:</p>
 </span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">DatabaseRecoveryManager</span><span class="p">(</span><span class="n">conn</span><span class="p">)</span><span class="o">.</span><span class="n">list_ducklake_snapshots</span><span class="p">()</span>
 </span></code></pre></div>
 <p>On a connection with no real DuckLake catalog attached (in-memory test
-connections), <code>run_id</code>/<code>commit_message</code> are silently skipped with a DEBUG log
-line. The operation still runs and still returns a full
+connections), <code>run_id</code> and <code>commit_message</code> are silently skipped, with a DEBUG
+log line. The operation still runs and returns a full
 <a href="../api/reporting/OperationReport/"><code>OperationReport</code></a>.</p>
 
 

@@ -18,6 +18,10 @@
       
       
         
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../../../fr/api/tables/write_dataframe/" hreflang="fr">
+        
       
       
       <link rel="icon" href="../../../assets/logo.svg">
@@ -149,6 +153,32 @@
     
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../fr/api/tables/write_dataframe/" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
     
     
       
@@ -2501,11 +2531,11 @@ error messages (a dataflow, a vintage…).</p>
               <div class="doc-md-description">
                 <p>Extra keyword arguments forwarded to
 <code>DatabaseUpdater.update_database</code> (upsert path only), e.g.
-<code>{"allow_new_columns": True}</code>. The post-commit compaction is left
-to the library default (<code>compact_after_update</code>); pass
-<code>{"compact_after_update": False}</code> to skip it, e.g. when writes are
-batched and compaction is better left to a single end-of-run or
-planned maintenance pass.</p>
+<code>{"allow_new_columns": True}</code>. The post-commit compaction follows
+the library default (<code>compact_after_update=False</code>); pass
+<code>{"compact_after_update": True}</code> to compact after every upsert.
+When writes are batched, compaction is better left to a single
+end-of-run or planned maintenance pass.</p>
               </div>
             </td>
             <td>
@@ -2768,11 +2798,11 @@ malformed.</p>
 </span><span id="dt_ducklake_manager.tables.write_dataframe--source--__span-0-235"><a id="dt_ducklake_manager.tables.write_dataframe--source--__codelineno-0-235" name="dt_ducklake_manager.tables.write_dataframe--source--__codelineno-0-235"></a><span class="sd">            error messages (a dataflow, a vintage…).</span>
 </span><span id="dt_ducklake_manager.tables.write_dataframe--source--__span-0-236"><a id="dt_ducklake_manager.tables.write_dataframe--source--__codelineno-0-236" name="dt_ducklake_manager.tables.write_dataframe--source--__codelineno-0-236"></a><span class="sd">        update_options: Extra keyword arguments forwarded to</span>
 </span><span id="dt_ducklake_manager.tables.write_dataframe--source--__span-0-237"><a id="dt_ducklake_manager.tables.write_dataframe--source--__codelineno-0-237" name="dt_ducklake_manager.tables.write_dataframe--source--__codelineno-0-237"></a><span class="sd">            ``DatabaseUpdater.update_database`` (upsert path only), e.g.</span>
-</span><span id="dt_ducklake_manager.tables.write_dataframe--source--__span-0-238"><a id="dt_ducklake_manager.tables.write_dataframe--source--__codelineno-0-238" name="dt_ducklake_manager.tables.write_dataframe--source--__codelineno-0-238"></a><span class="sd">            ``{&quot;allow_new_columns&quot;: True}``. The post-commit compaction is left</span>
-</span><span id="dt_ducklake_manager.tables.write_dataframe--source--__span-0-239"><a id="dt_ducklake_manager.tables.write_dataframe--source--__codelineno-0-239" name="dt_ducklake_manager.tables.write_dataframe--source--__codelineno-0-239"></a><span class="sd">            to the library default (``compact_after_update``); pass</span>
-</span><span id="dt_ducklake_manager.tables.write_dataframe--source--__span-0-240"><a id="dt_ducklake_manager.tables.write_dataframe--source--__codelineno-0-240" name="dt_ducklake_manager.tables.write_dataframe--source--__codelineno-0-240"></a><span class="sd">            ``{&quot;compact_after_update&quot;: False}`` to skip it, e.g. when writes are</span>
-</span><span id="dt_ducklake_manager.tables.write_dataframe--source--__span-0-241"><a id="dt_ducklake_manager.tables.write_dataframe--source--__codelineno-0-241" name="dt_ducklake_manager.tables.write_dataframe--source--__codelineno-0-241"></a><span class="sd">            batched and compaction is better left to a single end-of-run or</span>
-</span><span id="dt_ducklake_manager.tables.write_dataframe--source--__span-0-242"><a id="dt_ducklake_manager.tables.write_dataframe--source--__codelineno-0-242" name="dt_ducklake_manager.tables.write_dataframe--source--__codelineno-0-242"></a><span class="sd">            planned maintenance pass.</span>
+</span><span id="dt_ducklake_manager.tables.write_dataframe--source--__span-0-238"><a id="dt_ducklake_manager.tables.write_dataframe--source--__codelineno-0-238" name="dt_ducklake_manager.tables.write_dataframe--source--__codelineno-0-238"></a><span class="sd">            ``{&quot;allow_new_columns&quot;: True}``. The post-commit compaction follows</span>
+</span><span id="dt_ducklake_manager.tables.write_dataframe--source--__span-0-239"><a id="dt_ducklake_manager.tables.write_dataframe--source--__codelineno-0-239" name="dt_ducklake_manager.tables.write_dataframe--source--__codelineno-0-239"></a><span class="sd">            the library default (``compact_after_update=False``); pass</span>
+</span><span id="dt_ducklake_manager.tables.write_dataframe--source--__span-0-240"><a id="dt_ducklake_manager.tables.write_dataframe--source--__codelineno-0-240" name="dt_ducklake_manager.tables.write_dataframe--source--__codelineno-0-240"></a><span class="sd">            ``{&quot;compact_after_update&quot;: True}`` to compact after every upsert.</span>
+</span><span id="dt_ducklake_manager.tables.write_dataframe--source--__span-0-241"><a id="dt_ducklake_manager.tables.write_dataframe--source--__codelineno-0-241" name="dt_ducklake_manager.tables.write_dataframe--source--__codelineno-0-241"></a><span class="sd">            When writes are batched, compaction is better left to a single</span>
+</span><span id="dt_ducklake_manager.tables.write_dataframe--source--__span-0-242"><a id="dt_ducklake_manager.tables.write_dataframe--source--__codelineno-0-242" name="dt_ducklake_manager.tables.write_dataframe--source--__codelineno-0-242"></a><span class="sd">            end-of-run or planned maintenance pass.</span>
 </span><span id="dt_ducklake_manager.tables.write_dataframe--source--__span-0-243"><a id="dt_ducklake_manager.tables.write_dataframe--source--__codelineno-0-243" name="dt_ducklake_manager.tables.write_dataframe--source--__codelineno-0-243"></a><span class="sd">        build_options: Extra keyword arguments forwarded to</span>
 </span><span id="dt_ducklake_manager.tables.write_dataframe--source--__span-0-244"><a id="dt_ducklake_manager.tables.write_dataframe--source--__codelineno-0-244" name="dt_ducklake_manager.tables.write_dataframe--source--__codelineno-0-244"></a><span class="sd">            ``DuckLakeTablesBuilder.build_schema`` (creation path only), e.g.</span>
 </span><span id="dt_ducklake_manager.tables.write_dataframe--source--__span-0-245"><a id="dt_ducklake_manager.tables.write_dataframe--source--__codelineno-0-245" name="dt_ducklake_manager.tables.write_dataframe--source--__codelineno-0-245"></a><span class="sd">            ``{&quot;cluster_by&quot;: [&quot;date&quot;]}``.</span>

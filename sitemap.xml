@@ -1,175 +1,605 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/architecture/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/architecture/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/architecture/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/architecture/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/maintenance/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/maintenance/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/maintenance/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/maintenance/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/schema/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/schema/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/schema/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/schema/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/tables/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/tables/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/tables/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/tables/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/api/connection/CatalogType/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/api/connection/CatalogType/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/connection/CatalogType/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/connection/CatalogType/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/api/connection/DuckLakeConnector/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/api/connection/DuckLakeConnector/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/connection/DuckLakeConnector/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/connection/DuckLakeConnector/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/DatabaseAuditor/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/DatabaseAuditor/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/DatabaseAuditor/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/maintenance/DatabaseAuditor/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/DatabaseRecoveryManager/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/DatabaseRecoveryManager/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/DatabaseRecoveryManager/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/maintenance/DatabaseRecoveryManager/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/DuckLakeMaintenance/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/DuckLakeMaintenance/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/DuckLakeMaintenance/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/maintenance/DuckLakeMaintenance/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/DuckLakeProcedures/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/DuckLakeProcedures/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/DuckLakeProcedures/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/maintenance/DuckLakeProcedures/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/IssueSeverity/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/IssueSeverity/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/IssueSeverity/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/maintenance/IssueSeverity/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/IssueType/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/IssueType/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/IssueType/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/maintenance/IssueType/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/MaintenancePolicy/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/MaintenancePolicy/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/MaintenancePolicy/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/maintenance/MaintenancePolicy/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/StorageReport/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/StorageReport/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/StorageReport/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/maintenance/StorageReport/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/ValidationIssue/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/ValidationIssue/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/ValidationIssue/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/maintenance/ValidationIssue/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/ValidationLevel/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/ValidationLevel/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/ValidationLevel/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/maintenance/ValidationLevel/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/ValidationReport/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/ValidationReport/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/ValidationReport/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/maintenance/ValidationReport/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/api/operations/BaseSchemaManager/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/api/operations/BaseSchemaManager/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/operations/BaseSchemaManager/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/operations/BaseSchemaManager/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/api/operations/DatabaseDeleter/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/api/operations/DatabaseDeleter/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/operations/DatabaseDeleter/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/operations/DatabaseDeleter/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/api/operations/DatabaseUpdater/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/api/operations/DatabaseUpdater/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/operations/DatabaseUpdater/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/operations/DatabaseUpdater/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/api/reporting/OperationReport/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/api/reporting/OperationReport/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/reporting/OperationReport/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/reporting/OperationReport/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/api/schema/DuckLakeTablesBuilder/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/api/schema/DuckLakeTablesBuilder/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/schema/DuckLakeTablesBuilder/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/schema/DuckLakeTablesBuilder/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/api/schema/SchemaBuilder/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/api/schema/SchemaBuilder/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/schema/SchemaBuilder/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/schema/SchemaBuilder/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/api/tables/FACT_TABLE/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/api/tables/FACT_TABLE/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/tables/FACT_TABLE/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/tables/FACT_TABLE/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/api/tables/TableChanges/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/api/tables/TableChanges/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/tables/TableChanges/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/tables/TableChanges/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/api/tables/WriteResult/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/api/tables/WriteResult/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/tables/WriteResult/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/tables/WriteResult/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/api/tables/changes_since/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/api/tables/changes_since/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/tables/changes_since/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/tables/changes_since/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/api/tables/current_snapshot/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/api/tables/current_snapshot/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/tables/current_snapshot/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/tables/current_snapshot/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/api/tables/fact_table_exists/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/api/tables/fact_table_exists/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/tables/fact_table_exists/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/tables/fact_table_exists/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/api/tables/write_dataframe/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/api/tables/write_dataframe/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/tables/write_dataframe/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/tables/write_dataframe/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/api/tables/write_dataframe_with_report/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/api/tables/write_dataframe_with_report/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/tables/write_dataframe_with_report/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/tables/write_dataframe_with_report/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/api/utils/METADATA_COLUMNS/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/api/utils/METADATA_COLUMNS/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/utils/METADATA_COLUMNS/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/utils/METADATA_COLUMNS/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/api/utils/SchemaScoped/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/api/utils/SchemaScoped/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/utils/SchemaScoped/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/utils/SchemaScoped/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/api/utils/check_value_label_dependency/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/api/utils/check_value_label_dependency/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/utils/check_value_label_dependency/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/utils/check_value_label_dependency/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/api/utils/get_column_hierarchies/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/api/utils/get_column_hierarchies/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/utils/get_column_hierarchies/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/utils/get_column_hierarchies/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/api/utils/get_value_label_columns/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/api/utils/get_value_label_columns/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/utils/get_value_label_columns/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/utils/get_value_label_columns/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/api/utils/map_python_to_sql_type/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/api/utils/map_python_to_sql_type/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/utils/map_python_to_sql_type/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/utils/map_python_to_sql_type/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/api/utils/qualify_table/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/api/utils/qualify_table/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/utils/qualify_table/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/utils/qualify_table/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/api/utils/quote_ident/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/api/utils/quote_ident/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/utils/quote_ident/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/utils/quote_ident/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/api/utils/quote_literal/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/api/utils/quote_literal/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/utils/quote_literal/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/utils/quote_literal/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/api/utils/remove_dataframe_duplicates/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/api/utils/remove_dataframe_duplicates/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/utils/remove_dataframe_duplicates/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/utils/remove_dataframe_duplicates/"/>
     </url>
     <url>
-         <loc>https://qbolliet.github.io/dt-ducklake-manager/api/utils/validate_value_labels/</loc>
-         <lastmod>2026-12-11</lastmod>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/api/utils/validate_value_labels/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/utils/validate_value_labels/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/utils/validate_value_labels/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/architecture/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/architecture/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/architecture/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/maintenance/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/maintenance/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/maintenance/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/schema/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/schema/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/schema/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/tables/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/tables/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/tables/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/api/connection/CatalogType/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/connection/CatalogType/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/connection/CatalogType/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/api/connection/DuckLakeConnector/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/connection/DuckLakeConnector/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/connection/DuckLakeConnector/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/api/maintenance/DatabaseAuditor/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/maintenance/DatabaseAuditor/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/DatabaseAuditor/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/api/maintenance/DatabaseRecoveryManager/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/maintenance/DatabaseRecoveryManager/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/DatabaseRecoveryManager/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/api/maintenance/DuckLakeMaintenance/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/maintenance/DuckLakeMaintenance/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/DuckLakeMaintenance/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/api/maintenance/DuckLakeProcedures/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/maintenance/DuckLakeProcedures/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/DuckLakeProcedures/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/api/maintenance/IssueSeverity/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/maintenance/IssueSeverity/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/IssueSeverity/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/api/maintenance/IssueType/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/maintenance/IssueType/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/IssueType/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/api/maintenance/MaintenancePolicy/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/maintenance/MaintenancePolicy/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/MaintenancePolicy/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/api/maintenance/StorageReport/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/maintenance/StorageReport/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/StorageReport/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/api/maintenance/ValidationIssue/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/maintenance/ValidationIssue/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/ValidationIssue/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/api/maintenance/ValidationLevel/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/maintenance/ValidationLevel/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/ValidationLevel/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/api/maintenance/ValidationReport/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/maintenance/ValidationReport/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/maintenance/ValidationReport/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/api/operations/BaseSchemaManager/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/operations/BaseSchemaManager/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/operations/BaseSchemaManager/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/api/operations/DatabaseDeleter/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/operations/DatabaseDeleter/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/operations/DatabaseDeleter/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/api/operations/DatabaseUpdater/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/operations/DatabaseUpdater/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/operations/DatabaseUpdater/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/api/reporting/OperationReport/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/reporting/OperationReport/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/reporting/OperationReport/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/api/schema/DuckLakeTablesBuilder/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/schema/DuckLakeTablesBuilder/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/schema/DuckLakeTablesBuilder/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/api/schema/SchemaBuilder/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/schema/SchemaBuilder/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/schema/SchemaBuilder/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/api/tables/FACT_TABLE/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/tables/FACT_TABLE/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/tables/FACT_TABLE/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/api/tables/TableChanges/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/tables/TableChanges/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/tables/TableChanges/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/api/tables/WriteResult/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/tables/WriteResult/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/tables/WriteResult/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/api/tables/changes_since/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/tables/changes_since/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/tables/changes_since/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/api/tables/current_snapshot/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/tables/current_snapshot/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/tables/current_snapshot/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/api/tables/fact_table_exists/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/tables/fact_table_exists/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/tables/fact_table_exists/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/api/tables/write_dataframe/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/tables/write_dataframe/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/tables/write_dataframe/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/api/tables/write_dataframe_with_report/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/tables/write_dataframe_with_report/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/tables/write_dataframe_with_report/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/api/utils/METADATA_COLUMNS/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/utils/METADATA_COLUMNS/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/utils/METADATA_COLUMNS/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/api/utils/SchemaScoped/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/utils/SchemaScoped/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/utils/SchemaScoped/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/api/utils/check_value_label_dependency/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/utils/check_value_label_dependency/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/utils/check_value_label_dependency/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/api/utils/get_column_hierarchies/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/utils/get_column_hierarchies/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/utils/get_column_hierarchies/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/api/utils/get_value_label_columns/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/utils/get_value_label_columns/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/utils/get_value_label_columns/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/api/utils/map_python_to_sql_type/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/utils/map_python_to_sql_type/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/utils/map_python_to_sql_type/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/api/utils/qualify_table/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/utils/qualify_table/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/utils/qualify_table/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/api/utils/quote_ident/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/utils/quote_ident/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/utils/quote_ident/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/api/utils/quote_literal/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/utils/quote_literal/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/utils/quote_literal/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/api/utils/remove_dataframe_duplicates/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/utils/remove_dataframe_duplicates/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/utils/remove_dataframe_duplicates/"/>
+    </url>
+    <url>
+        <loc>https://qbolliet.github.io/dt-ducklake-manager/fr/api/utils/validate_value_labels/</loc>
+        <lastmod>2026-12-15</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://qbolliet.github.io/dt-ducklake-manager/fr/api/utils/validate_value_labels/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://qbolliet.github.io/dt-ducklake-manager/api/utils/validate_value_labels/"/>
     </url>
 </urlset>

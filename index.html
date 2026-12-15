@@ -16,6 +16,10 @@
       
       
         
+          <link rel="alternate" href="/dt-ducklake-manager/" hreflang="en">
+        
+          <link rel="alternate" href="/dt-ducklake-manager/fr/" hreflang="fr">
+        
       
       
       <link rel="icon" href="assets/logo.svg">
@@ -147,6 +151,32 @@
     
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="/dt-ducklake-manager/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="/dt-ducklake-manager/fr/" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
     
     
       
@@ -2130,28 +2160,42 @@
 
 
 <h1 id="dt-ducklake-manager">dt-ducklake-manager</h1>
-<p>Utilities to build and manage a DuckLake database from a tabular dataset, designed for dashboard and ML prediction pipelines.</p>
+<p><code>dt-ducklake-manager</code> builds and manages a DuckLake database from a tabular
+dataset. It is designed for dashboards and machine learning prediction
+pipelines.</p>
 <h2 id="objectives">Objectives</h2>
-<p>This package provides a complete lifecycle for a DuckLake database:</p>
+<p>The package covers the whole lifecycle of a DuckLake database. It lets you:</p>
 <ul>
-<li><strong>Build</strong> a structured schema from any tabular dataset</li>
-<li><strong>Update</strong> the database with new or modified observations (upsert)</li>
-<li><strong>Delete</strong> rows based on filter conditions</li>
-<li><strong>Audit &amp; validate</strong> database integrity at configurable levels</li>
-<li><strong>Maintain</strong> physical storage (file compaction, snapshot expiry)</li>
-<li><strong>Feed pipelines</strong> with idempotent writes (create, then upsert) and change feeds (what changed since a snapshot)</li>
+<li><strong>build</strong> a structured schema from any tabular dataset;</li>
+<li><strong>update</strong> the database with new or modified observations (upsert);</li>
+<li><strong>delete</strong> rows based on filter conditions;</li>
+<li><strong>audit and validate</strong> database integrity at several levels of control;</li>
+<li><strong>maintain</strong> physical storage (file compaction, snapshot expiry);</li>
+<li><strong>feed pipelines</strong> with idempotent writes (create, then upsert) and change
+  feeds (what changed since a snapshot)</li>
 </ul>
-<p>The schema is structured around exactly three tables per result set:</p>
+<p>Each result set relies on exactly three tables:</p>
 <ul>
-<li>the <code>fact_table</code> holds the observations; categorical columns store their <strong>original labels</strong> directly (Parquet dictionary-encoding absorbs the storage cost), so there is no synthetic code ;</li>
-<li>the <code>metadata</code> table describes each column of the fact table — one row per column — and is the contract between the database and the interface (label, SQL type, primary-key and categorical flags, column hierarchy via <code>parent_name</code>, the code → label link via <code>label_for</code>, and the UI fields <code>unit</code>, <code>display_format</code>, <code>family</code>, <code>description</code>, <code>default_aggregation</code>) ;</li>
-<li>the <code>dataset_metadata</code> table describes the result set itself (title, description, source, last update, schema version, and <code>cluster_by</code>, the physical sort key).</li>
+<li>The <code>fact_table</code> holds the observations. Categorical columns store their
+  <strong>original labels</strong> directly. Parquet dictionary-encoding absorbs the storage
+  cost, so no synthetic code is needed.</li>
+<li>The <code>metadata</code> table describes each column of the fact table, with one row per
+  column. It forms the contract between the database and the interface. It
+  carries the label, the SQL type, the primary-key and categorical flags, the
+  column hierarchy (<code>parent_name</code>), the link between a code and its label
+  (<code>label_for</code>) and the UI fields <code>unit</code>, <code>display_format</code>, <code>family</code>,
+  <code>description</code> and <code>default_aggregation</code>.</li>
+<li>The <code>dataset_metadata</code> table describes the result set itself. It carries its
+  title, description, source, last update, schema version and <code>cluster_by</code>, the
+  physical sort key.</li>
 </ul>
-<p>See <a href="schema/">Schema and data model</a> for the full description, and <a href="maintenance/">Storage
-lifecycle and maintenance</a> for how the physical storage is
-kept efficient over time.</p>
+<p>The <a href="schema/">Schema and data model</a> page describes this model in detail. The
+<a href="maintenance/">Storage lifecycle and maintenance</a> page explains how the
+physical storage stays efficient over time.</p>
 <p><img alt="Scheme for table storage" src="assets/schema_bdd.png" /></p>
-<p>Input dataframes are handled via <a href="https://narwhals-dev.github.io/narwhals/">narwhals</a>, making the package compatible with pandas, polars, and any other narwhals-supported backend.</p>
+<p>The package reads input dataframes through
+<a href="https://narwhals-dev.github.io/narwhals/">narwhals</a>. It therefore accepts
+pandas, polars and any other backend narwhals supports.</p>
 <h2 id="installation">Installation</h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/qbolliet/dt-ducklake-manager.git
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>uv<span class="w"> </span>sync
@@ -2202,8 +2246,8 @@ kept efficient over time.</p>
 </span><span id="__span-2-39"><a id="__codelineno-2-39" name="__codelineno-2-39" href="#__codelineno-2-39"></a>    <span class="n">run_id</span><span class="o">=</span><span class="s2">&quot;build-2026-01-01&quot;</span><span class="p">,</span>
 </span><span id="__span-2-40"><a id="__codelineno-2-40" name="__codelineno-2-40" href="#__codelineno-2-40"></a><span class="p">)</span>
 </span><span id="__span-2-41"><a id="__codelineno-2-41" name="__codelineno-2-41" href="#__codelineno-2-41"></a>
-</span><span id="__span-2-42"><a id="__codelineno-2-42" name="__codelineno-2-42" href="#__codelineno-2-42"></a><span class="c1"># 2. Update the database with new observations (upsert), adding a new</span>
-</span><span id="__span-2-43"><a id="__codelineno-2-43" name="__codelineno-2-43" href="#__codelineno-2-43"></a><span class="c1"># column on the fly</span>
+</span><span id="__span-2-42"><a id="__codelineno-2-42" name="__codelineno-2-42" href="#__codelineno-2-42"></a><span class="c1"># 2. Update the database with new observations (upsert) and add a new column</span>
+</span><span id="__span-2-43"><a id="__codelineno-2-43" name="__codelineno-2-43" href="#__codelineno-2-43"></a><span class="c1"># on the fly</span>
 </span><span id="__span-2-44"><a id="__codelineno-2-44" name="__codelineno-2-44" href="#__codelineno-2-44"></a><span class="n">df_new</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
 </span><span id="__span-2-45"><a id="__codelineno-2-45" name="__codelineno-2-45" href="#__codelineno-2-45"></a>    <span class="p">{</span>
 </span><span id="__span-2-46"><a id="__codelineno-2-46" name="__codelineno-2-46" href="#__codelineno-2-46"></a>        <span class="s2">&quot;date&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;2026-01-02&quot;</span><span class="p">],</span>
@@ -2221,30 +2265,31 @@ kept efficient over time.</p>
 </span><span id="__span-2-58"><a id="__codelineno-2-58" name="__codelineno-2-58" href="#__codelineno-2-58"></a>    <span class="n">run_id</span><span class="o">=</span><span class="s2">&quot;update-2026-01-02&quot;</span><span class="p">,</span>
 </span><span id="__span-2-59"><a id="__codelineno-2-59" name="__codelineno-2-59" href="#__codelineno-2-59"></a><span class="p">)</span>
 </span><span id="__span-2-60"><a id="__codelineno-2-60" name="__codelineno-2-60" href="#__codelineno-2-60"></a>
-</span><span id="__span-2-61"><a id="__codelineno-2-61" name="__codelineno-2-61" href="#__codelineno-2-61"></a><span class="c1"># 3. Delete rows matching a condition</span>
+</span><span id="__span-2-61"><a id="__codelineno-2-61" name="__codelineno-2-61" href="#__codelineno-2-61"></a><span class="c1"># 3. Delete the rows matching a condition</span>
 </span><span id="__span-2-62"><a id="__codelineno-2-62" name="__codelineno-2-62" href="#__codelineno-2-62"></a><span class="n">deleter</span> <span class="o">=</span> <span class="n">DatabaseDeleter</span><span class="p">(</span><span class="n">connection</span><span class="o">=</span><span class="n">connection</span><span class="p">)</span>
 </span><span id="__span-2-63"><a id="__codelineno-2-63" name="__codelineno-2-63" href="#__codelineno-2-63"></a><span class="n">deleter</span><span class="o">.</span><span class="n">delete_rows</span><span class="p">(</span><span class="n">filters</span><span class="o">=</span><span class="p">[(</span><span class="s2">&quot;score&quot;</span><span class="p">,</span> <span class="s2">&quot;&lt;&quot;</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">)])</span>
 </span><span id="__span-2-64"><a id="__codelineno-2-64" name="__codelineno-2-64" href="#__codelineno-2-64"></a>
-</span><span id="__span-2-65"><a id="__codelineno-2-65" name="__codelineno-2-65" href="#__codelineno-2-65"></a><span class="c1"># 4. Audit database integrity on demand (every write already runs the cheap</span>
-</span><span id="__span-2-66"><a id="__codelineno-2-66" name="__codelineno-2-66" href="#__codelineno-2-66"></a><span class="c1"># BASIC audit; COMPREHENSIVE also scans the fact table)</span>
+</span><span id="__span-2-65"><a id="__codelineno-2-65" name="__codelineno-2-65" href="#__codelineno-2-65"></a><span class="c1"># 4. Audit database integrity on demand. Every write already runs the cheap</span>
+</span><span id="__span-2-66"><a id="__codelineno-2-66" name="__codelineno-2-66" href="#__codelineno-2-66"></a><span class="c1"># BASIC audit. COMPREHENSIVE also scans the fact table.</span>
 </span><span id="__span-2-67"><a id="__codelineno-2-67" name="__codelineno-2-67" href="#__codelineno-2-67"></a><span class="n">auditor</span> <span class="o">=</span> <span class="n">DatabaseAuditor</span><span class="p">(</span><span class="n">connection</span><span class="o">=</span><span class="n">connection</span><span class="p">)</span>
 </span><span id="__span-2-68"><a id="__codelineno-2-68" name="__codelineno-2-68" href="#__codelineno-2-68"></a><span class="n">report</span> <span class="o">=</span> <span class="n">auditor</span><span class="o">.</span><span class="n">validate_database</span><span class="p">(</span><span class="n">ValidationLevel</span><span class="o">.</span><span class="n">COMPREHENSIVE</span><span class="p">)</span>
 </span><span id="__span-2-69"><a id="__codelineno-2-69" name="__codelineno-2-69" href="#__codelineno-2-69"></a><span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="o">.</span><span class="n">recommendations</span><span class="p">)</span>
 </span><span id="__span-2-70"><a id="__codelineno-2-70" name="__codelineno-2-70" href="#__codelineno-2-70"></a>
-</span><span id="__span-2-71"><a id="__codelineno-2-71" name="__codelineno-2-71" href="#__codelineno-2-71"></a><span class="c1"># 5. Run maintenance driven by measured storage indicators (never</span>
-</span><span id="__span-2-72"><a id="__codelineno-2-72" name="__codelineno-2-72" href="#__codelineno-2-72"></a><span class="c1"># destructive unless explicitly opted into)</span>
+</span><span id="__span-2-71"><a id="__codelineno-2-71" name="__codelineno-2-71" href="#__codelineno-2-71"></a><span class="c1"># 5. Run maintenance driven by measured storage indicators. It is never</span>
+</span><span id="__span-2-72"><a id="__codelineno-2-72" name="__codelineno-2-72" href="#__codelineno-2-72"></a><span class="c1"># destructive unless explicitly opted into.</span>
 </span><span id="__span-2-73"><a id="__codelineno-2-73" name="__codelineno-2-73" href="#__codelineno-2-73"></a><span class="n">maintenance</span> <span class="o">=</span> <span class="n">DuckLakeMaintenance</span><span class="p">(</span><span class="n">connection</span><span class="p">)</span>
 </span><span id="__span-2-74"><a id="__codelineno-2-74" name="__codelineno-2-74" href="#__codelineno-2-74"></a><span class="n">maintenance</span><span class="o">.</span><span class="n">maintain</span><span class="p">(</span><span class="n">MaintenancePolicy</span><span class="p">(</span><span class="n">retention_days</span><span class="o">=</span><span class="mi">30</span><span class="p">))</span>
 </span></code></pre></div>
-<p>A code column can also carry its own label column(s) (e.g. a nomenclature code
-labelled in French and English) via the builder's <code>value_labels</code> argument —
-see <a href="schema/#codes-and-value-labels">Codes and value labels</a>.</p>
-<p>Pipeline steps can rely on the table helpers of <code>dt_ducklake_manager.tables</code>:
-<code>write_dataframe</code> builds a result set on its first write and upserts it by
-primary key afterwards, and <code>changes_since</code> / <code>current_snapshot</code> tell a
-downstream step what changed since the snapshot it last processed — see
-<a href="tables/">Table helpers for pipelines</a>.</p>
-<p>More detailed examples and parametrization walkthroughs are available in the <code>notebooks/</code> folder.</p>
+<p>A code column can also carry its own label columns, for instance a nomenclature
+code labelled in French and English. The builder's <code>value_labels</code> argument
+declares this link (see <a href="schema/#codes-and-value-labels">Codes and value labels</a>).</p>
+<p>Pipeline steps can rely on the functions of <code>dt_ducklake_manager.tables</code>.
+<code>write_dataframe</code> builds a result set on its first write, then upserts it using
+its primary key. <code>changes_since</code> and <code>current_snapshot</code> tell a downstream step what
+changed since the last snapshot it processed (see
+<a href="tables/">Table helpers for pipelines</a>).</p>
+<p>The <code>notebooks/</code> folder holds more detailed examples and walkthroughs of the
+parameters.</p>
 <h2 id="license">License</h2>
 <p>MIT</p>
 

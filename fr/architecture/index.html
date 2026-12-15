@@ -1,0 +1,2560 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://qbolliet.github.io/dt-ducklake-manager/fr/architecture/">
+      
+      
+        <link rel="prev" href="../tables/">
+      
+      
+        <link rel="next" href="../api/connection/DuckLakeConnector/">
+      
+      
+        
+          <link rel="alternate" href="../../architecture/" hreflang="en">
+        
+          <link rel="alternate" href="./" hreflang="fr">
+        
+      
+      
+      <link rel="icon" href="../../assets/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Architecture et arbitrages - Ducklake Manager</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#architecture-et-arbitrages-de-conception" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../" title="Ducklake Manager" class="md-header__button md-logo" aria-label="Ducklake Manager" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Ducklake Manager
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Architecture et arbitrages
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Sélectionner la langue">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../architecture/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/qbolliet/dt-ducklake-manager" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="Ducklake Manager" class="md-nav__button md-logo" aria-label="Ducklake Manager" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="logo">
+
+    </a>
+    Ducklake Manager
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/qbolliet/dt-ducklake-manager" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Présentation du package
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schéma et modèle de données
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maintenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cycle de vie du stockage et maintenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fonctions de table pour les pipelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture et arbitrages
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture et arbitrages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-granularite-dun-jeu-de-donnees-resultat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Granularité d'un jeu de données résultat
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Granularité d&#39;un jeu de données résultat">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lectures-sur-plusieurs-catalogues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lectures sur plusieurs catalogues
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-organisation-des-schemas-dans-un-catalogue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Organisation des schémas dans un catalogue
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Organisation des schémas dans un catalogue">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#option-a-un-schema-par-catalogue-main" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option A : un schéma par catalogue (main)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#option-b-plusieurs-schemas-dans-un-meme-catalogue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option B : plusieurs schémas dans un même catalogue
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Option B : plusieurs schémas dans un même catalogue">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#schemas-imbriques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schémas imbriqués
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#synthese" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Synthèse
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-transactions-et-recuperation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Transactions et récupération
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation de l'API (en anglais)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Documentation de l'API (en anglais)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_1" id="__nav_6_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    connection
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    connection
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/connection/DuckLakeConnector/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DuckLakeConnector
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/connection/CatalogType/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CatalogType
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    maintenance
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    maintenance
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/maintenance/ValidationLevel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ValidationLevel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/maintenance/IssueType/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IssueType
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/maintenance/IssueSeverity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IssueSeverity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/maintenance/ValidationIssue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ValidationIssue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/maintenance/ValidationReport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ValidationReport
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/maintenance/DatabaseAuditor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DatabaseAuditor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/maintenance/DuckLakeProcedures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DuckLakeProcedures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/maintenance/DuckLakeMaintenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DuckLakeMaintenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/maintenance/MaintenancePolicy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MaintenancePolicy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/maintenance/StorageReport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    StorageReport
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/maintenance/DatabaseRecoveryManager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DatabaseRecoveryManager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/operations/DatabaseDeleter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DatabaseDeleter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/operations/DatabaseUpdater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DatabaseUpdater
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/operations/BaseSchemaManager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BaseSchemaManager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    reporting
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    reporting
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/reporting/OperationReport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OperationReport
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_5" id="__nav_6_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    schema
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    schema
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/schema/SchemaBuilder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SchemaBuilder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/schema/DuckLakeTablesBuilder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DuckLakeTablesBuilder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_6" id="__nav_6_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tables
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    tables
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/tables/write_dataframe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    write_dataframe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/tables/write_dataframe_with_report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    write_dataframe_with_report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/tables/WriteResult/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WriteResult
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/tables/fact_table_exists/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    fact_table_exists
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/tables/current_snapshot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    current_snapshot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/tables/changes_since/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    changes_since
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/tables/TableChanges/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TableChanges
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/tables/FACT_TABLE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FACT_TABLE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    utils
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    utils
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/utils/remove_dataframe_duplicates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    remove_dataframe_duplicates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/utils/map_python_to_sql_type/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    map_python_to_sql_type
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/utils/quote_ident/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    quote_ident
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/utils/quote_literal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    quote_literal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/utils/qualify_table/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    qualify_table
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/utils/SchemaScoped/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SchemaScoped
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/utils/METADATA_COLUMNS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    METADATA_COLUMNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/utils/get_column_hierarchies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    get_column_hierarchies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/utils/get_value_label_columns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    get_value_label_columns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/utils/validate_value_labels/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    validate_value_labels
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/utils/check_value_label_dependency/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    check_value_label_dependency
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-granularite-dun-jeu-de-donnees-resultat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Granularité d'un jeu de données résultat
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Granularité d&#39;un jeu de données résultat">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lectures-sur-plusieurs-catalogues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lectures sur plusieurs catalogues
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-organisation-des-schemas-dans-un-catalogue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Organisation des schémas dans un catalogue
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Organisation des schémas dans un catalogue">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#option-a-un-schema-par-catalogue-main" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option A : un schéma par catalogue (main)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#option-b-plusieurs-schemas-dans-un-meme-catalogue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option B : plusieurs schémas dans un même catalogue
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Option B : plusieurs schémas dans un même catalogue">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#schemas-imbriques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schémas imbriqués
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#synthese" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Synthèse
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-transactions-et-recuperation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Transactions et récupération
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="architecture-et-arbitrages-de-conception">Architecture et arbitrages de conception</h1>
+<p>Cette page présente les décisions sous-jacentes au modèle de
+stockage des données. Elle décrit l'architecture de l'implémentation actuelle.</p>
+<p>Les choix de conception s'organisent selon <strong>deux axes indépendants</strong> :</p>
+<ul>
+<li>L'<strong>axe logique</strong> concerne la granularité d'un jeu de données résultat. Il détermine
+  si de nouvelles données deviennent de nouvelles colonnes ou de nouvelles lignes
+  d'un schéma existant ou un tout nouveau schéma.</li>
+<li>L'<strong>axe physique</strong> concerne l'organisation des catalogues. Il détermine
+  combien de catalogues et de schémas DuckLake sont utilisés pour stocker les jeux de
+  résultats.</li>
+</ul>
+<p>Un projet peut avoir un catalogue par jeu de données résultat, ou regrouper plusieurs
+jeux de données résultats comme schéma d'un seul catalogue. Ce choix ne dépend pas de
+la définition de la granularité de chaque jeu de données résultat.</p>
+<p>Pour rappel, le modèle de stockage (voir la <a href="../">présentation du package</a>)
+compte exactement trois tables par jeu de données résultat. La page
+<a href="../schema/">Schéma et modèle de données</a> les décrit en détail.</p>
+<ul>
+<li>La <code>fact_table</code> contient les observations.</li>
+<li>La table <code>metadata</code> décrit chaque colonne (libellé, type, statut catégoriel,
+  clé primaire, hiérarchie, champs d'interface).</li>
+<li>La table <code>dataset_metadata</code> décrit le jeu de données résultat lui-même.</li>
+</ul>
+<hr />
+<h2 id="1-granularite-dun-jeu-de-donnees-resultat">1. Granularité d'un jeu de données résultat</h2>
+<p>Un <em>jeu de données résultat</em> se définit par sa <strong>clé</strong>, c'est-à-dire la combinaison de
+colonnes qui identifie une observation (par exemple <code>(date, region, product)</code>).
+Cette clé correspond en général aux clés primaires de la table de faits. Cette
+section explique quand un nouveau DataFrame devient de nouvelles lignes d'une
+<code>fact_table</code> existante, de nouvelles colonnes de celle-ci ou un autre
+schéma.</p>
+<p><strong>Un DataFrame qui partage exactement la clé de la table de faits appartient au
+même jeu de données résultat.</strong> De nouvelles observations, pour des combinaisons de
+clés existantes ou nouvelles, passent par un <code>update_database</code> (upsert) et engendre la mise à jour ou l'ajout de nouvelles lignes dans le jeu de données. De
+nouvelles colonnes de valeurs indexées par les mêmes clés primaires passent par
+un <code>add_columns</code>, qui fait une jointure externe sur les clés. Une valeur portée
+par une clé <em>partielle</em> n'est jamais diffusée en silence sur une clé plus
+complète, car elle formerait un autre jeu de données résultat, dénormalisé. La section
+<a href="../maintenance/#diffuser-explicitement-une-colonne-a-cle-partielle">Diffuser explicitement une colonne à clé partielle</a>
+montre comment le faire délibérément.</p>
+<p><strong>Un DataFrame qui porte une clé différente forme un autre jeu de données résultat.</strong>
+Il va dans <strong>son propre schéma</strong>, jamais dans des colonnes supplémentaires d'une
+table de faits sans rapport. Par exemple, des prédictions indexées par
+<code>(date, region, product)</code> et des valeurs de Shapley indexées par
+<code>(date, region, product, feature)</code> forment deux schémas, <code>predictions</code> et
+<code>shapley</code>. Elles proviennent pourtant de la même exécution du modèle et
+partagent plusieurs <em>noms</em> de colonnes. Les forcer dans une seule table de faits
+obligerait à compléter chaque ligne de prédiction par des colonnes de Shapley à
+<code>NULL</code> (ou l'inverse). La clé primaire de la table combinée deviendrait en outre
+ambiguë.</p>
+<p><strong>L'analyse croisée entre ces jeux de données résultat se fait par jointure sur les
+colonnes partagées, et non sur des identifiants.</strong> Une requête qui croise
+<code>predictions</code> et <code>shapley</code> les joint directement sur leurs colonnes communes
+(<code>region</code>, <code>product</code>, …). Elle utilise le <strong>code</strong> quand la colonne en possède
+un, car un code est souvent plus stable qu'un libellé. Une révision de nomenclature peut
+en effet renommer un libellé via
+<a href="../schema/#changer-un-libelle"><code>update_value_labels</code></a>. A défaut de code, elle utilise le
+libellé.</p>
+<h3 id="lectures-sur-plusieurs-catalogues">Lectures sur plusieurs catalogues</h3>
+<p>Une même connexion peut attacher (<code>ATTACH</code>) plusieurs catalogues DuckLake et les
+joindre librement en lecture. Les écritures
+sont plus contraintes, car <strong>une transaction DuckDB ne peut écrire que dans une
+seule base attachée</strong>. Il en découle trois règles :</p>
+<ul>
+<li>L'accès à plusieurs catalogues sert <strong>uniquement à la lecture</strong>.</li>
+<li>Un catalogue secondaire attaché pour la seule lecture utilise
+  <code>DuckLakeConnector(..., read_only=True)</code>. Quand le schéma du catalogue
+  principal doit rester actif, il utilise aussi <code>attach(activate_schema=False)</code>.
+  L'attachement du second catalogue ne prend ainsi pas le schéma courant de la
+  connexion.</li>
+<li>Aucune opération du package n'écrit dans deux catalogues au sein d'une même
+  transaction. Un code réutilisant <code>dt-ducklake-manager</code> qui combine plusieurs catalogues doit suivre la même discipline.</li>
+</ul>
+<hr />
+<h2 id="2-organisation-des-schemas-dans-un-catalogue">2. Organisation des schémas dans un catalogue</h2>
+<p>Un catalogue DuckLake peut contenir plusieurs schémas, et les deux organisations
+sont prises en charge (voir
+<a href="../api/connection/DuckLakeConnector/"><code>DuckLakeConnector</code></a>). Chaque classe qui
+gère un schéma accepte un argument <code>schema</code> (<code>main</code> par défaut) et qualifie ses
+références de table en conséquence. Plusieurs jeux de données résultat peuvent donc
+coexister comme schémas distincts d'un même catalogue. Il reste à choisir entre
+un schéma par catalogue et plusieurs jeux de données résultat regroupés dans un seul
+catalogue.</p>
+<p>Cet axe est <strong>orthogonal à la <a href="#1-granularite-dun-jeu-de-donnees-resultat">section 1</a></strong>.
+Que les jeux de données résultat vivent dans des catalogues séparés ou comme schémas
+d'un même catalogue, chacun garde son propre triplet <code>fact_table</code> / <code>metadata</code> /
+<code>dataset_metadata</code>.</p>
+<h3 id="option-a-un-schema-par-catalogue-main">Option A : un schéma par catalogue (<code>main</code>)</h3>
+<p>Chaque catalogue contient exactement un schéma, qui accueille une table de faits
+et ses tables associées. C'est l'organisation par défaut.</p>
+<p><strong>Avantages</strong></p>
+<ul>
+<li><strong>Les snapshots sont isolés.</strong> Les snapshots DuckLake sont propres à chaque
+  catalogue, et chaque jeu de données résultat a donc un historique de time travel
+  indépendant. Mettre à jour un jeu de données résultat ne fait pas avancer la version
+  de snapshot que voient les lecteurs d'un autre.</li>
+<li><strong>Les écritures sont isolées.</strong> Avec le backend DuckDB fichier, le fichier du
+  catalogue est verrouillé au niveau du processus. Des catalogues séparés
+  permettent d'écrire plusieurs jeux de données résultat en parallèle.</li>
+<li><strong>Le routage reste simple.</strong> Une connexion cible un seul schéma
+  (<code>USE db.main</code>), sans logique de sélection de schéma.</li>
+</ul>
+<p><strong>Inconvénients (complexité)</strong></p>
+<ul>
+<li><strong>Les catalogues se multiplient.</strong> Chaque jeu de données résultat est un catalogue
+  distinct à attacher et à administrer.</li>
+<li><strong>Les jointures entre jeux de données résultat</strong> exigent d'attacher plusieurs
+  catalogues sur la même connexion.</li>
+</ul>
+<h3 id="option-b-plusieurs-schemas-dans-un-meme-catalogue">Option B : plusieurs schémas dans un même catalogue</h3>
+<p>Les jeux de données résultat sont stockés comme schémas distincts d'un même catalogue
+(par exemple <code>predictions.fact_table</code> et <code>shapley.fact_table</code>) et partagent son
+backend. Une seule connexion partagée pilote tous les schémas. Chaque builder ou
+manager qualifie ses tables par son <code>schema</code>, et <code>DuckLakeConnector</code> crée le
+schéma à sa première utilisation.</p>
+<p><strong>Avantages</strong></p>
+<ul>
+<li><strong>Un seul catalogue</strong> est à attacher et à administrer. Les jointures entre
+  schémas fonctionnent pleinement sur une seule connexion. Elles ne demandent
+  aucune résolution d'identifiants, puisque les tables de faits portent
+  directement les libellés.</li>
+<li><strong>Les transactions restent cohérentes</strong> entre schémas.</li>
+<li><strong>Un catalogue sur serveur</strong> (PostgreSQL) s'accorde naturellement avec cette
+  organisation, car il accepte des lecteurs et des écrivains concurrents.</li>
+</ul>
+<p><strong>Inconvénients (complexité)</strong></p>
+<ul>
+<li><strong>Les snapshots portent sur le catalogue entier</strong>, et non sur le schéma. Le
+  time travel vers un jeu de données résultat précis devient plus difficile, car mettre à jour
+  un schéma fait avancer la version du catalogue pour tous.</li>
+<li><strong>Avec le backend fichier, un seul fichier de catalogue sérialise les
+  écritures</strong> de tous les schémas (verrou au niveau du processus).</li>
+<li><strong>Le routage des schémas</strong> devient nécessaire dans la couche de connexion et
+  de gestion.</li>
+</ul>
+<h4 id="schemas-imbriques">Schémas imbriqués</h4>
+<p>Depuis DuckLake 1.1, un schéma peut se trouver dans un autre
+(<code>CREATE SCHEMA db.sales.europe</code>). Un schéma imbriqué se passe à l'argument
+<code>schema</code> sous la forme de ses niveaux joints par un point
+(<code>schema="sales.europe"</code>). L'API GraphQL développée pour exposer ces jeux de
+données suit la même convention. Les tables d'un schéma imbriqué sont qualifiées
+niveau par niveau (<code>"db"."sales"."europe"."fact_table"</code>). Il en découle plusieurs
+conséquences :</p>
+<ul>
+<li>Le point est réservé comme séparateur de niveaux. Un schéma plat dont le nom
+  contient un point ne peut pas être ciblé, et un chemin avec un niveau vide
+  (<code>"a..b"</code>) est rejeté.</li>
+<li>Un schéma imbriqué exige un catalogue attaché. Sans lui, le premier niveau
+  serait lu comme un nom de catalogue.</li>
+<li><code>DuckLakeConnector</code> et <code>DuckLakeTablesBuilder</code> créent les niveaux parents
+  manquants. Le connecteur ne fait <strong>pas</strong> de <code>USE</code> sur un schéma imbriqué, car
+  le <code>USE</code> de DuckDB n'accepte que <code>catalog.schema</code>. Le package qualifie toutes
+  ses références, et seules les requêtes utilisateur non qualifiées sont
+  concernées.</li>
+<li><code>information_schema</code>, <code>duckdb_schemas()</code> et la table interne
+  <code>ducklake_schema</code> ne donnent que le <strong>dernier</strong> niveau d'un schéma imbriqué
+  (<code>europe</code> pour <code>sales.europe</code> comme pour <code>hr.europe</code>). Les schémas se
+  résolvent donc en remontant leurs parents (<code>parent_schema_oid</code> /
+  <code>parent_schema_id</code>), jamais par le nom de leur dernier niveau.</li>
+</ul>
+<h3 id="synthese">Synthèse</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Principal avantage</th>
+<th>Principal coût en complexité</th>
+<th>Statut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A, un schéma par catalogue</td>
+<td>Snapshots et verrous propres à chaque jeu de données résultat, routage simple</td>
+<td>Multiplication des catalogues, attachement de plusieurs catalogues pour les jointures croisées</td>
+<td>✅ par défaut</td>
+</tr>
+<tr>
+<td>B, plusieurs schémas par catalogue</td>
+<td>Un seul catalogue, jointures natives entre schémas, adapté à un backend serveur</td>
+<td>Snapshots au niveau du catalogue, écritures sérialisées avec le backend fichier, routage des schémas</td>
+<td>✅ pris en charge</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-transactions-et-recuperation">3. Transactions et récupération</h2>
+<p><strong>Chaque opération d'écriture forme une transaction DuckDB.</strong>
+<code>update_database</code>, <code>add_columns</code>, <code>delete_rows</code> et <code>delete_columns</code> ouvrent
+chacune un seul bloc <code>BEGIN</code> / <code>COMMIT</code> (<code>BaseSchemaManager._transaction</code>). Elles
+font un <code>ROLLBACK</code> sur toute exception. Un échec en cours d'opération laisse donc
+le schéma exactement dans son état initial. Cela vaut pour la table de faits, les
+lignes de <code>metadata</code> et les colonnes ajoutées, car DuckDB annule le DDL avec le
+DML. Le package n'ajoute aucune mécanique transactionnelle. Il n'y a
+ni opérations enregistrées, ni points de sauvegarde, ni <code>rollback_func</code>
+compensatoire.</p>
+<p><code>use_transaction=False</code> conserve les mêmes étapes dans le même ordre, mais les
+exécute en mode autocommit. L'exécution est plus rapide, mais un échec laisse
+alors en place tout ce qui a déjà été écrit.</p>
+<p><strong>Chaque écriture audite son propre résultat, à faible coût.</strong> Juste avant son
+commit, chaque écriture lance l'audit structurel <code>BASIC</code> de <code>DatabaseAuditor</code>.
+Cet audit vérifie que les trois tables existent et que <code>metadata</code> décrit
+exactement les colonnes de la table de faits avec des types cohérents. Il
+vérifie aussi que les liens <code>parent_name</code> forment une forêt et que les
+déclarations <code>label_for</code> sont valides. Il ne lit que le catalogue et les petites
+tables de métadonnées, jamais la table de faits. Un problème critique annule
+l'écriture. Le niveau <code>COMPREHENSIVE</code> ajoute des contrôles qui parcourent la
+table de faits (unicité de la clé primaire, dépendance code → libellé, part de
+valeurs nulles). Il est conçu pour être lancé à la demande. <code>audit_level</code>
+choisit le niveau lancé par les écritures, ou désactive l'audit.</p>
+<p><strong>Les erreurs d'entrée lèvent une exception, les erreurs d'exécution annulent
+la transaction.</strong> Une requête invalide lève une <code>ValueError</code>, avant ou après une
+annulation automatique. C'est le cas d'une clé primaire absente ou nulle, d'une
+colonne inconnue, d'une clé dupliquée dans un lot, d'une dépendance code/libellé
+violée ou d'un filtre mal formé. Un échec d'exécution (erreur de la base) est lui
+aussi annulé, et <code>update_database</code> renvoie alors <code>False</code>.</p>
+<p><strong>La maintenance post-écriture s'exécute après le commit, jamais pendant.</strong>
+<code>merge_adjacent_files</code> et <code>rewrite_data_files</code> sont appelées une fois la
+transaction d'écriture sur la base de données fermée. Ce sont des optimisations, et un échec de compaction ne doit
+jamais défaire une écriture réussie.</p>
+<p><strong>Le time travel sert de mécanisme de récupération.</strong> Aucun fichier de
+sauvegarde n'est écrit, car DuckLake conserve déjà tout l'historique des
+snapshots. Pour revenir sur une mauvaise écriture déjà validée :</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">recovery</span> <span class="o">=</span> <span class="n">DatabaseRecoveryManager</span><span class="p">(</span><span class="n">conn</span><span class="p">)</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">recovery</span><span class="o">.</span><span class="n">list_ducklake_snapshots</span><span class="p">())</span>  <span class="c1"># choisir un snapshot_id (author = run_id)</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">recovery</span><span class="o">.</span><span class="n">restore_snapshot</span><span class="p">(</span><span class="mi">17</span><span class="p">,</span> <span class="n">run_id</span><span class="o">=</span><span class="s2">&quot;rollback-run-42&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<p><code>restore_snapshot</code> copie les tables du jeu de données résultat, telles qu'elles étaient
+au snapshot (<code>SELECT * FROM &lt;table&gt; AT (VERSION =&gt; 17)</code>), dans des tables
+temporaires. Il vide et remplit ensuite les tables actives dans une seule
+transaction. La restauration forme elle-même un nouveau snapshot. Les états
+intermédiaires restent lisibles, et la restauration peut être annulée de la même
+façon. Seules les lignes sont restaurées. Une table dont les colonnes ont changé
+depuis le snapshot est refusée, car la recréer lui ferait perdre son identité
+DuckLake.</p>
+<p>Le package ne propose aucune stratégie de « réparation » sur place. Une
+correction automatique d'une base corrompue détruit des données ou de
+l'historique sans que l'appelant l'ait décidé. C'est le cas quand on supprime
+les lignes qui contiennent des valeurs nulles ou qu'on recrée la table de faits
+pour la dédoublonner. Le time travel, lui, ne détruit jamais rien.
+L'expiration des snapshots (<code>expire_snapshots</code>) relève de la maintenance
+planifiée, avec une rétention explicite. Elle n'est jamais un effet de bord
+d'une écriture, car c'est elle qui détruit la capacité de récupération.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.tabs.link", "content.code.annotate", "content.code.copy", "navigation.sections", "navigation.path"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      
+    
+  </body>
+</html>
