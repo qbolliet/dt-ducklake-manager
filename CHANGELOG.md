@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.1](https://github.com/qbolliet/dt-ducklake-manager/compare/v0.7.0...v0.7.1) (2026-12-15)
+
+
+### Documentation
+
+* fix formulations ([aed727d](https://github.com/qbolliet/dt-ducklake-manager/commit/aed727dbb2f8ca9e5f1aa4395ae31adc09ddb9a5))
+* init french translation ([5fd9d4b](https://github.com/qbolliet/dt-ducklake-manager/commit/5fd9d4bfc1aa6a2a8181a34f18d5b2f2e599759c))
+
 ## [0.7.0](https://github.com/qbolliet/dt-ducklake-manager/compare/v0.6.1...v0.7.0) (2026-12-11)
 
 
