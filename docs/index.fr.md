@@ -1,22 +1,22 @@
 # dt-ducklake-manager
 
-`dt-ducklake-manager` construit et gère une base DuckLake à partir d'un jeu de
+`dt-ducklake-manager` construit et gère une base de données DuckLake à partir d'un jeu de
 données tabulaire. Il est conçu pour les tableaux de bord et les pipelines de
 prédiction par apprentissage automatique.
 
 ## Objectifs
 
-Le package couvre tout le cycle de vie d'une base DuckLake. Il permet de :
+Le package couvre tout le cycle de vie d'une base de données DuckLake. Il permet de :
 
-- **construire** un schéma structuré à partir de n'importe quel jeu de données tabulaire
-- **mettre à jour** la base avec des observations nouvelles ou modifiées (upsert)
-- **supprimer** des lignes selon des conditions de filtrage
-- **auditer et valider** l'intégrité de la base à plusieurs niveaux de contrôle
-- **entretenir** le stockage physique (compaction des fichiers, expiration des snapshots)
+- **construire** un schéma structuré à partir de n'importe quel jeu de données tabulaire ;
+- **mettre à jour** la base avec des observations nouvelles ou modifiées (upsert) ;
+- **supprimer** des lignes selon des conditions de filtrage ;
+- **auditer et valider** l'intégrité de la base à plusieurs niveaux de contrôle ;
+- **entretenir** le stockage physique (compaction des fichiers, expiration des snapshots) ;
 - **alimenter les pipelines** avec des écritures idempotentes (création puis
   upsert) et des flux de changements (ce qui a changé depuis un snapshot)
 
-Chaque jeu de résultats repose sur exactement trois tables :
+Chaque jeu de données résultat repose sur exactement trois tables :
 
 - La `fact_table` contient les observations. Les colonnes catégorielles y
   stockent directement leurs **libellés d'origine**. L'encodage par
@@ -28,7 +28,7 @@ Chaque jeu de résultats repose sur exactement trois tables :
   catégorielle, la hiérarchie des colonnes (`parent_name`), le lien entre un
   code et son libellé (`label_for`) et les champs d'interface `unit`,
   `display_format`, `family`, `description` et `default_aggregation`.
-- La table `dataset_metadata` décrit le jeu de résultats lui-même. Elle porte
+- La table `dataset_metadata` décrit le jeu de données résultat lui-même. Elle porte
   son titre, sa description, sa source, sa date de dernière mise à jour, sa
   version de schéma et `cluster_by`, la clé de tri physique.
 
@@ -141,8 +141,8 @@ exemple un code de nomenclature libellé en français et en anglais. L'argument
 [Codes et libellés](schema.md#codes-et-libelles)).
 
 Les étapes d'un pipeline peuvent s'appuyer sur les fonctions de
-`dt_ducklake_manager.tables`. `write_dataframe` construit un jeu de résultats
-lors de sa première écriture, puis le met à jour par clé primaire.
+`dt_ducklake_manager.tables`. `write_dataframe` construit un jeu de données résultat
+lors de sa première écriture, puis le met à jour grâce à sa clé primaire.
 `changes_since` et `current_snapshot` indiquent à une étape en aval ce qui a
 changé depuis le dernier snapshot qu'elle a traité (voir
 [Fonctions de table pour les pipelines](tables.md)).

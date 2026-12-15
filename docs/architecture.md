@@ -1,25 +1,25 @@
 # Architecture & design trade-offs
 
-This page presents the structural decisions behind the storage model. It
+This page presents the decisions underlying the data storage model. It
 describes the architecture of the current implementation.
 
 The design choices are organized around **two independent axes**:
 
 - The **logical axis** concerns result-set granularity. It determines whether
-  new data becomes new columns, new rows or a new schema altogether.
+  new data becomes new columns or new rows of an existing schema, or a new
+  schema altogether.
 - The **physical axis** concerns catalog layout. It determines how many DuckLake
-  catalogs and schemas hold the result sets.
+  catalogs and schemas are used to store the result sets.
 
 A project can have one catalog per result set, or consolidate several result
 sets as schemas of a single catalog. This choice does not depend on how each
-result set's granularity was decided. Each axis therefore gets its own section.
+result set's granularity was defined.
 
 As a reminder, the storage model (see the [package description](index.md)) is
 made of exactly three tables per result set. The
 [Schema and data model](schema.md) page describes them in detail.
 
-- The `fact_table` holds the observations. Its categorical columns carry their
-  original labels directly.
+- The `fact_table` holds the observations.
 - The `metadata` table describes each column (label, type, categorical status,
   primary key, hierarchy, UI fields).
 - The `dataset_metadata` table describes the result set itself.
@@ -32,12 +32,12 @@ A *result set* is defined by its **key**, that is the combination of columns
 that identifies one observation (for instance `(date, region, product)`). This
 key usually corresponds to the primary keys of the fact table. This section
 explains when a new DataFrame becomes new rows of an existing `fact_table`, new
-columns of it or an altogether different schema.
+columns of it or a different schema.
 
 **A DataFrame sharing the fact table's exact key belongs to the same result
 set.** New observations, for existing or new key combinations, go through an
-`update_database` (upsert). New value columns keyed by the same primary keys go
-through an `add_columns`, which performs an outer merge on the keys. A value
+`update_database` (upsert), which updates existing rows or adds new ones. New value columns keyed by the same primary keys go
+through an `add_columns`, which performs an outer join on the keys. A value
 carried by a *partial* key is never silently broadcast over a fuller one,
 because it would form a different, denormalized result set. The
 [Explicit broadcast of a partial-key column](maintenance.md#explicit-broadcast-of-a-partial-key-column)
@@ -52,17 +52,17 @@ keyed by `(date, region, product, feature)` form two schemas, `predictions` and
 row with `NULL` Shapley columns (or the reverse). The primary key of the
 combined table would also become ambiguous.
 
-**Cross-result-set analysis joins on shared columns, not on ids.** A query
+**Cross-analysis between these result sets joins on shared columns, not on ids.** A query
 correlating `predictions` and `shapley` joins them directly on their shared
 columns (`region`, `product`, …). It uses the **code** when the column has one,
-because a code is more stable than a label. A nomenclature revision can indeed
+because a code is often more stable than a label. A nomenclature revision can indeed
 rename a label through [`update_value_labels`](schema.md#changing-a-label).
-Otherwise, it uses the label.
+Failing that, it uses the label.
 
 ### Multi-catalog reads
 
 A single connection can `ATTACH` several DuckLake catalogs and join across them
-freely for reads, as measurements confirmed. Writes are more constrained,
+freely for reads. Writes are more constrained,
 because **a single DuckDB transaction can only write to one attached
 database**. Three rules follow:
 
@@ -72,8 +72,8 @@ database**. Three rules follow:
   must stay active, it also uses `attach(activate_schema=False)`. Attaching the
   second catalog then does not take over the connection's current schema.
 - No operation in the package ever writes to two catalogs in the same
-  transaction. Application code combining several catalogs should keep the same
-  discipline.
+  transaction. Code reusing `dt-ducklake-manager` that combines several catalogs
+  should keep the same discipline.
 
 ---
 
@@ -88,8 +88,7 @@ and several result sets consolidated in a single catalog.
 
 This axis is **orthogonal to [section 1](#1-result-set-granularity)**. Whether
 result sets live in separate catalogs or as schemas of one catalog, each keeps
-its own `fact_table` / `metadata` / `dataset_metadata` triplet. Neither layout
-has a dimension table to share or duplicate.
+its own `fact_table` / `metadata` / `dataset_metadata` triplet.
 
 ### Option A: one schema per catalog (`main`)
 
@@ -134,7 +133,7 @@ use.
 **Disadvantages (complexity)**
 
 - **Snapshots cover the whole catalog**, not the schema. Time travel to a
-  specific result set becomes ambiguous, because updating one schema advances
+  specific result set becomes harder, because updating one schema advances
   the catalog version for all of them.
 - **With the file-based backend, a single catalog file serializes the writes**
   of all schemas (process-level lock).
@@ -175,13 +174,13 @@ a nested schema are qualified level by level
 
 ## 3. Transactions and recovery
 
-**Every public write operation is one DuckDB transaction.** `update_database`,
+**Every write operation is one DuckDB transaction.** `update_database`,
 `add_columns`, `delete_rows` and `delete_columns` each open a single `BEGIN` /
 `COMMIT` block (`BaseSchemaManager._transaction`). They run a `ROLLBACK` on any
 exception. A failure mid-operation therefore leaves the schema exactly as it
 was. This holds for the fact table, the `metadata` rows and the added columns
 alike, because DuckDB rolls DDL back along with DML. The package adds no
-application-level transaction machinery. There are no registered operations, no
+transaction machinery. There are no registered operations, no
 savepoints and no compensating `rollback_func`.
 
 `use_transaction=False` keeps the same ordered steps but runs them in
@@ -194,7 +193,7 @@ that the three tables exist and that `metadata` describes exactly the fact
 table's columns with consistent types. It also checks that the `parent_name`
 links form a forest and that the `label_for` declarations are valid. It reads
 only the catalog and the small metadata tables, never the fact table. A critical
-issue rolls the write back. The `COMPREHENSIVE` level adds the checks that scan
+issue rolls the write back. The `COMPREHENSIVE` level adds checks that scan
 the fact table (primary key uniqueness, code → label dependency, null shares).
 It is meant to be run on demand. `audit_level` selects the level run by the
 writes, or disables the audit.
@@ -206,8 +205,8 @@ violated code/label dependency or a malformed filter. An execution failure
 (database error) is rolled back too, and `update_database` then returns `False`.
 
 **Post-write maintenance runs after the commit, never inside it.**
-`merge_adjacent_files` and `rewrite_data_files` are called once the transaction
-has closed. They are optimizations, and a compaction failure must never undo a
+`merge_adjacent_files` and `rewrite_data_files` are called once the database write
+transaction has closed. They are optimizations, and a compaction failure must never undo a
 successful write.
 
 **Time travel is the recovery mechanism.** No backup file is written, because

@@ -8,11 +8,11 @@ pipelines.
 
 The package covers the whole lifecycle of a DuckLake database. It lets you:
 
-- **build** a structured schema from any tabular dataset
-- **update** the database with new or modified observations (upsert)
-- **delete** rows based on filter conditions
-- **audit and validate** database integrity at several levels of control
-- **maintain** physical storage (file compaction, snapshot expiry)
+- **build** a structured schema from any tabular dataset;
+- **update** the database with new or modified observations (upsert);
+- **delete** rows based on filter conditions;
+- **audit and validate** database integrity at several levels of control;
+- **maintain** physical storage (file compaction, snapshot expiry);
 - **feed pipelines** with idempotent writes (create, then upsert) and change
   feeds (what changed since a snapshot)
 
@@ -139,8 +139,8 @@ code labelled in French and English. The builder's `value_labels` argument
 declares this link (see [Codes and value labels](schema.md#codes-and-value-labels)).
 
 Pipeline steps can rely on the functions of `dt_ducklake_manager.tables`.
-`write_dataframe` builds a result set on its first write, then upserts it by
-primary key. `changes_since` and `current_snapshot` tell a downstream step what
+`write_dataframe` builds a result set on its first write, then upserts it using
+its primary key. `changes_since` and `current_snapshot` tell a downstream step what
 changed since the last snapshot it processed (see
 [Table helpers for pipelines](tables.md)).
 

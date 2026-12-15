@@ -1,54 +1,52 @@
 # Architecture et arbitrages de conception
 
-Cette page présente les décisions structurelles qui fondent le modèle de
-stockage. Elle décrit l'architecture de l'implémentation actuelle.
+Cette page présente les décisions sous-jacentes au modèle de
+stockage des données. Elle décrit l'architecture de l'implémentation actuelle.
 
 Les choix de conception s'organisent selon **deux axes indépendants** :
 
-- L'**axe logique** concerne la granularité d'un jeu de résultats. Il détermine
-  si de nouvelles données deviennent de nouvelles colonnes, de nouvelles lignes
-  ou un tout nouveau schéma.
+- L'**axe logique** concerne la granularité d'un jeu de données résultat. Il détermine
+  si de nouvelles données deviennent de nouvelles colonnes ou de nouvelles lignes
+  d'un schéma existant ou un tout nouveau schéma.
 - L'**axe physique** concerne l'organisation des catalogues. Il détermine
-  combien de catalogues et de schémas DuckLake accueillent les jeux de
+  combien de catalogues et de schémas DuckLake sont utilisés pour stocker les jeux de
   résultats.
 
-Un projet peut avoir un catalogue par jeu de résultats, ou regrouper plusieurs
-jeux de résultats comme schémas d'un seul catalogue. Ce choix ne dépend pas de
-la façon dont la granularité de chaque jeu de résultats a été décidée. Chaque
-axe fait donc l'objet de sa propre section.
+Un projet peut avoir un catalogue par jeu de données résultat, ou regrouper plusieurs
+jeux de données résultats comme schéma d'un seul catalogue. Ce choix ne dépend pas de
+la définition de la granularité de chaque jeu de données résultat.
 
 Pour rappel, le modèle de stockage (voir la [présentation du package](index.md))
-compte exactement trois tables par jeu de résultats. La page
+compte exactement trois tables par jeu de données résultat. La page
 [Schéma et modèle de données](schema.md) les décrit en détail.
 
-- La `fact_table` contient les observations. Ses colonnes catégorielles portent
-  directement leurs libellés d'origine.
+- La `fact_table` contient les observations.
 - La table `metadata` décrit chaque colonne (libellé, type, statut catégoriel,
   clé primaire, hiérarchie, champs d'interface).
-- La table `dataset_metadata` décrit le jeu de résultats lui-même.
+- La table `dataset_metadata` décrit le jeu de données résultat lui-même.
 
 ---
 
-## 1. Granularité d'un jeu de résultats
+## 1. Granularité d'un jeu de données résultat
 
-Un *jeu de résultats* se définit par sa **clé**, c'est-à-dire la combinaison de
+Un *jeu de données résultat* se définit par sa **clé**, c'est-à-dire la combinaison de
 colonnes qui identifie une observation (par exemple `(date, region, product)`).
 Cette clé correspond en général aux clés primaires de la table de faits. Cette
 section explique quand un nouveau DataFrame devient de nouvelles lignes d'une
-`fact_table` existante, de nouvelles colonnes de celle-ci ou un tout autre
+`fact_table` existante, de nouvelles colonnes de celle-ci ou un autre
 schéma.
 
 **Un DataFrame qui partage exactement la clé de la table de faits appartient au
-même jeu de résultats.** De nouvelles observations, pour des combinaisons de
-clés existantes ou nouvelles, passent par un `update_database` (upsert). De
+même jeu de données résultat.** De nouvelles observations, pour des combinaisons de
+clés existantes ou nouvelles, passent par un `update_database` (upsert) et engendre la mise à jour ou l'ajout de nouvelles lignes dans le jeu de données. De
 nouvelles colonnes de valeurs indexées par les mêmes clés primaires passent par
-un `add_columns`, qui fait une fusion externe sur les clés. Une valeur portée
+un `add_columns`, qui fait une jointure externe sur les clés. Une valeur portée
 par une clé *partielle* n'est jamais diffusée en silence sur une clé plus
-complète, car elle formerait un autre jeu de résultats, dénormalisé. La section
+complète, car elle formerait un autre jeu de données résultat, dénormalisé. La section
 [Diffuser explicitement une colonne à clé partielle](maintenance.md#diffuser-explicitement-une-colonne-a-cle-partielle)
 montre comment le faire délibérément.
 
-**Un DataFrame qui porte une clé différente forme un autre jeu de résultats.**
+**Un DataFrame qui porte une clé différente forme un autre jeu de données résultat.**
 Il va dans **son propre schéma**, jamais dans des colonnes supplémentaires d'une
 table de faits sans rapport. Par exemple, des prédictions indexées par
 `(date, region, product)` et des valeurs de Shapley indexées par
@@ -59,19 +57,19 @@ obligerait à compléter chaque ligne de prédiction par des colonnes de Shapley
 `NULL` (ou l'inverse). La clé primaire de la table combinée deviendrait en outre
 ambiguë.
 
-**L'analyse croisée entre jeux de résultats se fait par jointure sur les
+**L'analyse croisée entre ces jeux de données résultat se fait par jointure sur les
 colonnes partagées, et non sur des identifiants.** Une requête qui croise
 `predictions` et `shapley` les joint directement sur leurs colonnes communes
 (`region`, `product`, …). Elle utilise le **code** quand la colonne en possède
-un, car un code est plus stable qu'un libellé. Une révision de nomenclature peut
+un, car un code est souvent plus stable qu'un libellé. Une révision de nomenclature peut
 en effet renommer un libellé via
-[`update_value_labels`](schema.md#changer-un-libelle). Sinon, elle utilise le
+[`update_value_labels`](schema.md#changer-un-libelle). A défaut de code, elle utilise le
 libellé.
 
 ### Lectures sur plusieurs catalogues
 
 Une même connexion peut attacher (`ATTACH`) plusieurs catalogues DuckLake et les
-joindre librement en lecture, comme les mesures l'ont confirmé. Les écritures
+joindre librement en lecture. Les écritures
 sont plus contraintes, car **une transaction DuckDB ne peut écrire que dans une
 seule base attachée**. Il en découle trois règles :
 
@@ -82,8 +80,7 @@ seule base attachée**. Il en découle trois règles :
   L'attachement du second catalogue ne prend ainsi pas le schéma courant de la
   connexion.
 - Aucune opération du package n'écrit dans deux catalogues au sein d'une même
-  transaction. Le code applicatif qui combine plusieurs catalogues doit suivre
-  la même discipline.
+  transaction. Un code réutilisant `dt-ducklake-manager` qui combine plusieurs catalogues doit suivre la même discipline.
 
 ---
 
@@ -93,16 +90,15 @@ Un catalogue DuckLake peut contenir plusieurs schémas, et les deux organisation
 sont prises en charge (voir
 [`DuckLakeConnector`](api/connection/DuckLakeConnector.md)). Chaque classe qui
 gère un schéma accepte un argument `schema` (`main` par défaut) et qualifie ses
-références de table en conséquence. Plusieurs jeux de résultats peuvent donc
+références de table en conséquence. Plusieurs jeux de données résultat peuvent donc
 coexister comme schémas distincts d'un même catalogue. Il reste à choisir entre
-un schéma par catalogue et plusieurs jeux de résultats regroupés dans un seul
+un schéma par catalogue et plusieurs jeux de données résultat regroupés dans un seul
 catalogue.
 
-Cet axe est **orthogonal à la [section 1](#1-granularite-dun-jeu-de-resultats)**.
-Que les jeux de résultats vivent dans des catalogues séparés ou comme schémas
+Cet axe est **orthogonal à la [section 1](#1-granularite-dun-jeu-de-donnees-resultat)**.
+Que les jeux de données résultat vivent dans des catalogues séparés ou comme schémas
 d'un même catalogue, chacun garde son propre triplet `fact_table` / `metadata` /
-`dataset_metadata`. Aucune des deux organisations n'a de table de dimension à
-partager ou à dupliquer.
+`dataset_metadata`.
 
 ### Option A : un schéma par catalogue (`main`)
 
@@ -112,25 +108,25 @@ et ses tables associées. C'est l'organisation par défaut.
 **Avantages**
 
 - **Les snapshots sont isolés.** Les snapshots DuckLake sont propres à chaque
-  catalogue, et chaque jeu de résultats a donc un historique de time travel
-  indépendant. Mettre à jour un jeu de résultats ne fait pas avancer la version
+  catalogue, et chaque jeu de données résultat a donc un historique de time travel
+  indépendant. Mettre à jour un jeu de données résultat ne fait pas avancer la version
   de snapshot que voient les lecteurs d'un autre.
 - **Les écritures sont isolées.** Avec le backend DuckDB fichier, le fichier du
   catalogue est verrouillé au niveau du processus. Des catalogues séparés
-  permettent d'écrire plusieurs jeux de résultats en parallèle.
+  permettent d'écrire plusieurs jeux de données résultat en parallèle.
 - **Le routage reste simple.** Une connexion cible un seul schéma
   (`USE db.main`), sans logique de sélection de schéma.
 
 **Inconvénients (complexité)**
 
-- **Les catalogues se multiplient.** Chaque jeu de résultats est un catalogue
+- **Les catalogues se multiplient.** Chaque jeu de données résultat est un catalogue
   distinct à attacher et à administrer.
-- **Les jointures entre jeux de résultats** exigent d'attacher plusieurs
+- **Les jointures entre jeux de données résultat** exigent d'attacher plusieurs
   catalogues sur la même connexion.
 
 ### Option B : plusieurs schémas dans un même catalogue
 
-Les jeux de résultats sont stockés comme schémas distincts d'un même catalogue
+Les jeux de données résultat sont stockés comme schémas distincts d'un même catalogue
 (par exemple `predictions.fact_table` et `shapley.fact_table`) et partagent son
 backend. Une seule connexion partagée pilote tous les schémas. Chaque builder ou
 manager qualifie ses tables par son `schema`, et `DuckLakeConnector` crée le
@@ -149,7 +145,7 @@ schéma à sa première utilisation.
 **Inconvénients (complexité)**
 
 - **Les snapshots portent sur le catalogue entier**, et non sur le schéma. Le
-  time travel vers un jeu de résultats précis devient ambigu, car mettre à jour
+  time travel vers un jeu de données résultat précis devient plus difficile, car mettre à jour
   un schéma fait avancer la version du catalogue pour tous.
 - **Avec le backend fichier, un seul fichier de catalogue sérialise les
   écritures** de tous les schémas (verrou au niveau du processus).
@@ -186,20 +182,20 @@ conséquences :
 
 | Option | Principal avantage | Principal coût en complexité | Statut |
 | --- | --- | --- | --- |
-| A, un schéma par catalogue | Snapshots et verrous propres à chaque jeu de résultats, routage simple | Multiplication des catalogues, attachement de plusieurs catalogues pour les jointures croisées | ✅ par défaut |
+| A, un schéma par catalogue | Snapshots et verrous propres à chaque jeu de données résultat, routage simple | Multiplication des catalogues, attachement de plusieurs catalogues pour les jointures croisées | ✅ par défaut |
 | B, plusieurs schémas par catalogue | Un seul catalogue, jointures natives entre schémas, adapté à un backend serveur | Snapshots au niveau du catalogue, écritures sérialisées avec le backend fichier, routage des schémas | ✅ pris en charge |
 
 ---
 
 ## 3. Transactions et récupération
 
-**Chaque opération d'écriture publique forme une transaction DuckDB.**
+**Chaque opération d'écriture forme une transaction DuckDB.**
 `update_database`, `add_columns`, `delete_rows` et `delete_columns` ouvrent
 chacune un seul bloc `BEGIN` / `COMMIT` (`BaseSchemaManager._transaction`). Elles
 font un `ROLLBACK` sur toute exception. Un échec en cours d'opération laisse donc
 le schéma exactement dans son état initial. Cela vaut pour la table de faits, les
 lignes de `metadata` et les colonnes ajoutées, car DuckDB annule le DDL avec le
-DML. Le package n'ajoute aucune mécanique transactionnelle applicative. Il n'y a
+DML. Le package n'ajoute aucune mécanique transactionnelle. Il n'y a
 ni opérations enregistrées, ni points de sauvegarde, ni `rollback_func`
 compensatoire.
 
@@ -214,7 +210,7 @@ exactement les colonnes de la table de faits avec des types cohérents. Il
 vérifie aussi que les liens `parent_name` forment une forêt et que les
 déclarations `label_for` sont valides. Il ne lit que le catalogue et les petites
 tables de métadonnées, jamais la table de faits. Un problème critique annule
-l'écriture. Le niveau `COMPREHENSIVE` ajoute les contrôles qui parcourent la
+l'écriture. Le niveau `COMPREHENSIVE` ajoute des contrôles qui parcourent la
 table de faits (unicité de la clé primaire, dépendance code → libellé, part de
 valeurs nulles). Il est conçu pour être lancé à la demande. `audit_level`
 choisit le niveau lancé par les écritures, ou désactive l'audit.
@@ -228,7 +224,7 @@ aussi annulé, et `update_database` renvoie alors `False`.
 
 **La maintenance post-écriture s'exécute après le commit, jamais pendant.**
 `merge_adjacent_files` et `rewrite_data_files` sont appelées une fois la
-transaction fermée. Ce sont des optimisations, et un échec de compaction ne doit
+transaction d'écriture sur la base de données fermée. Ce sont des optimisations, et un échec de compaction ne doit
 jamais défaire une écriture réussie.
 
 **Le time travel sert de mécanisme de récupération.** Aucun fichier de
@@ -241,7 +237,7 @@ print(recovery.list_ducklake_snapshots())  # choisir un snapshot_id (author = ru
 recovery.restore_snapshot(17, run_id="rollback-run-42")
 ```
 
-`restore_snapshot` copie les tables du jeu de résultats, telles qu'elles étaient
+`restore_snapshot` copie les tables du jeu de données résultat, telles qu'elles étaient
 au snapshot (`SELECT * FROM <table> AT (VERSION => 17)`), dans des tables
 temporaires. Il vide et remplit ensuite les tables actives dans une seule
 transaction. La restauration forme elle-même un nouveau snapshot. Les états

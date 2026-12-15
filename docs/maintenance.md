@@ -4,7 +4,7 @@ DuckLake's Parquet files are immutable. Every `UPDATE`, `DELETE` or schema chang
 produces new files rather than rewriting the existing ones. Old files stay
 referenced by prior snapshots (time travel). Left alone, small files and delete
 markers accumulate and degrade read performance. This page explains the physical
-model and the operations available. It tells when to run each of them and how
+model of the data and the operations available. It tells when to run each of them and how
 to read what an operation actually did.
 
 ## Copy-on-write and delete files
@@ -62,7 +62,7 @@ The following policy is recommended:
 
 *Rewriting* (rewrite, merge, flush) can follow every write and is always safe,
 because old files stay reachable through time travel. *Expiry* and *cleanup*
-only happen in planned maintenance, because they are what actually destroys
+however only happen in planned maintenance, because they are what actually destroys
 recoverability and frees space.
 
 The write operations (`DatabaseUpdater.update_database`,
@@ -73,18 +73,18 @@ their own commit, through
 This method runs `rewrite_data_files`, then `merge_files` up to the catalog's
 `target_file_size`. The order matters, because the merge skips files carrying
 deletions. The compaction only runs with `compact_after_update=True`. The
-default is `False`, so that a burst of writes does not pay one compaction per
-call. Compacting once at the end is then the better choice. On a connection with
+default is `False`, so that a burst of writes does not run one compaction per
+call. Compacting once at the end of the write procedures is then the better
+choice. On a connection with
 no DuckLake catalog attached (in-memory tests), the compaction does not run.
 
 The write operations never call `expire_snapshots`, `cleanup_files` or
-`delete_orphaned_files`. Only a deliberate, policy-driven call to `maintain`
-triggers them.
+`delete_orphaned_files`. Only a deliberate call to `maintain` triggers them.
 
 ### Incremental compaction
 
-On a large table, a manager built with `compaction_window=timedelta(days=7)`
-(`DatabaseUpdater`, `DatabaseDeleter`) bounds the post-write merge to the files
+On a large database, a manager of the DuckLake catalog (`DatabaseUpdater`,
+`DatabaseDeleter`) built with `compaction_window=timedelta(days=7)` bounds the post-write merge to the files
 written by the snapshots of the last seven days (`merge_files(newer_than=…)`).
 Older files are left to planned maintenance.
 `MaintenancePolicy(max_compacted_files=…)` bounds the number of operations run
@@ -106,31 +106,27 @@ at the next merge. File ranges therefore progressively overlap.
 measures `overlap_ratio`. This indicator gives the share of active, non-empty
 files whose `[min, max]` range on the first `cluster_by` column overlaps another
 file's range. The inequalities are strict. Two files that merely share a
-boundary value do not overlap, whereas two identical ranges do. This indicator
-decides whether
+value at the end of the interval they cover do not overlap, whereas two identical ranges do. This indicator
+makes it possible to decide whether
 [`recluster`][dt_ducklake_manager.maintenance.policy.DuckLakeMaintenance.recluster]
-is worth its cost. The recluster rewrites the whole table in a single
+is worth the cost of rewriting the files. The recluster rewrites the whole table in a single
 transaction (`CREATE TEMP TABLE … AS SELECT *`, `DELETE FROM table`, then
 `INSERT … SELECT` sorted by DuckLake on `SORTED BY`). The insert runs with
 `threads = 1` so that the files come out disjoint and monotone rather than
 interleaved. Storage temporarily doubles, until `expire_snapshots` then
 `cleanup_files` release the previous files.
 
-**Recluster only matters beyond a few million rows.** File-level pruning only
-starts once the table spans several files, that is beyond roughly 5.5 million
-rows. Even with the target forced down to 2 MB (25 files after 10 updates),
-dashboard queries stayed between 13 and 36 ms, whether they read 1 file or 25.
-Below a few million rows, leave `recluster=False` and let
+**Recluster only matters beyond a few million rows.** Below a few million rows,
+it is preferable to set `recluster=False` and let
 `storage_report().overlap_ratio` grow, as it is harmless.
 
 ## Partitioning
 
-Partitioning complements the physical sort on `cluster_by` without replacing
-it. DuckLake writes one directory per partition value. Partitioning therefore
+Partitioning complements the physical sort on `cluster_by`. DuckLake writes one directory per partition value. Partitioning therefore
 only pays off on a column of **very low cardinality** that nearly every query
 filters on (a model version or a year, for instance). On any other column, it
-multiplies small files. The build accepts `partition_by`. On an existing table,
-use the following methods:
+multiplies small files. The database-building class accepts `partition_by`. On an existing table, use
+the following methods:
 
 ```python
 maintenance.set_partitioned_by("fact_table", partition_by=["model_version"])
@@ -186,8 +182,8 @@ logged as "would run". Expire, cleanup and delete_orphaned are called with their
 own `dry_run=True`, which only lists candidates. No step is fatal. A failure is
 logged and added to `report.warnings`, and the remaining steps still run.
 
-There is no `full_maintenance` shortcut. Planned maintenance always goes through
-an explicit policy:
+There is no shortcut to run maintenance automatically. Planned maintenance
+always goes through an explicit policy:
 
 ```python
 maintenance.maintain(MaintenancePolicy(retention_days=30))
@@ -213,7 +209,7 @@ Call `delete_rows(..., compact_after_update=True)` to rewrite and merge the
 files right after the deletion, or run `compact` afterwards. If the deletion
 also emptied every value of some columns, `delete_rows` drops them automatically
 (`perform_cleanup`, which follows `auto_cleanup` by default). Then check
-`report.columns_dropped`.
+the `report.columns_dropped` field in the deletion report.
 
 ### After N updates
 
@@ -230,7 +226,7 @@ if report.overlap_ratio is not None and report.overlap_ratio > 0.5:
 
 Only `cleanup_files` actually frees space, and it only makes sense after
 `expire_snapshots`. Both belong to planned maintenance only, with an explicit
-retention:
+retention period:
 
 ```python
 maintenance.maintain(MaintenancePolicy(retention_days=30))
@@ -238,7 +234,8 @@ maintenance.maintain(MaintenancePolicy(retention_days=30))
 
 ### After an interrupted transaction
 
-Review the candidates before deleting anything:
+Review the candidates for deletion after a failed transaction before deleting
+anything:
 
 ```python
 candidates = maintenance.delete_orphaned_files(dry_run=True)
@@ -274,11 +271,11 @@ DatabaseRecoveryManager(conn).restore_snapshot(17, run_id="rollback-run-42")
 With the file-based DuckDB backend, a snapshot connection
 (`DuckLakeConnector(..., snapshot_version=17).connect()`) cannot coexist with an
 already-open connection to the same catalog, because the catalog file is locked
-at the process level. On an open connection, use the `AT (VERSION => n)` clause
+at the process level. On an already-open connection, add the `AT (VERSION => n)` clause
 built by `DuckLakeConnector.at_clause`. `restore_snapshot` copies the rows of
 each table, as they were at the snapshot, into temporary tables. It then empties
 and refills the live tables in one transaction. A table whose columns changed
-since the snapshot is refused. Read it with the `AT` clause instead.
+since the snapshot is refused.
 
 ### Explicit broadcast of a partial-key column
 
@@ -286,7 +283,7 @@ since the snapshot is refused. Read it with the `AT` clause instead.
 `(region, product)`) over a fact table keyed by a fuller key (for instance
 `(date, region, product)`). The [Result-set granularity](architecture.md#1-result-set-granularity)
 section explains why. To broadcast a value deliberately, join it to the existing
-key combinations:
+key combinations before applying the changes to the database:
 
 ```python
 keys = updater.get_key_combinations(["region", "product"])
@@ -300,9 +297,8 @@ Every write (`build_schema`, `update_database`, `add_columns`, `delete_rows`,
 `delete_columns`) and every maintenance call (`recluster`, `maintain`) returns
 or exposes an [`OperationReport`][dt_ducklake_manager.reporting.OperationReport].
 This report is built from DuckLake's own introspection functions
-(`ducklake_table_info`, `ducklake_snapshots`, `ducklake_table_changes`) and is
-never estimated in Python. The underlying counters show zeros explicitly rather
-than omitting them. The one-line `summary()` only shows non-trivial deltas:
+(`ducklake_table_info`, `ducklake_snapshots`, `ducklake_table_changes`). The underlying counters show zeros explicitly rather
+than omitting them. The one-line `summary()` only highlights non-trivial deltas:
 
 ```python
 report = updater.last_report
@@ -332,7 +328,7 @@ decisions on. It holds `file_count`, `total_bytes`, `delete_file_count`,
 `delete_ratio`, `small_file_count`, `inlined_rows` and `has_inlined_data`,
 `snapshot_count` and `oldest_snapshot_age_days`, as well as `overlap_ratio` and
 `cluster_column`. When a field cannot be measured (no real DuckLake catalog
-attached, unknown table), it takes its "nothing to do" value rather than
+attached, unknown table), it takes a "nothing to do" value rather than
 raising.
 
 ```python

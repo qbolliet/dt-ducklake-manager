@@ -65,15 +65,15 @@ The function accepts the following options:
   not compact files by default. Pass
   `update_options={"compact_after_update": True}` to compact after every write.
   When writes are batched, compaction is better left to a single
-  [maintenance](maintenance.md) pass, at the end of the run or planned.
+  [maintenance](maintenance.md) pass, at the end of the run or during planned maintenance.
 - `run_id` and `commit_message` are recorded on the resulting DuckLake snapshot
   (`author` and `commit_message` of `ducklake_snapshots()`), on creation as well
   as on upsert. They take precedence over the same keys in the option mappings.
-- `label` prefixes the log lines and error messages (a dataset name, a
-  vintage…).
+- `label` prefixes the log lines and error messages. It lets you give a dataset
+  name, a vintage…
 
-Each call is one DuckLake transaction, hence at least one snapshot and one
-Parquet file. Batching rows into fewer, larger calls keeps the catalog small. A
+Each call is one DuckLake transaction, and thus creates at least one snapshot
+and one Parquet file. Batching operations into fewer, larger calls keeps the catalog small. A
 failed update raises `ValueError` and leaves the schema unchanged (see
 [Transactions and recovery](architecture.md#3-transactions-and-recovery)).
 
@@ -100,8 +100,8 @@ result.report.snapshot_before, result.report.snapshot_after
 
 ## Recomputing only what changed
 
-A downstream step (an aggregation, a serving table…) can skip its work when its
-input did not change, or recompute only the touched part.
+A step downstream of the database (an aggregation, a serving table…) can skip
+its work when its input did not change, or recompute only the touched part.
 [`changes_since`][dt_ducklake_manager.tables.changes_since] reads DuckLake's
 change feed (`ducklake_table_changes`) between a **watermark** and the current
 snapshot. The watermark is the last snapshot the step processed, which the step

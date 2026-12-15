@@ -1,6 +1,6 @@
 # Schéma et modèle de données
 
-Chaque jeu de résultats produit par un modèle occupe un **schéma** DuckLake
+Chaque jeu de données résultat occupe un **schéma** DuckLake
 composé d'exactement trois tables. Un catalogue peut contenir plusieurs de ces
 schémas. La page [Architecture et arbitrages](architecture.md) explique comment
 ils s'articulent entre eux et avec le catalogue. Cette page décrit le contenu
@@ -53,11 +53,10 @@ Les cinq colonnes marquées « non » (`name`, `label`, `sql_type`,
 `is_categorical`, `is_primary_key`) sont déclarées `NOT NULL` dans le
 `CREATE TABLE`, et DuckLake fait respecter cette contrainte. `is_categorical` et
 `is_primary_key` valent `FALSE` par défaut. Le libellé est obligatoire, si bien
-que `update_column_metadata(column, label=None)` lève une `ValueError` au lieu de
-l'effacer. Les autres champs d'interface restent effaçables avec `None`.
+que `update_column_metadata(column, label=None)` lève une `ValueError` s'il n'est pas renseigné. Les autres champs d'interface restent effaçables avec `None`.
 
-`metadata` forme **le contrat entre la base et l'interface**. Tout ce dont
-l'interface a besoin pour se configurer y figure (libellé, type, statut
+`metadata` forme **le contrat entre la base de données et l'interface**. Tout ce dont
+l'interface a besoin pour requêter et représenter les données y figure (libellé, type, statut
 catégoriel, hiérarchie, unité, format, famille, agrégation par défaut). Rien de
 tout cela n'est déduit des données au moment de la requête.
 
@@ -84,7 +83,7 @@ La table `dataset_metadata` contient une ligne par schéma.
 
 | Colonne | Type | Rôle |
 |---|---|---|
-| `label` | VARCHAR | Titre du jeu de résultats |
+| `label` | VARCHAR | Titre du jeu de données résultat |
 | `description` | VARCHAR | Sous-titre ou description |
 | `source` | VARCHAR | Provenance (modèle, pipeline) |
 | `updated_at` | TIMESTAMP | Date de la dernière écriture réussie (construction, mise à jour, ajout ou suppression de colonne), **en UTC** |
@@ -126,7 +125,7 @@ suppression qui change le nombre de modalités ne le modifie pas. Ce choix est
 délibéré. Le booléen ne fait que choisir un widget d'interface, et un statut qui
 basculerait à chaque lot rendrait l'interface instable sans aucun bénéfice. Pour
 le corriger explicitement, par exemple pour remplacer le champ de recherche
-d'une colonne par un menu de sélection, utilisez :
+d'une colonne par un menu de sélection, il faut utiliser :
 
 ```python
 manager.update_column_metadata("region", is_categorical=True)
@@ -145,7 +144,7 @@ On les corrige sur une colonne existante avec
 
 ## Hiérarchies de colonnes et convention `NULL`
 
-Une hiérarchie (un menu d'options groupées, un arbre de sélection) est **une
+Une hiérarchie (qui peut être utilisée dans un menu d'options groupées, un arbre de sélection etc ...) est **une
 chaîne de colonnes de la `fact_table`**, déclarée par `metadata.parent_name`. Par
 exemple, `commune` a pour parent `departement`, qui a lui-même pour parent
 `region`. La profondeur n'est pas limitée. La hiérarchie des *valeurs* figure
@@ -207,7 +206,7 @@ Le pointeur se trouve sur la colonne de libellé plutôt que sur la colonne de
 code, pour deux raisons. Il a d'abord la même forme que `parent_name`, puisque
 l'enfant pointe vers sa cible, ce qui permet la même validation et la même
 cascade à la suppression. Un code peut ensuite avoir **plusieurs** colonnes de
-libellé (langues, forme courte ou longue) sans aucun changement de schéma. Chaque
+libellé (dans plusieurs langues, avec forme courte ou longue etc ...) sans aucun changement de schéma. Chaque
 niveau d'une hiérarchie de codes porte ses propres libellés, et la hiérarchie
 relie les codes entre eux.
 
@@ -241,7 +240,7 @@ Quatre invariants sont validés à l'écriture. Toute violation lève une
    colonne de libellé.
 2. Les liens ne s'enchaînent pas. La cible n'est pas elle-même une colonne de
    libellé.
-3. La colonne de libellé est de type `VARCHAR`, ne fait pas partie de la clé
+3. La colonne de libellé est de type `VARCHAR`, elle ne fait pas partie de la clé
    primaire et n'appartient à aucune hiérarchie. Elle n'a pas de `parent_name`
    et n'est le parent d'aucune autre colonne.
 4. Le libellé dépend fonctionnellement du code (**dépendance fonctionnelle
@@ -284,8 +283,8 @@ les colonnes de libellé dans les listes de variables.
 
 ### Changer un libellé
 
-Une révision de nomenclature qui renomme un code viole la dépendance si elle
-arrive par un upsert. Les lignes déjà écrites gardent l'ancien libellé, alors
+Une révision de nomenclature qui renomme un code viole la contrainte de cohérence entre codes et libellés si elle
+arrive par un upsert. Dans ce cas les lignes déjà écrites gardent en effet l'ancien libellé, alors
 que celles du nouveau lot portent le nouveau. C'est exactement ce que
 l'invariant 4 refuse. `update_database` lève alors une erreur qui oriente vers
 `DatabaseUpdater.update_value_labels(label_column, labels)`, où `labels` est un
@@ -304,10 +303,10 @@ millésime dans le code, ou garde une colonne ordinaire sans `label_for`.
 groupé par code retrouve le libellé avec `ANY_VALUE(label)`, ce qui est valide
 précisément grâce à la dépendance fonctionnelle. Les filtres et les jointures
 entre jeux de résultats portent sur le code et non sur le libellé (voir
-[Architecture et arbitrages](architecture.md#1-granularite-dun-jeu-de-resultats)).
+[Architecture et arbitrages](architecture.md#1-granularite-dun-jeu-de-donnees-resultat)).
 [`get_value_label_columns(conn, schema)`](api/utils/get_value_label_columns.md)
 renvoie, pour chaque code, la liste triée de ses colonnes de libellé. C'est
-l'implémentation de référence pour les couches d'API, symétrique de
+l'implémentation de référence pour les couches d'API. Elle est le symétrique de
 `get_column_hierarchies`.
 
 ### Stockage
@@ -364,9 +363,9 @@ Tout nom de colonne est accepté, car les identifiants sont toujours mis entre
 guillemets. Un nom qui ne respecte pas `^[a-z_][a-z0-9_]*$` (accents, espaces,
 majuscules, symboles, chiffre initial) déclenche toutefois un `WARNING` à sa
 création (`build_schema`, `add_columns`, `update_database` avec une nouvelle
-colonne). Ce n'est pas une erreur, mais ces noms restent malcommodes pour les
-clients SQL, qui doivent les mettre entre guillemets, et pour les URL. Préférez
-des noms ASCII en `snake_case` et placez le texte affiché dans `label`.
+colonne). Ce n'est pas une erreur, mais ces noms restent peu commodes pour les
+clients SQL, qui doivent les mettre entre guillemets, et pour les URL. Il est préférable d'utiliser
+des noms ASCII en `snake_case` et de placer le texte affiché dans `label`.
 
 ## Ordre des modalités
 
@@ -376,9 +375,9 @@ alphabétique. Pour une variable ordinale (`Low` < `Medium` < `High`, mois,
 tranches d'âge, quantiles), cet ordre est faux. `metadata` n'a aucun champ pour
 le corriger, car le mécanisme [`label_for`](#codes-et-libelles) le permet déjà.
 
-Déclarez une colonne de **code triable**, dont l'ordre naturel (numérique, ou
-textuel complété par des zéros) correspond à l'ordre métier. Déclarez aussi une
-**colonne de libellé** qui porte le texte à afficher, et reliez les deux par
+Il faut dans ce cas déclarer une colonne de **code triable**, dont l'ordre naturel (numérique, ou
+textuel complété par des zéros) correspond à l'ordre métier, déclarer une
+**colonne de libellé** qui porte le texte à afficher, et relier les deux par
 `label_for`.
 
 | `severity_rank` (code) | `severity` (libellé, `label_for = severity_rank`) |
@@ -397,12 +396,12 @@ builder = DuckLakeTablesBuilder(
 ```
 
 L'interface trie sur la colonne de code et affiche la colonne de libellé. Le
-menu affiche donc `Low`, `Medium`, `High`. Préférez un code entier. Un code
+menu affiche donc `Low`, `Medium`, `High`. Il est préférable d'utiliser un code entier. Un code
 textuel doit être complété par des zéros (`"01"`, `"02"`, …, `"10"`), car `"10"`
 se trie avant `"2"`. La dépendance fonctionnelle code → libellé est vérifiée à
 chaque écriture. Un rang ne peut donc pas recevoir deux libellés, ni un libellé
-deux rangs. Pour renommer une modalité, utilisez `update_value_labels`. L'ordre
-réside dans le code. Utilisez donc dès le départ un code espacé (`10`, `20`,
+deux rangs. Pour renommer une modalité, il faut utiliser `update_value_labels`. L'ordre
+réside dans le code, il est ainsi préférable d'utiliser dès le départ un code espacé (`10`, `20`,
 `30`) pour pouvoir insérer une modalité plus tard.
 
 ## `cluster_by` et ordre de tri physique
@@ -421,7 +420,7 @@ primaires, dans leur ordre de déclaration (la plus sélective en premier).
 `INSERT` ultérieur et à chaque fusion de la compaction qui suit une écriture.
 `update_cluster_by` modifie à la fois `dataset_metadata.cluster_by` et la clé
 `SORTED BY`, dans une seule transaction. La suppression d'une colonne de tri
-(`delete_columns`) la retire d'abord de la clé, car DuckLake refuse de supprimer
+(`delete_columns`) la retire d'abord de la clé de tri, car DuckLake refuse de supprimer
 une colonne de la clé de tri. Une connexion DuckDB simple (tests en mémoire) ne
 connaît pas `SORTED BY`, et `cluster_by` y est seulement enregistré.
 

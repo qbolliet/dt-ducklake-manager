@@ -2,7 +2,7 @@
 
 `dt_ducklake_manager.tables` regroupe les quelques fonctions dont toute étape de
 pipeline qui produit des résultats a besoin en plus des managers de schéma. Elles
-permettent d'écrire un jeu de résultats sans se soucier de son existence
+permettent d'écrire un jeu de données résultat sans se soucier de son existence
 préalable, et de lire ce qui y a changé depuis la dernière exécution.
 
 Chaque fonction reçoit une connexion DuckDB **déjà ouverte**, détenue par
@@ -11,7 +11,7 @@ Aucune d'elles ne modifie le catalogue ni le schéma courants de la connexion. U
 schéma se désigne par son chemin, dont les niveaux imbriqués sont joints par un
 point (`schema="sales.europe"`), comme partout ailleurs dans le package.
 
-## Écrire un jeu de résultats
+## Écrire un jeu de données résultat
 
 [`write_dataframe`][dt_ducklake_manager.tables.write_dataframe] construit le
 schéma au premier appel et renvoie `True`.
@@ -66,17 +66,16 @@ La fonction accepte les options suivantes :
   L'upsert ne compacte pas les fichiers par défaut. Passez
   `update_options={"compact_after_update": True}` pour compacter après chaque
   écriture. Quand les écritures sont groupées, mieux vaut laisser la compaction
-  à une passe unique de [maintenance](maintenance.md), en fin d'exécution ou
+  à une passe unique de [maintenance](maintenance.md), en fin d'exécution ou lors d'une maintenance
   planifiée.
 - `run_id` et `commit_message` sont enregistrés sur le snapshot DuckLake
   résultant (`author` et `commit_message` de `ducklake_snapshots()`), à la
   création comme à l'upsert. Ils priment sur les mêmes clés des dictionnaires
   d'options.
-- `label` sert de préfixe aux lignes de log et aux messages d'erreur (un nom de
-  jeu de données, un millésime…).
+- `label` sert de préfixe aux lignes de log et aux messages d'erreur. Ils permettent de renseigner un nom de jeu de données, un millésime…
 
-Chaque appel forme une transaction DuckLake, donc au moins un snapshot et un
-fichier Parquet. Regrouper les lignes en appels moins nombreux et plus gros garde
+Chaque appel forme une transaction DuckLake, et crée ainsi au moins un snapshot et un
+fichier Parquet. Regrouper les opérations en appels moins nombreux et plus gros garde
 le catalogue léger. Une mise à jour en échec lève une `ValueError` et laisse le
 schéma inchangé (voir
 [Transactions et récupération](architecture.md#3-transactions-et-recuperation)).
@@ -104,7 +103,7 @@ result.report.snapshot_before, result.report.snapshot_after
 
 ## Ne recalculer que ce qui a changé
 
-Une étape en aval (une agrégation, une table de service…) peut sauter son
+Une étape en aval de la base de données (une agrégation, une table de service…) peut sauter son
 travail quand son entrée n'a pas changé, ou ne recalculer que la partie touchée.
 [`changes_since`][dt_ducklake_manager.tables.changes_since] lit le flux de
 changements de DuckLake (`ducklake_table_changes`) entre un **watermark** et le
@@ -141,12 +140,12 @@ Quelques règles méritent d'être connues :
 
 - **Au premier appel**, `since_snapshot=None` compte toutes les lignes présentes
   à la borne supérieure comme insérées. Avec `key_columns`, chaque tuple
-  distinct de la table est renvoyé. Choisissez donc des colonnes grossières (un
+  distinct de la table est renvoyé. Il est ainsi préférable de choisir des colonnes grossières (un
   millésime, une période) et jamais la clé primaire d'une grande table.
-- **Pour figer la lecture**, lisez
+- **Pour figer la lecture**, il faut lire
   [`current_snapshot`][dt_ducklake_manager.tables.current_snapshot] une seule
-  fois au début de l'étape. Lisez ensuite les entrées avec
-  `AT (VERSION => pinned)` et passez `until_snapshot=pinned`. L'étape calcule
+  fois au début de l'étape puis lire les entrées avec
+  `AT (VERSION => pinned)` et passer `until_snapshot=pinned`. L'étape calcule
   ainsi sur l'état exact qu'elle enregistre comme watermark, même si un autre
   processus continue d'écrire.
 - **Les snapshots qui ne touchent que les métadonnées** (un upsert dont toutes

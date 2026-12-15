@@ -1,6 +1,6 @@
 # Schema and data model
 
-Each result set produced by a model lives in one DuckLake **schema** made of
+Each result set lives in one DuckLake **schema** made of
 exactly three tables. A catalog can hold several such schemas. The
 [Architecture & trade-offs](architecture.md) page explains how they relate to
 each other and to the catalog. This page describes what a schema contains and
@@ -51,11 +51,11 @@ The five columns marked "no" (`name`, `label`, `sql_type`, `is_categorical`,
 `is_primary_key`) are declared `NOT NULL` in the `CREATE TABLE`, and DuckLake
 enforces this constraint. `is_categorical` and `is_primary_key` default to
 `FALSE`. The label is mandatory, so `update_column_metadata(column, label=None)`
-raises `ValueError` instead of clearing it. The other UI fields remain clearable
+raises `ValueError` if no label is given. The other UI fields remain clearable
 with `None`.
 
 `metadata` forms **the contract between the database and the interface**.
-Everything the interface needs to configure itself lives here (label, type,
+Everything the interface needs to query and represent the data lives here (label, type,
 categorical status, hierarchy, unit, format, family, default aggregation). None
 of it is deduced from the data at query time.
 
@@ -139,7 +139,7 @@ existing column with `update_column_metadata(column, **fields)`.
 
 ## Column hierarchies and the `NULL` convention
 
-A hierarchy (a group-options menu, a selection tree) is **a chain of
+A hierarchy (which can be used in a group-options menu, a selection tree, etc.) is **a chain of
 `fact_table` columns**, declared through `metadata.parent_name`. For example,
 the parent of `commune` is `departement`, whose own parent is `region`. There is
 no depth limit. The hierarchy of *values* is already in the fact table, and
@@ -198,8 +198,8 @@ English.
 The pointer sits on the label column rather than the code column, for two
 reasons. First, it has the same shape as `parent_name`, since the child points
 at its target, which allows the same validation and the same cascade on
-deletion. Second, one code can have **several** label columns (languages, short
-or long form) without any schema change. Each level of a code hierarchy carries
+deletion. Second, one code can have **several** label columns (in several
+languages, with a short or long form, etc.) without any schema change. Each level of a code hierarchy carries
 its own labels, and the hierarchy relates the codes to one another.
 
 Declare a code/label pair at build time:
@@ -272,8 +272,9 @@ has no effect on the interface, which hides label columns from variable lists.
 
 ### Changing a label
 
-A nomenclature revision that renames a code violates the dependency if it
-arrives through an upsert. The rows already written keep the old label, while
+A nomenclature revision that renames a code violates the consistency constraint
+between codes and labels if it arrives through an upsert. In that case, the rows
+already written indeed keep the old label, while
 the rows of the new batch carry the new one. This is exactly what invariant 4
 refuses. `update_database` then raises an error that points to
 `DatabaseUpdater.update_value_labels(label_column, labels)`, where `labels` is a
@@ -295,7 +296,8 @@ sets are made on the code, not the label (see
 [Architecture & trade-offs](architecture.md#1-result-set-granularity)).
 [`get_value_label_columns(conn, schema)`](api/utils/get_value_label_columns.md)
 returns, for each code, the sorted list of its label columns. It is the
-reference implementation for API layers, symmetric to `get_column_hierarchies`.
+reference implementation for API layers. It is the counterpart of
+`get_column_hierarchies`.
 
 ### Storage
 
@@ -361,9 +363,9 @@ For an ordinal variable (`Low` < `Medium` < `High`, months, age brackets,
 quantiles), that order is wrong. `metadata` has no field to fix it, because the
 [`label_for`](#codes-and-value-labels) mechanism already does.
 
-Declare a **sortable code** column whose natural order (numeric, or zero-padded
-text) is the business order. Also declare a **label column** carrying the text
-to display, and link the two with `label_for`.
+In this case, declare a **sortable code** column whose natural order (numeric,
+or zero-padded text) is the business order, declare a **label column** carrying
+the text to display, and link the two with `label_for`.
 
 | `severity_rank` (code) | `severity` (label, `label_for = severity_rank`) |
 |---|---|
@@ -385,7 +387,7 @@ menu reads `Low`, `Medium`, `High`. Prefer an integer code. A text code must be
 zero-padded (`"01"`, `"02"`, …, `"10"`), since `"10"` sorts before `"2"`. The
 functional dependency code → label is checked on every write. A rank can
 therefore neither get two labels, nor a label two ranks. To relabel a modality,
-use `update_value_labels`. The order lives in the code. Use a sparse code (`10`,
+use `update_value_labels`. The order lives in the code, so use a sparse code (`10`,
 `20`, `30`) from the start to leave room for a later modality.
 
 ## `cluster_by` and physical sort order
@@ -403,7 +405,7 @@ declared order (most selective first).
 `INSERT` and to every merge of the post-write compaction. `update_cluster_by`
 changes both `dataset_metadata.cluster_by` and the `SORTED BY` key, in one
 transaction. Dropping a sort column (`delete_columns`) first removes it from the
-key, since DuckLake refuses to drop a column of the sort key. A plain DuckDB
+sort key, since DuckLake refuses to drop a column of the sort key. A plain DuckDB
 connection (in-memory tests) has no `SORTED BY`, and `cluster_by` is only
 recorded there.
 
