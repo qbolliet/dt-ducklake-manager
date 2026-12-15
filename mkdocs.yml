@@ -37,7 +37,34 @@ markdown_extensions:
     generic: true
 plugins:
 - search
-- autorefs
+# Documentation bilingue : les pages décrivant le package existent en anglais
+# (`page.md`, langue par défaut) et en français (`page.fr.md`). Les pages de
+# l'API n'ont pas de version `.fr.md` : le repli sur la langue par défaut les
+# publie en anglais dans les deux versions du site.
+- i18n:
+    docs_structure: suffix
+    fallback_to_default: true
+    reconfigure_material: true
+    reconfigure_search: true
+    languages:
+    - locale: en
+      name: English
+      default: true
+      build: true
+    - locale: fr
+      name: Français
+      build: true
+      nav_translations:
+        Package description: Présentation du package
+        Schema and data model: Schéma et modèle de données
+        Storage lifecycle and maintenance: Cycle de vie du stockage et maintenance
+        Table helpers for pipelines: Fonctions de table pour les pipelines
+        Architecture & trade-offs: Architecture et arbitrages
+        API Documentation: Documentation de l'API (en anglais)
+# Chaque objet de l'API est publié deux fois (`/` et `/fr/`) : la résolution
+# vers l'URL la plus proche garde les liens d'une page dans sa propre langue.
+- autorefs:
+    resolve_closest: true
 - mkdocstrings:
     handlers:
       python:
@@ -77,6 +104,9 @@ plugins:
           signature_crossrefs: true
           summary: true
           unwrap_annotated: true
+validation:
+  links:
+    anchors: warn
 extra_javascript:
 - https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML
 nav:

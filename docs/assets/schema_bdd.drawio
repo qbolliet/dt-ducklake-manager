@@ -70,7 +70,7 @@
         <mxCell id="fr2_code" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=15;align=center;verticalAlign=middle;" value="DE" vertex="1">
           <mxGeometry height="38" width="114" x="620" y="226" as="geometry" />
         </mxCell>
-        <mxCell id="fr2_label" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=15;align=center;verticalAlign=middle;" value="Allemagne" vertex="1">
+        <mxCell id="fr2_label" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=15;align=center;verticalAlign=middle;" value="Germany" vertex="1">
           <mxGeometry height="38" width="114" x="734" y="226" as="geometry" />
         </mxCell>
         <mxCell id="fr3_date" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#6c8ebf;fontSize=15;fontColor=#999999;align=center;verticalAlign=middle;" value="..." vertex="1">
@@ -115,10 +115,10 @@
         <mxCell id="h_score" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;dashed=1;fontColor=#666666;fontSize=16;align=center;verticalAlign=middle;" value="score" vertex="1">
           <mxGeometry height="50" width="200" x="440" y="1113" as="geometry" />
         </mxCell>
-        <mxCell id="h_score_label" parent="1" style="text;html=1;whiteSpace=wrap;fontSize=14;fontStyle=2;fontColor=#666666;align=left;verticalAlign=top;" value="no parent_name — most columns belong to no hierarchy" vertex="1">
+        <mxCell id="h_score_label" parent="1" style="text;html=1;whiteSpace=wrap;fontSize=14;fontStyle=2;fontColor=#666666;align=left;verticalAlign=top;" value="no parent_name, as most columns belong to no hierarchy" vertex="1">
           <mxGeometry height="45" width="400" x="440" y="1171" as="geometry" />
         </mxCell>
-        <mxCell id="h_caption" parent="1" style="text;html=1;whiteSpace=wrap;fontSize=15;fontStyle=2;align=left;verticalAlign=top;" value="Optional: a hierarchy is a chain of fact_table columns declared one link at a time via metadata.parent_name (here commune → departement → region). No auxiliary table is needed — the value tree is read directly from the fact table with SELECT DISTINCT." vertex="1">
+        <mxCell id="h_caption" parent="1" style="text;html=1;whiteSpace=wrap;fontSize=15;fontStyle=2;align=left;verticalAlign=top;" value="A hierarchy is optional. It is a chain of fact_table columns declared one link at a time via metadata.parent_name (here commune → departement → region). It needs no auxiliary table, since SELECT DISTINCT reads the value tree directly from the fact table." vertex="1">
           <mxGeometry height="90" width="800" x="50" y="1283" as="geometry" />
         </mxCell>
         <mxCell id="meta_title" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#82b366;strokeColor=#5a8a44;fontColor=#ffffff;fontStyle=1;fontSize=19;align=center;verticalAlign=middle;" value="metadata" vertex="1">
@@ -160,7 +160,7 @@
         <mxCell id="meta_agg" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=15;align=left;verticalAlign=middle;spacingLeft=8;" value="default_aggregation" vertex="1">
           <mxGeometry height="33" width="400" x="450" y="751" as="geometry" />
         </mxCell>
-        <mxCell id="meta_caption" parent="1" style="text;html=1;whiteSpace=wrap;fontSize=15;fontStyle=2;align=left;verticalAlign=top;" value="One row per fact_table column — the contract between the database and the UI. Never recomputed by an update; corrected via update_column_metadata()." vertex="1">
+        <mxCell id="meta_caption" parent="1" style="text;html=1;whiteSpace=wrap;fontSize=15;fontStyle=2;align=left;verticalAlign=top;" value="The table holds one row per fact_table column and forms the contract between the database and the UI. An update never recomputes it. update_column_metadata() corrects it." vertex="1">
           <mxGeometry height="100" width="400" x="450" y="790" as="geometry" />
         </mxCell>
         <mxCell id="edge1" edge="1" parent="1" source="meta_name" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=block;fontSize=15;fontStyle=2;align=center;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="fact_title" value="1 row per column of&lt;br&gt;the fact table">
@@ -201,7 +201,7 @@
         <mxCell id="dsm_cluster" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d79b00;fontSize=15;align=left;verticalAlign=middle;spacingLeft=8;" value="cluster_by  (JSON list, sort key)" vertex="1">
           <mxGeometry height="33" width="380" x="50" y="553" as="geometry" />
         </mxCell>
-        <mxCell id="dsm_caption" parent="1" style="text;html=1;whiteSpace=wrap;fontSize=15;fontStyle=2;align=left;verticalAlign=top;" value="One row per schema — describes the result set itself. Touched (updated_at) by every successful write." vertex="1">
+        <mxCell id="dsm_caption" parent="1" style="text;html=1;whiteSpace=wrap;fontSize=15;fontStyle=2;align=left;verticalAlign=top;" value="The table holds one row per schema and describes the result set itself. Every successful write updates its updated_at field." vertex="1">
           <mxGeometry height="80" width="380" x="50" y="592" as="geometry" />
         </mxCell>
         <mxCell id="s2title" parent="1" style="text;html=1;fontSize=26;fontStyle=1;align=left;verticalAlign=middle;" value="One catalog can hold several result-set schemas" vertex="1">
@@ -234,7 +234,7 @@
         <mxCell id="shap_dsm" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=16;align=center;verticalAlign=middle;" value="dataset_metadata" vertex="1">
           <mxGeometry height="45" width="300" x="500" y="1697" as="geometry" />
         </mxCell>
-        <mxCell id="catalog_caption" parent="1" style="text;html=1;whiteSpace=wrap;fontSize=16;fontStyle=2;align=left;verticalAlign=top;" value="Each schema is a fully independent result set: its own fact_table / metadata / dataset_metadata triplet, its own primary keys and cluster_by. No dimension or label table is shared across schemas, or across catalogs." vertex="1">
+        <mxCell id="catalog_caption" parent="1" style="text;html=1;whiteSpace=wrap;fontSize=16;fontStyle=2;align=left;verticalAlign=top;" value="Each schema is a fully independent result set, with its own fact_table / metadata / dataset_metadata triplet, its own primary keys and its own cluster_by. Schemas and catalogs share no dimension or label table." vertex="1">
           <mxGeometry height="60" width="800" x="50" y="1813" as="geometry" />
         </mxCell>
       </root>

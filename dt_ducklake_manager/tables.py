@@ -235,11 +235,11 @@ def write_dataframe(
             error messages (a dataflow, a vintage…).
         update_options: Extra keyword arguments forwarded to
             ``DatabaseUpdater.update_database`` (upsert path only), e.g.
-            ``{"allow_new_columns": True}``. The post-commit compaction is left
-            to the library default (``compact_after_update``); pass
-            ``{"compact_after_update": False}`` to skip it, e.g. when writes are
-            batched and compaction is better left to a single end-of-run or
-            planned maintenance pass.
+            ``{"allow_new_columns": True}``. The post-commit compaction follows
+            the library default (``compact_after_update=False``); pass
+            ``{"compact_after_update": True}`` to compact after every upsert.
+            When writes are batched, compaction is better left to a single
+            end-of-run or planned maintenance pass.
         build_options: Extra keyword arguments forwarded to
             ``DuckLakeTablesBuilder.build_schema`` (creation path only), e.g.
             ``{"cluster_by": ["date"]}``.
